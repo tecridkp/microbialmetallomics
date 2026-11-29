@@ -34,5 +34,11 @@
       "destination": "https://microbialmetallomics.com/:path*",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/volume-1/download",
+      "destination": "/api/volume-1-download"
+    }
   ]
 }
