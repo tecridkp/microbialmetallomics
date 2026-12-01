@@ -1,0 +1,415 @@
+# Microbial Metallomics: full text index for language models
+
+> Long-form companion to /llms.txt. It lists the Microbial Metallomics textbook volumes with every chapter title, DOI, landing page, keywords, and abstract, followed by the site index.
+
+## How to cite
+
+- Volume: Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis (Vol. 1). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v1
+- Chapter: Pendergrass, K. (2026). [Chapter title]. In K. Pendergrass (Ed.), Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis (Vol. 1, Chapter N). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v1.chN
+
+## Volume 1: Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis
+
+Editor: Karen Pendergrass (ORCID record: https://orcid.org/0000-0002-2348-7259). Publisher: Institute of Contaminant Standards. Published November 30, 2026. DOI: https://doi.org/10.83376/mm.v1. Landing page: https://microbialmetallomics.com/volume-1
+
+### Part I. Foundations of Microbial Metallobiology
+
+#### Chapter 1. The Evolutionary Logic of the Microbial Metallome
+
+- DOI: https://doi.org/10.83376/mm.v1.ch1
+- Page: https://microbialmetallomics.com/volume-1/ch-1
+- Keywords: Irving-Williams series; Great Oxidation; Metallome
+
+This chapter states the definition of microbial metallomics used in the volume, then the evolutionary premise behind it. The Irving-Williams series is the stability order every cell must work against. Phylogenomics finds one proteome-size scaling for metal-binding proteins across life, a eukaryotic shift away from iron toward zinc and calcium, and an early lack of the structures that control intracellular metals. A sulfidic Proterozoic deep ocean is reviewed as a scarcity of biologically important trace metals, with consequences for the nitrogen cycle and for eukaryotic algae. Metal use is contingent on that history. It is not an optimal design.
+
+#### Chapter 2. Coordination Chemistry, Metalloenzymes, and Organometallic Cofactors
+
+- DOI: https://doi.org/10.83376/mm.v1.ch2
+- Page: https://microbialmetallomics.com/volume-1/ch-2
+- Keywords: Iron-sulfur cluster; Cobalamin; Molybdenum
+
+A metal site is a geometry problem before it is a dose. Iron-sulfur clusters are modular cofactors for electron transfer, catalysis, and sensing, and their assembly is a pathway whose failure is linked to disease. Nickel sites in urease, NiFe-hydrogenase, carbon monoxide dehydrogenase, and coenzyme F430 have no known human counterpart. That asymmetry is developed fully in Chapter 15. Vitamin B12 is made by microbes and not by the host. Molybdenum, on pterin or in the iron-molybdenum cofactor, is required by both. Tungsten is a biological metal in some microbes. Geometry explains why the metal cannot be swapped by intention. No dose is stated.
+
+#### Chapter 3. Metalloregulation and Intracellular Allocation
+
+- DOI: https://doi.org/10.83376/mm.v1.ch3
+- Page: https://microbialmetallomics.com/volume-1/ch-3
+- Keywords: Fur; CueR; Riboswitch
+
+Bacteria maintain free cytosolic metal at concentrations low enough that zinc sensors respond at femtomolar levels and the copper sensor CueR at zeptomolar copper(I). The principal families are Fur, Zur, MntR, and NikR on the scarcity side, and MerR-family regulators, including CueR and ZntR, plus SmtB/ArsR repressors, on the excess side. A manganese riboswitch shows that RNA can be the sensor. Metallochaperones deliver the metal that the regulators have permitted to enter use. Host withholding and host intoxication are ancient pressures on this circuitry. No dose is stated.
+
+#### Chapter 4. Mismetallation, Ionic Mimicry, and Dual-Compartment Toxicity
+
+- DOI: https://doi.org/10.83376/mm.v1.ch4
+- Page: https://microbialmetallomics.com/volume-1/ch-4
+- Keywords: Mismetallation; Cadmium; Iron-sulfur cluster
+
+Mismetallation is the wrong metal in a native site. In Escherichia coli, superoxide allows zinc to occupy mononuclear iron enzymes, and soft metals destroy exposed iron-sulfur clusters of dehydratases. Cadmium, an environmental and industrial metal, uses the same logic in the host: it corrupts essential-metal pools, loosens calcium-dependent junctions in a proximal-tubule cell line, and is reviewed as a cause of low-molecular-weight proteinuria. Ionic mimicry is the transport framework for that entry. No primary paper cited here shows lead or cadmium flux through store-operated calcium channels or through the mitochondrial calcium uniporter, so those two routes remain Hypothesis. No dose and no chelation protocol are stated.
+
+### Part II. Measuring the Metallome: Tools, Traps, and Standards
+
+#### Chapter 5. Bulk Quantification and Spatial Metallomics
+
+- DOI: https://doi.org/10.83376/mm.v1.ch5
+- Page: https://microbialmetallomics.com/volume-1/ch-5
+- Keywords: ICP-MS; Laser ablation; X-ray fluorescence
+
+A bulk metal value is a mass in a volume or a mass in a tissue. It is not the free ion detected by a sensor, and it is not a map. Inductively coupled plasma mass spectrometry is the principal method for serum and water. Laser ablation adds a spatial map of a thin section. Synchrotron X-ray fluorescence can resolve subcellular copper. Single-cell methods show that one average conceals differences among cells. The human tissue example treated in this chapter is esophageal biopsy zinc. A mouse brain-tumor study compares several methods for quantifying an iron oxide particle. Gut-mucosa imaging is not what those two papers measured.
+
+#### Chapter 6. Chemical Speciation, Oxidation State, and Metalloproteomics
+
+- DOI: https://doi.org/10.83376/mm.v1.ch6
+- Page: https://microbialmetallomics.com/volume-1/ch-6
+- Keywords: Speciation; Oxidation state; Metalloproteomics
+
+A total from Chapter 5 says how much of an element is present. This chapter asks which chemical form, which oxidation state, and which protein or small molecule holds it. Arsenic, selenium, chromium, and mercury are the worked separations. X-ray absorption reads geometry at a metal site. Native mass spectrometry reads which ions actually occupy a protein. Sequence and structure tools predict sites that have not been purified. None of these methods is a dose.
+
+#### Chapter 7. Metal Isotopes and Natural Fractionation
+
+- DOI: https://doi.org/10.83376/mm.v1.ch7
+- Page: https://microbialmetallomics.com/volume-1/ch-7
+- Keywords: Stable isotopes; Fractionation; MC-ICP-MS
+
+Atoms of a given element are not identical in mass. Cells, microbes, and tumors sort lighter from heavier isotopes when they bind, transport, reduce, or methylate a metal. Copper, iron, and zinc ratios in blood and tissue constitute the human measurements treated here. Mercury and iron ratios in named bacteria constitute the microbial measurements. An isotope ratio is not a diagnosis, and a spiked tracer used to follow a dose is not the same experiment as a natural-ratio measurement.
+
+#### Chapter 8. Pre-Analytical Artifacts and Matrix Effects
+
+- DOI: https://doi.org/10.83376/mm.v1.ch8
+- Page: https://microbialmetallomics.com/volume-1/ch-8
+- Keywords: Preanalytical; Labile pool; Matrix effect
+
+A metal result can be invalidated before the instrument starts. Needles, tubes, and archived serum add metal. A total is not the labile pool a cell actually uses. Acid, bottle type, and freeze-thaw change which species remain. Detection limits and matrix effects decide whether a small number is a signal. The container literature is thinner than the labile-pool literature, and that thinness is stated here.
+
+#### Chapter 9. Reference Materials, Inter-Lab Comparability, and Reporting Standards
+
+- DOI: https://doi.org/10.83376/mm.v1.ch9
+- Page: https://microbialmetallomics.com/volume-1/ch-9
+- Keywords: Certified reference material; Proficiency testing; Isotope dilution
+
+A metal number is comparable only if another laboratory, using a shared material, can obtain the same number. Certified blood for total mercury and methylmercury, seafood materials for inorganic arsenic, food collaboratives, and human-biomonitoring proficiency schemes are the worked cases. Isotope dilution is the accuracy method. Isotope ratios of the kind in Chapter 7 are not yet in those schemes. Two subtopics, proficiency testing and minimum reporting, are thinner than the certified-material and uncertainty subtopics, and they are written anyway.
+
+### Part III. Microbial Metal Homeostasis, Warfare, and Resistance
+
+#### Chapter 10. Metal Acquisition, Siderophore Piracy, and Polymicrobial Biofilms
+
+- DOI: https://doi.org/10.83376/mm.v1.ch10
+- Page: https://microbialmetallomics.com/volume-1/ch-10
+- Keywords: Siderophore; Piracy; Biofilm
+
+Most bacteria and fungi acquire iron with siderophores: small chelators that they secrete, load, and import. Some acquire copper with chalkophores when methane oxidation requires it. Others acquire a chelator produced by a neighboring organism. That acquisition, termed piracy or cheating, has been documented in soil and freshwater communities, in the nasal microbiota, and in a marine pathogen. Biofilms are the communities in which this sharing occurs, including on devices and in bone. The receptors that import the loaded chelator are treated in Chapter 11. A claim that Candida shields a bacterial pathogen was not supported by the abstracts examined for this chapter and remains flagged.
+
+#### Chapter 11. Metal Transport Systems: Import Cassettes, Receptors, Efflux Pumps, and Ionophores
+
+- DOI: https://doi.org/10.83376/mm.v1.ch11
+- Page: https://microbialmetallomics.com/volume-1/ch-11
+- Keywords: ZnuABC; TonB; Metal efflux
+
+The membrane machines that move metals, kept separate from the secreted ligands of Chapter 10. ABC import cassettes (ZnuABC with Zur, MntABC and the pneumococcal Psa complex, NikABCDE) and the nickel permease NixA. Nramp-family MntH, Feo ferrous-iron import, TonB-dependent outer membrane receptors, and the TonB-ExbBD energizing system. P-type ATPases (ZntA, CopA), RND efflux (CzcCBA), and CDF proteins (CzcD, FieF/YiiP). Metallochaperones that hand copper to a repressor or to a copper ATPase. Zinc ionophores are treated as culture tools. ZnuABC is the bacterial counterpart of calprotectin-driven zinc withholding. No dose and no clinical recommendation are stated.
+
+#### Chapter 12. Fungal and Archaeal Metallomes
+
+- DOI: https://doi.org/10.83376/mm.v1.ch12
+- Page: https://microbialmetallomics.com/volume-1/ch-12
+- Keywords: Fungi; Archaea; Methanogen
+
+Fungi and archaea handle metals with proteins bacteria do not share. Aspergillus fumigatus needs siderophores to be virulent and retunes zinc when iron is scarce. Cryptococcus compartmentalizes zinc in two phases. Candida is a target for metal-homeostasis drugs that are not azoles. Gut methanogens, chiefly Methanobrevibacter smithii, make methane with the nickel cofactor F430. A claim that F430 causes methane-predominant irritable bowel syndrome stays flagged. The abstracts show colonization, detection, and association, not that mechanism.
+
+#### Chapter 13. Detoxification, Efflux, Biotransformation, and Prophage Induction
+
+- DOI: https://doi.org/10.83376/mm.v1.ch13
+- Page: https://microbialmetallomics.com/volume-1/ch-13
+- Keywords: Biosorption; Glutathione; Methylmercury; MRP
+
+Two defenses sit in series. Commensals can bind or compete for metals in the gut lumen. Host glutathione can bind soft metals and send the conjugates out in bile, where the same lumen can trap them or let them be reabsorbed. The causal step from that gut binding to brain glutathione and to human neuroinflammation is not shown. It is stated here as Hypothesis. Methylation of mercury proceeds in both directions and is boxed separately. Pumps are treated in Chapter 11. Glial glutathione supply is treated in Chapter 25. Glyoxalase is treated in Chapter 15.
+
+#### Chapter 14. Metal-Antibiotic Co-Selection and Medical and Dental Alloys
+
+- DOI: https://doi.org/10.83376/mm.v1.ch14
+- Page: https://microbialmetallomics.com/volume-1/ch-14
+- Keywords: Co-selection; Alloy; Implant
+
+Metals can co-occur with antibiotic resistance genes on mobile elements and in polluted soils, marshes, wastewater, and animal litter. That association is not observed at every site. A zinc dosing study did not find uniform intensification of a resistome, and a mercury and arsenic brownfield without antibiotic input showed no correlation between metal resistance and antibiotic resistance genes. Implants and dental alloys release cobalt, chromium, and titanium into tissue and can shape the peri-implant microbiome. Release is not, by itself, evidence that the implant selected a resistant pathogen. Chapter 13 addresses efflux and environmental methylation. The present chapter addresses selection and alloys.
+
+#### Chapter 15. Nickel-Dependent Enzymes and the Pathogens That Depend on Them
+
+- DOI: https://doi.org/10.83376/mm.v1.ch15
+- Page: https://microbialmetallomics.com/volume-1/ch-15
+- Keywords: Urease; NiFe-hydrogenase; Glyoxalase I; Nickel uptake; Helicobacter pylori
+
+Humans have no known nickel enzyme. Many bacteria and archaea do. This chapter explains three of those enzymes in mechanistic detail: nickel urease, which converts urea to ammonia and establishes an alkaline niche; NiFe-hydrogenase, which allows microbes to use hydrogen as an energy currency in the gut and in the stomach; and glyoxalase I, whose bacterial form is nickel-activated while the human enzyme uses zinc. Uptake and regulation (NikABCDE, NixA, Hpn, NikR, and Nur) are the supply chain. Case studies cover Helicobacter pylori, Campylobacter jejuni, Klebsiella, Proteus mirabilis, Staphylococcus aureus, and gut methanogens, with their places on or off the 2024 WHO bacterial list. Nickel sequestration, including dimethylglyoxime, is discussed only as preclinical, animal-model, and mechanistic evidence. It is not a clinical recommendation.
+
+#### Chapter 16. Nutritional Immunity and Immune-Cell Metallomics
+
+- DOI: https://doi.org/10.83376/mm.v1.ch16
+- Page: https://microbialmetallomics.com/volume-1/ch-16
+- Keywords: Nutritional immunity; Calprotectin; Hepcidin
+
+Host withholding by calprotectin, transferrin, and hepcidin is the written core. Lactoferrin is an iron-binding glycoprotein of milk and exocrine secretions. The low-pH granule claim stays Association. Phagosomal copper delivery by ATP7A is a cell-line result, graded Association. Calprotectin can be oxidatively inactivated. Yersinopine and yersiniabactin are additional microbial counters. T-cell activation, macrophage polarization, trained immunity, a U-shaped defense curve, and phagosomal zinc intoxication stay Hypothesis.
+
+### Part IV. Exposure, Dysbiosis, and Clinical Paradoxes
+
+#### Chapter 17. One Health and the Soil-to-Body Gradient
+
+- DOI: https://doi.org/10.83376/mm.v1.ch17
+- Page: https://microbialmetallomics.com/volume-1/ch-17
+- Keywords: One Health; Soil; Rice cadmium
+
+Cadmium in paddy soil reaches people through rice. A Jiangsu model estimated that about 15 percent of soil cadmium entered the grain and about 3 percent of grain cadmium was bioaccessible to the body. Bacteria and exopolysaccharides can hold cadmium and lead in soil, and phosphate or silicate treatments can lower cadmium bioaccessibility in a leafy vegetable. Manure, wastewater, and duck litter carry antibiotic resistance genes together with metal resistance genes. A Houston study measured urine metals in children living near industry in environmental-justice neighborhoods. It does not, in the abstract that was read, finish a comparison of who carries the larger body burden. No soil standard and no diet are set.
+
+#### Chapter 18. How Heavy Metals Drive Dysbiosis
+
+- DOI: https://doi.org/10.83376/mm.v1.ch18
+- Page: https://microbialmetallomics.com/volume-1/ch-18
+- Keywords: Dysbiosis; Arsenic; Gut microbiome
+
+Lead, arsenic, cadmium, and methylmercury change gut communities in mice, infants, or adult volunteers, depending on the study. The microbiome can protect mice from arsenic lethality, and germ-free or antibiotic-treated mice retain more arsenic in organs. Methylmercury elimination half-lives in 27 volunteers ranged from 28 to 90 days, and demethylation activity was part of that investigation. A four-step cascade from metal poisoning of anaerobes to human neuroinflammation is not demonstrated as a causal chain. Proposed gut-to-glia mechanisms that lack a primary paper remain hypotheses, including the proposed bridge from luminal binding to brain glutathione.
+
+#### Chapter 19. Early-Life Windows and Developmental Programming
+
+- DOI: https://doi.org/10.83376/mm.v1.ch19
+- Page: https://microbialmetallomics.com/volume-1/ch-19
+- Keywords: Early life; Iron fortification; Lead
+
+The first year is when a gut community assembles and when lead, cadmium, arsenic, and iron interventions meet that community. Kenyan trials found that iron fortification can favor pathogenic enterobacteria and intestinal inflammation. A much larger Bangladeshi trial did not change diversity or diarrhea in its primary analysis, with unadjusted shifts toward fewer commensals and more potential pathogens, especially in children who were already iron replete. Maternal bone can release lead in pregnancy. Breast milk and formula carry measured metals. None of this is a feeding rule or a chelation plan.
+
+#### Chapter 20. Inhalational Vectors: Tobacco, Vaping, and the Mucociliary Route
+
+- DOI: https://doi.org/10.83376/mm.v1.ch20
+- Page: https://microbialmetallomics.com/volume-1/ch-20
+- Keywords: Cadmium; Electronic cigarette; Lung microbiome
+
+Cigarettes and electronic cigarettes deliver metals that diet also delivers, especially cadmium, and the body stores cadmium for decades. Coils transfer metals into e-cigarette aerosol. The lung is not sterile, and animal exposures to cigarette smoke, cadmium oxide nanoparticles, and nickel oxide nanoparticles change lung or gut communities. Nickel carbonyl is not established by these abstracts. No smoking-cessation product and no exposure limit is recommended here.
+
+#### Chapter 21. Dietary Metallomics: The Nickel Asymmetry and Heme Iron
+
+- DOI: https://doi.org/10.83376/mm.v1.ch21
+- Page: https://microbialmetallomics.com/volume-1/ch-21
+- Keywords: Dietary nickel; Heme; Contact allergy
+
+Dietary exposure includes nickel that humans do not incorporate into a known enzyme, and heme iron from which gut bacteria extract iron with a dechelatase. Total-diet studies estimate nickel intake. Contact allergy is a cutaneous TLR4-mediated event, not a validated systemic syndrome. Heme from red meat is associated with colon cancer in a meta-analysis and, in mice, the microbiota is required for heme-driven epithelial hyperproliferation. Iron fortification trials are treated in Chapter 19. No diet and no patch-test cutoff is prescribed.
+
+#### Chapter 22. The Bioavailability Paradox: Speciation and Host-Microbe Partitioning
+
+- DOI: https://doi.org/10.83376/mm.v1.ch22
+- Page: https://microbialmetallomics.com/volume-1/ch-22
+- Keywords: Arsenic speciation; Bioaccessibility; Phytate
+
+A total metal in food is a sum of chemical species. In rice, inorganic arsenic and dimethylarsinic acid are different species, and their shares differ by region, by cultivar, and by whether the grain is brown or white. Boiling in arsenate-bearing water and a laboratory digestion change the species that a raw-grain survey measured. Brown rice in one paired set held more total arsenic and still showed lower arsenic bioaccessibility where phytate and minerals were higher. Belgian cacao products contribute an estimated share of dietary cadmium, and that estimate moves when bioaccessibility is included. Fermentation-like incubation changes cadmium ligands in the cacao nib. Phytate inhibits iron absorption in a human meal experiment and is reviewed as a zinc inhibitor, yet the phytate-to-zinc ratio is a weak universal predictor. Gut bacteria can sorb and transform arsenic, including arsenobetaine, in defined experiments. Exposure estimates are graded Association. A health effect that the abstract does not measure is a hypothesis. A speciation method is not a clinical limit.
+
+#### Chapter 23. Metalloestrogens, the Estrobolome, and Extra-Intestinal Niches
+
+- DOI: https://doi.org/10.83376/mm.v1.ch23
+- Page: https://microbialmetallomics.com/volume-1/ch-23
+- Keywords: Metalloestrogen; Estrogen receptor; Estrobolome
+
+Cadmium can activate estrogen receptor alpha in cell assays, including the hormone-binding domain, and it can raise the activity of two constitutively active receptor mutants that estradiol did not further activate. In ovariectomized animals it produced estrogen-like changes in the uterus and mammary gland. Those results are not a human breast-cancer rate. Narrative reviews list nickel among proposed metalloestrogens and leave the breast-cancer hypothesis unconfirmed. Estrogen-related receptor gamma responds to calcium and to cadmium in liver and breast cell systems. The estrobolome is a set of microbial enzymes that can regenerate estrogens from glucuronides in vitro. One enzyme inhibitor did not shrink tumors in a mouse breast-cancer model. Microbiome studies of endometriosis and of breast cancer are kept at the grade of their abstracts. Abstracts that do not name a metal are not read as metal evidence. No concentration is printed, and no treatment is recommended.
+
+#### Chapter 24. Metallomic Signatures, Oncometallomics, and Computational Integration
+
+- DOI: https://doi.org/10.83376/mm.v1.ch24
+- Page: https://microbialmetallomics.com/volume-1/ch-24
+- Keywords: Signature; Oncometallomics; Confounding
+
+Multi-element patterns in serum and in tumor tissue are graded Association unless a paper shows the metal doing the harm. A model that separates stored samples is not a screening test. Maps of tumor bacteria do not measure metals. Host redistribution and microbial metal metabolism are not separated inside one cancer in the literature reviewed in this chapter. One colon tumor links elemental images to spatial transcripts and remains a proof of concept. Machine learning here sorts measurements. It does not diagnose. Urease is treated in Chapter 15. Colibactin and an iron requirement of those Escherichia coli are not results in these abstracts.
+
+### Part V. Metallotherapeutics, Live Biotherapeutics, and Repurposed Pharmacology
+
+#### Chapter 25. Selective Chelation and Luminal Sequestration
+
+- DOI: https://doi.org/10.83376/mm.v1.ch25
+- Page: https://microbialmetallomics.com/volume-1/ch-25
+- Keywords: Chelation; Dimethylglyoxime; Nickel; Iron; Copper
+
+Selective ligands are intended to bind one metal and leave the rest. Dimethylglyoxime remains the nickel case, graded only as animal model and mechanistic work. Copper ligands in the literature reviewed in this chapter often fail that criterion: a commentary on PSP ligands, Salpyran chemistry that prefers iron(III), and the extracellular zinc chelator ZX1, which follows Irving-Williams order and empties cellular copper. Deferoxamine, deferiprone, and deferasirox are established chelation for transfusional iron overload in thalassemia. They are not treatments for a microbe, and this chapter sets no dose. Aluminum hydroxide given as a phosphate binder intoxicated children with azotemia who were not on dialysis. An oral chitosan polymer countered lead and cadmium in mice. Nicotianamine carries iron(II) across intestinal cells on PAT1. A gut-restricted copper framework lowered copper burden in rats and in ATP7B-deficient mice, which is an animal result in Wilson disease models. Astrocytes supply glutathione precursors to neurons. Precursor claims that still lack a primary paper, including barrier routes for NAC and NACET, GlyNAC transport, inert HgSe, and sulforaphane control of GCL and MRP1, stay Hypothesis. A human gut-to-brain glutathione effect stays Hypothesis. Chapter 13 holds the luminal and biliary half.
+
+#### Chapter 26. Metal-Based and Mismetallation Drugs
+
+- DOI: https://doi.org/10.83376/mm.v1.ch26
+- Page: https://microbialmetallomics.com/volume-1/ch-26
+- Keywords: Cefiderocol; Gallium; Bismuth
+
+Several antibacterial agents exploit microbial metal handling by design. Cefiderocol is a cephalosporin that enters Gram-negative bacteria through siderophore uptake and binds penicillin-binding protein 3. Gallium acts as an iron mimic and disrupts iron metabolism in Pseudomonas in vitro, in a murine model, and in a phase 1 study of cystic fibrosis lung infection. Bismuth-containing quadruple therapy is an established, trial-tested Helicobacter regimen rather than a novel metal therapeutic. Silver ions cause detachment of the bacterial cytoplasmic membrane from the cell wall. Copper ionophores such as disulfiram have been characterized in cancer-cell models, not as anti-infective agents. No dose or regimen is derived from the evidence reviewed in this chapter.
+
+#### Chapter 27. Hidden Metallopharmacology, Live Biotherapeutics, and Redistribution Safety
+
+- DOI: https://doi.org/10.83376/mm.v1.ch27
+- Page: https://microbialmetallomics.com/volume-1/ch-27
+- Keywords: Bacitracin; Disulfiram; Redistribution
+
+Some drugs need a metal the label does not advertise. Bacitracin requires zinc for activity and can bind other divalent metals. Disulfiram can carry copper into cancer cells. That pair is preclinical oncology, not an infection treatment, and it is not cleared here as safe for the liver. Vancomycin as a zinc drug and loratadine as a BmtA inhibitor were not found as metal papers in the assembled literature and stay Hypothesis. Lactobacillus plantarum CCFM8610 was tested against acute cadmium in mice. Lactic acid bacteria remove lead and cadmium from water. Saccharomyces cerevisiae biomass binds arsenite in wastewater experiments. Saccharomyces boulardii as a human metal sponge is not that evidence. Bone lead moves during pregnancy, lactation, and menopausal demineralization. A chelator that pulls on that store can, in principle, raise blood lead before excretion. That redistribution risk stays a safety hypothesis until a chelation trial is the citation. No probiotic and no chelator dose are recommended.
+
+## Site index (same as /llms.txt)
+
+> Microbial metallomics is the integrated study of the metals and metalloids a microbe uses, stores, senses, and competes for. This site is an independent, comprehensively cited field guide: the science, the metals, the methods, the microbiome/health connections, applications, the research landscape, a who's who, an in-depth glossary, a research library of paper reviews, original research, and a blog developing the metal–microbiome–disease axis.
+
+Core thesis (the metal–microbiome–disease axis): heavy-metal exposure reshapes the gut microbiome, and microbiome disruption drives disease, so heavy-metal exposure can drive disease through this microbiome-mediated mechanistic pathway. See /blog/metal-microbiome-disease-axis.
+
+## Textbook series
+
+The Microbial Metallomics textbook series is published by the Institute of Contaminant Standards (Marina del Rey, California). Series page: https://microbialmetallomics.com/textbooks. Chapter abstracts for every volume: https://microbialmetallomics.com/llms-full.txt
+
+### Volume 1
+- Title: Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis
+- Editor: Karen Pendergrass (https://microbialmetallomics.com/people/karen-pendergrass; ORCID record: https://orcid.org/0000-0002-2348-7259)
+- Publisher: Institute of Contaminant Standards
+- Published: 2026-11-30
+- DOI: https://doi.org/10.83376/mm.v1 (registered with DataCite, prefix 10.83376)
+- Volume page with full contents: https://microbialmetallomics.com/volume-1
+- Free preview (PDF): https://microbialmetallomics.com/books/mm-vol1-preview.pdf
+- Format: digital edition (PDF); 27 chapters in five parts, each chapter with its own DOI and abstract page
+- License: the free edition (front matter, Chapters 1, 15, and 16) is CC BY 4.0
+- Cite as: Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis (Vol. 1). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v1
+
+### Volume 1 contents
+Part I. Foundations of Microbial Metallobiology
+- [Chapter 1. The Evolutionary Logic of the Microbial Metallome](https://microbialmetallomics.com/volume-1/ch-1). DOI: https://doi.org/10.83376/mm.v1.ch1
+- [Chapter 2. Coordination Chemistry, Metalloenzymes, and Organometallic Cofactors](https://microbialmetallomics.com/volume-1/ch-2). DOI: https://doi.org/10.83376/mm.v1.ch2
+- [Chapter 3. Metalloregulation and Intracellular Allocation](https://microbialmetallomics.com/volume-1/ch-3). DOI: https://doi.org/10.83376/mm.v1.ch3
+- [Chapter 4. Mismetallation, Ionic Mimicry, and Dual-Compartment Toxicity](https://microbialmetallomics.com/volume-1/ch-4). DOI: https://doi.org/10.83376/mm.v1.ch4
+
+Part II. Measuring the Metallome: Tools, Traps, and Standards
+- [Chapter 5. Bulk Quantification and Spatial Metallomics](https://microbialmetallomics.com/volume-1/ch-5). DOI: https://doi.org/10.83376/mm.v1.ch5
+- [Chapter 6. Chemical Speciation, Oxidation State, and Metalloproteomics](https://microbialmetallomics.com/volume-1/ch-6). DOI: https://doi.org/10.83376/mm.v1.ch6
+- [Chapter 7. Metal Isotopes and Natural Fractionation](https://microbialmetallomics.com/volume-1/ch-7). DOI: https://doi.org/10.83376/mm.v1.ch7
+- [Chapter 8. Pre-Analytical Artifacts and Matrix Effects](https://microbialmetallomics.com/volume-1/ch-8). DOI: https://doi.org/10.83376/mm.v1.ch8
+- [Chapter 9. Reference Materials, Inter-Lab Comparability, and Reporting Standards](https://microbialmetallomics.com/volume-1/ch-9). DOI: https://doi.org/10.83376/mm.v1.ch9
+
+Part III. Microbial Metal Homeostasis, Warfare, and Resistance
+- [Chapter 10. Metal Acquisition, Siderophore Piracy, and Polymicrobial Biofilms](https://microbialmetallomics.com/volume-1/ch-10). DOI: https://doi.org/10.83376/mm.v1.ch10
+- [Chapter 11. Metal Transport Systems: Import Cassettes, Receptors, Efflux Pumps, and Ionophores](https://microbialmetallomics.com/volume-1/ch-11). DOI: https://doi.org/10.83376/mm.v1.ch11
+- [Chapter 12. Fungal and Archaeal Metallomes](https://microbialmetallomics.com/volume-1/ch-12). DOI: https://doi.org/10.83376/mm.v1.ch12
+- [Chapter 13. Detoxification, Efflux, Biotransformation, and Prophage Induction](https://microbialmetallomics.com/volume-1/ch-13). DOI: https://doi.org/10.83376/mm.v1.ch13
+- [Chapter 14. Metal-Antibiotic Co-Selection and Medical and Dental Alloys](https://microbialmetallomics.com/volume-1/ch-14). DOI: https://doi.org/10.83376/mm.v1.ch14
+- [Chapter 15. Nickel-Dependent Enzymes and the Pathogens That Depend on Them](https://microbialmetallomics.com/volume-1/ch-15). DOI: https://doi.org/10.83376/mm.v1.ch15
+- [Chapter 16. Nutritional Immunity and Immune-Cell Metallomics](https://microbialmetallomics.com/volume-1/ch-16). DOI: https://doi.org/10.83376/mm.v1.ch16
+
+Part IV. Exposure, Dysbiosis, and Clinical Paradoxes
+- [Chapter 17. One Health and the Soil-to-Body Gradient](https://microbialmetallomics.com/volume-1/ch-17). DOI: https://doi.org/10.83376/mm.v1.ch17
+- [Chapter 18. How Heavy Metals Drive Dysbiosis](https://microbialmetallomics.com/volume-1/ch-18). DOI: https://doi.org/10.83376/mm.v1.ch18
+- [Chapter 19. Early-Life Windows and Developmental Programming](https://microbialmetallomics.com/volume-1/ch-19). DOI: https://doi.org/10.83376/mm.v1.ch19
+- [Chapter 20. Inhalational Vectors: Tobacco, Vaping, and the Mucociliary Route](https://microbialmetallomics.com/volume-1/ch-20). DOI: https://doi.org/10.83376/mm.v1.ch20
+- [Chapter 21. Dietary Metallomics: The Nickel Asymmetry and Heme Iron](https://microbialmetallomics.com/volume-1/ch-21). DOI: https://doi.org/10.83376/mm.v1.ch21
+- [Chapter 22. The Bioavailability Paradox: Speciation and Host-Microbe Partitioning](https://microbialmetallomics.com/volume-1/ch-22). DOI: https://doi.org/10.83376/mm.v1.ch22
+- [Chapter 23. Metalloestrogens, the Estrobolome, and Extra-Intestinal Niches](https://microbialmetallomics.com/volume-1/ch-23). DOI: https://doi.org/10.83376/mm.v1.ch23
+- [Chapter 24. Metallomic Signatures, Oncometallomics, and Computational Integration](https://microbialmetallomics.com/volume-1/ch-24). DOI: https://doi.org/10.83376/mm.v1.ch24
+
+Part V. Metallotherapeutics, Live Biotherapeutics, and Repurposed Pharmacology
+- [Chapter 25. Selective Chelation and Luminal Sequestration](https://microbialmetallomics.com/volume-1/ch-25). DOI: https://doi.org/10.83376/mm.v1.ch25
+- [Chapter 26. Metal-Based and Mismetallation Drugs](https://microbialmetallomics.com/volume-1/ch-26). DOI: https://doi.org/10.83376/mm.v1.ch26
+- [Chapter 27. Hidden Metallopharmacology, Live Biotherapeutics, and Redistribution Safety](https://microbialmetallomics.com/volume-1/ch-27). DOI: https://doi.org/10.83376/mm.v1.ch27
+
+## Preprints
+- [Heavy Metals, Microbial Metallomics, and the US Obesity Epidemic: A Mechanistic Examination of a Population-Level Metabolic Disruption](https://microbialmetallomics.com/papers/obesity-microbial-metallomics). DOI: https://doi.org/10.83376/mmet.obesity-microbial-metallomics
+
+## Authorship
+
+[Karen Pendergrass](https://microbialmetallomics.com/people/karen-pendergrass) writes this site’s essays, reviews, and research syntheses on microbial metallomics, heavy metals, and the microbiome. Her verified identity is linked from her [ORCID record](https://orcid.org/0000-0002-2348-7259). Microbial Metallomics is the publisher. Named coauthors and the authors of cited research retain their own credits.
+
+## Key concepts (each has a dedicated page under /glossary/)
+- [Calprotectin](https://microbialmetallomics.com/glossary/calprotectin): Calprotectin is an abundant neutrophil protein complex (an S100A8/S100A9 heterodimer) that helps defend the host by sequestering manganese and zinc from microbes, and is measured in stool as a biomarker of gut inflammation.
+- [Dissimilatory Metal Reduction](https://microbialmetallomics.com/glossary/dissimilatory-metal-reduction): Dissimilatory metal reduction is a form of anaerobic microbial respiration in which cells conserve energy by transferring respiratory electrons onto an oxidized metal, such as Fe(III), Mn(IV), or U(VI), used as the terminal electron acceptor.
+- [Irving–Williams Series](https://microbialmetallomics.com/glossary/irving-williams-series): The Irving–Williams series is the empirical order of thermodynamic stability for high-spin divalent first-row transition-metal complexes, Mn(II) < Fe(II) < Co(II) < Ni(II) < Cu(II) > Zn(II), which holds regardless of the ligand.
+- [Metal Intoxication](https://microbialmetallomics.com/glossary/metal-intoxication): Metal intoxication is the offensive arm of nutritional immunity in which host immune cells flood a trapped microbe with toxic excess copper and zinc to mismetalate its enzymes and destroy iron-sulfur clusters.
+- [Metal Sparing](https://microbialmetallomics.com/glossary/metal-sparing): Metal sparing is the remodeling of a microbe's proteome during metal starvation, in which metal-requiring proteins are replaced by isozymes that use a different metal or no metal at all, thereby reducing cellular demand for the scarce element.
+- [Metallochaperone](https://microbialmetallomics.com/glossary/metallochaperone): A metallochaperone is a soluble intracellular carrier protein that binds a specific metal ion and delivers it by direct protein-protein contact to a designated target enzyme or transporter.
+- [Metallome](https://microbialmetallomics.com/glossary/metallome): The metallome is the entirety of metal and metalloid species within a cell or organism, comprising free ions together with all metal- and metalloid-containing biomolecules.
+- [Metallomics](https://microbialmetallomics.com/glossary/metallomics): Metallomics is the integrated study of the metallome, the identity, quantity, distribution, coordination chemistry and biological function of all metals and metalloids in a cell, tissue or organism.
+- [Metallophore](https://microbialmetallomics.com/glossary/metallophore): A metallophore is a low-molecular-weight molecule secreted by microorganisms to bind and acquire a specific scarce metal ion from the environment or host.
+- [Metalloproteome](https://microbialmetallomics.com/glossary/metalloproteome): The metalloproteome is the complete set of metal-binding proteins in an organism or cell, encompassing every protein that requires a metal ion or metal cofactor for its structure or function.
+- [Metalloregulation](https://microbialmetallomics.com/glossary/metalloregulation): Metalloregulation is the process by which cells sense intracellular metal-ion concentrations through metal-responsive regulatory proteins that switch target genes on or off to maintain metal homeostasis.
+- [Metallostasis](https://microbialmetallomics.com/glossary/metallostasis): Metallostasis is the coordinated sensing, buffering, trafficking, and sparing of metal ions that keeps each essential metal's bioavailability within a narrow physiological range inside a cell.
+- [Mismetallation](https://microbialmetallomics.com/glossary/mismetallation): Mismetallation is the binding of a metalloprotein's metal site by the wrong metal ion, usually a more competitive one, which inactivates or misdirects the enzyme.
+- [Nutritional Immunity](https://microbialmetallomics.com/glossary/nutritional-immunity): Nutritional immunity is the host defense strategy of controlling transition-metal availability, withholding iron, zinc, and manganese or intoxicating microbes with copper and zinc, to limit the growth of invading pathogens.
+- [Siderophore](https://microbialmetallomics.com/glossary/siderophore): A siderophore is a small, high-affinity iron(III)-chelating molecule that microbes secrete to scavenge scarce environmental iron and import it into the cell.
+
+## Original research (Zenodo, by Karen Pendergrass / Paleo Foundation)
+- [Six Decades of Fertilizer Use Built a Legacy of Cadmium, Nickel, and Lead in Soils and Diets](https://microbialmetallomics.com/research/heavy-metals-in-fertilizers-contamination-trends): A food metallomics review (1960–2025) showing how phosphate and urea fertilizers loaded soils, crops, and diets with cadmium, nickel, lead, and chromium.
+- [Heavy Metals and Microbial Metallomics: A New Framework for the US Obesity Epidemic](https://microbialmetallomics.com/research/heavy-metals-microbial-metallomics-obesity-epidemic): How dietary cadmium, arsenic, lead, and nickel may disrupt gut microbial metallomics, driving dysbiosis, inflammation, and insulin resistance behind obesity.
+- [Developmental Readiness Is Not Toxicokinetic Safety: Heavy Metals in Vegetable-Based Baby Foods](https://microbialmetallomics.com/research/metal-vulnerability-vegetable-baby-foods): Developmental readiness for solids does not ensure toxicokinetic safety: leafy greens, brassicas and root crops concentrate lead, cadmium and arsenic in baby foods.
+- [Concentration-Based Heavy Metal Standards to Reduce Real Exposure in Infant and Child Foods](https://microbialmetallomics.com/research/hmtc-infant-child-food-standards-2026): HMTc 2026 sets concentration-based, as-sold action levels for lead, arsenic, cadmium, mercury, nickel and other heavy metals in infant and child foods.
+- [Nickel as a Catalytic Driver of Necrotizing Enterocolitis](https://microbialmetallomics.com/research/nickel-necrotizing-enterocolitis): Dietary nickel in infant formula may activate nickel-dependent microbial enzymes (urease, glyoxalase I) that drive necrotizing enterocolitis in preterm infants.
+- [A Unified Model for FIP-Associated Gingivitis in Cats: Disrupting Microbial Shielding and Restoring Nutritional Immunity](https://microbialmetallomics.com/research/lactoferrin-itraconazole-fip-gingivitis-cats): How itraconazole and lactoferrin may treat FIP-linked gingivitis in cats by disrupting polymicrobial biofilms and restoring metal-based nutritional immunity.
+- [Microbiome Medicine Journal: Restoring Causal Structure to Disease Through Microbial Metallomics](https://microbialmetallomics.com/research/microbiome-medicine-journal-volume-1): Microbiome Medicine Journal Vol. I sets out a mechanism-first framework linking microbial ecology, host metallome regulation, and metal dyshomeostasis to disease.
+- [From Dysbiosis to Dyshomeostasis: Reframing Parkinson's Through a Metallomic–Microbiome Lens](https://microbialmetallomics.com/research/parkinsons-dysbiosis-to-dyshomeostasis): A metallomics framework reframes Parkinson's as metal dyshomeostasis: iron, manganese, copper, zinc and nickel dysregulation drives dysbiosis and neuron loss.
+- [The MC1R–Parkinson's Link May Be a Metallomic Story, Not a Cosmetic One](https://microbialmetallomics.com/research/melanin-metal-parkinsons-redheads): A hypothesis linking MC1R red-hair variants to Parkinson's risk via melanin-metal chemistry: how copper, zinc, and iron shape neuromelanin's redox buffering.
+- [Parkinson's Disease as a Disorder of Metal Dyshomeostasis Amplified by Microbial Ecology](https://microbialmetallomics.com/research/microbial-metallomics-parkinsons-framework): A synthesis framework proposing Parkinson's disease begins with heavy-metal dyshomeostasis that drives ferroptosis, gut dysbiosis, and α-synuclein pathology.
+
+## Blog: the metal–microbiome–disease axis
+- [Tampon Metals and the Vaginal Microbiome: The Blind Spot in the Risk Assessment](https://microbialmetallomics.com/blog/tampon-metals-vaginal-microbiome-blind-spot): A toxicological risk assessment found tampon metals pose negligible systemic risk. But bioavailable there means absorbed into the blood, and the vaginal microbial community on the tampon surface was never assessed.
+- [The Metal-Microbiome-Disease Axis: How Heavy Metals May Drive Disease Through the Gut](https://microbialmetallomics.com/blog/metal-microbiome-disease-axis): Heavy-metal exposure reshapes the gut microbiome, and a disrupted microbiome drives disease. Chain those two well-evidenced links together and you get a mechanistic hypothesis: metals can cause disease through the microbiome. Here is the whole case, link by link, with the strength of the evidence named at each step.
+- [Arsenic and the Gut Microbiome: A Two-Way Street](https://microbialmetallomics.com/blog/arsenic-gut-microbiome-two-way): Inorganic arsenic remodels the gut community, and the community in turn governs how much arsenic your body absorbs, transforms, and excretes. The evidence for this bidirectional loop is strong in animals and suggestive in humans.
+- [Cadmium and the Gut Microbiome: A Hidden Route to Metabolic Disease](https://microbialmetallomics.com/blog/cadmium-gut-microbiome-metabolic-disease): A growing body of animal and human evidence suggests cadmium does not just poison cells directly. It reshapes the gut microbiome, breaches the intestinal barrier, and feeds the metabolic dysfunction that ends in fatty liver and diabetes.
+- [Feeding the Enemy: How Dietary Iron Reshapes the Gut Microbiome and Raises Enteric Infection Risk](https://microbialmetallomics.com/blog/dietary-iron-microbiome-enteric-infection): Most oral iron is never absorbed. It reaches the colon, where it favors enteropathogens over protective bacteria. Randomized trials in African infants show iron fortification remodels the microbiome, inflames the gut, and raises diarrhea risk.
+- [Does Lead Harm the Developing Brain Through the Gut Microbiome?](https://microbialmetallomics.com/blog/lead-gut-microbiome-neurodevelopment): Lead reshapes the gut microbiome in animals and children, and a growing body of work asks whether that dysbiosis is a hidden channel through which lead injures the developing brain.
+- [Mercury, Methylmercury, and the Microbiome: How Gut Microbes Shape Neurotoxic Risk](https://microbialmetallomics.com/blog/mercury-methylmercury-microbiome): Gut bacteria are active mercury chemists: they demethylate methylmercury and speed its excretion, mercury exposure reshapes the microbiome, and that feedback loop helps set an individual's neurotoxic risk.
+- [How Low-Dose Heavy Metals May Reshape the Gut Microbiome to Drive Obesity](https://microbialmetallomics.com/blog/metals-microbiome-obesity-metabolic-syndrome): A growing body of animal, mechanistic, and human evidence supports the hypothesis that chronic low-dose metal exposure is an upstream, microbiome-mediated contributor to obesity and metabolic syndrome.
+- [Metals, the Microbiome, and Parkinson's: A Gut-First Pathway to Neurodegeneration](https://microbialmetallomics.com/blog/metals-microbiome-parkinsons-neurodegeneration): Manganese, iron, and lead are epidemiologically tied to Parkinson's, and the gut microbiome may be the missing intermediary. Here is the evidence for a metal-microbiome-disease pathway to neurodegeneration.
+- [How Dietary Nickel Arms Gut Bacteria, and May Fuel Gut Disease](https://microbialmetallomics.com/blog/nickel-gut-microbiome-disease): Nickel is not just a nutrient, it is the cofactor that switches on urease and [NiFe]-hydrogenase in gut Enterobacteriaceae. Here is the evidence linking dietary nickel to necrotizing enterocolitis and IBD, and the gaps that remain.
+
+## Paper reviews (research library)
+- [Iron Fortification and the Kenyan Infant Gut Microbiome](https://microbialmetallomics.com/library/iron-fortification-kenyan-infant-microbiome): A full review of Jaeggi et al. (Gut 2015): iron-fortified porridge increased pathogenic E. coli and enterobacteria, cut bifidobacteria, and inflamed the gut in Kenyan infants.
+- [Childhood Blood Metals and the Gut Microbiome: Evidence from the GESTE Cohort](https://microbialmetallomics.com/library/childhood-blood-metals-microbiome-geste): GESTE cohort links childhood blood metals (Mn, Se, Cd, Hg, Pb) to gut microbiome composition in 6-7 year olds; manganese and selenium tied to bacterial phyla.
+- [A Multi-Omics + MR Enterography Model for Predicting Bowel Damage in Crohn's Disease](https://microbialmetallomics.com/library/crohns-multiomics-mre-bowel-damage): Two-center study fusing gut microbiome, fecal and serum metabolomics, and MR enterography into a model predicting cumulative Crohn's bowel damage (AUC 0.857).
+- [Gut Microbiome and Childhood Stunting in Low- and Middle-Income Countries](https://microbialmetallomics.com/library/gut-microbiome-childhood-stunting-lmic): Systematic review of 14 studies links childhood stunting in LMICs to inflammatory gut pathobionts and depleted butyrate producers, driving impaired linear growth.
+- [HERFD-XAS: High-Resolution X-ray Speciation of Biological Metals](https://microbialmetallomics.com/library/herfd-xas-metallomics): HERFD-XAS sharpens X-ray absorption spectra by rejecting core-hole broadening, resolving mercury, selenium, and arsenic speciation in dilute biological samples for metallomics.
+- [Iron Fortification, the Infant Gut Microbiome, and Diarrhea Risk](https://microbialmetallomics.com/library/iron-fortification-infant-microbiome-diarrhea): Iron fortification shifts the infant gut microbiome toward enterobacteria and pathogenic E. coli, cutting protective bifidobacteria and raising diarrhea risk.
+- [Iron Supplements and the Gut Microbiome in Reproductive-Age Women: A Randomized Controlled Trial](https://microbialmetallomics.com/library/iron-supplements-microbiome-reproductive-women): A 21-day randomized placebo-controlled trial found ferrous fumarate did not significantly alter fecal microbiome composition in Australian reproductive-age women.
+- [Iron- and Zinc-Biofortified Foods and the Gut Microbiota](https://microbialmetallomics.com/library/iron-zinc-biofortified-foods-gut-microbiota): Systematic review of iron/zinc-biofortified bean and wheat diets in the Gallus gallus model: staples raised SCFA-producing Lactobacillus and cut enteric pathogens.
+- [Lactobacillus plantarum 299v and Oral Iron Therapy Tolerance](https://microbialmetallomics.com/library/lactobacillus-plantarum-299v-oral-iron): A randomized trial shows the probiotic Lactobacillus plantarum 299v reduces oral iron side effects and improves iron status in iron-deficiency anemia patients.
+- [Lactoferrin vs. Ferrous Sulfate Through a Metallomics Lens](https://microbialmetallomics.com/library/lactoferrin-vs-ferrous-sulfate): Meta-analyses show oral lactoferrin can match or outperform ferrous sulfate for iron repletion, lowering IL-6 and hepcidin with fewer gut side effects.
+- [Intestinal Biomarkers and the Non-Motor Phenotype of Parkinson's Disease](https://microbialmetallomics.com/library/parkinsons-intestinal-biomarkers-nonmotor): Parkinson's patients with constipation show higher fecal calprotectin, reduced SCFAs, lower gut diversity, and greater IBD genetic risk, linking gut inflammation to non-motor severity.
+- [Pediatric Gut Microbiome Composition in Health: What a Systematic Review Reveals](https://microbialmetallomics.com/library/pediatric-gut-microbiome-health-review): A systematic review of 42 studies finds geography, diet, and 16S sequencing method, not age, shape healthy children's Firmicutes/Bacteroidetes gut profiles.
+- [Perinatal Tobacco Exposure Reshapes the Child Gut Microbiota](https://microbialmetallomics.com/library/perinatal-tobacco-child-gut-microbiota): A Spanish birth-cohort study found prenatal tobacco smoke, a source of cadmium and lead, lowers gut Akkermansia and raises Dorea in children by age 7.
+- [Prenatal Acetaminophen, the Infant Gut Microbiome, and Childhood Cognition](https://microbialmetallomics.com/library/prenatal-acetaminophen-microbiome-cognition): GESTE cohort links prenatal acetaminophen and caffeine to childhood gut microbiome shifts and cognition; Proteobacteria abundance modified WISC-IV scores.
+- [Prenatal Metal Exposure, the Gut Microbiome, and Childhood Intestinal Inflammation](https://microbialmetallomics.com/library/prenatal-metals-microbiome-child-inflammation): A 2024 PROGRESS cohort study links prenatal copper and cesium exposure, interacting with specific gut microbes, to elevated fecal calprotectin in children.
+- [Arsenic Exposure Reshapes the Gut Microbiome of Bangladeshi Children, Enriching Resistance-Carrying E. coli](https://microbialmetallomics.com/library/arsenic-gut-ecoli-children-bangladesh): Arsenic-exposed Bangladeshi children carry more gut Proteobacteria and E. coli bearing arsenic-resistance (ars) and antibiotic-resistance-like genes, a metal-microbiome case study.
+- [Copper in Infectious Disease: Both Sides of the Penny](https://microbialmetallomics.com/library/copper-infectious-disease-both-sides): How the immune system weaponizes copper against pathogens: macrophage copper bursts, phagosomal intoxication, fungal copper detox, and copper nutritional immunity.
+- [Gallium as an Iron Mimic: Disrupting Pseudomonas Iron Metabolism in Cystic Fibrosis](https://microbialmetallomics.com/library/gallium-cystic-fibrosis-pseudomonas): Gallium substitutes for iron to sabotage Pseudomonas aeruginosa iron metabolism. A Phase 1 CF trial (Goss et al., Sci Transl Med 2018) found IV gallium improved lung function.
+- [The Human Microbiome Across Body Sites: Gut, Skin, Oral, Vaginal and Lung](https://microbialmetallomics.com/library/heavy-metals-gut-microbiota-review): How the human microbiome differs across the gut, skin, oral, vaginal and lung niches, how it is acquired and disrupted, and why heavy-metal exposure matters.
+- [Heavy Metals and the Gut Microbiota: A Systematic Review](https://microbialmetallomics.com/library/heavy-metals-gut-microbiota-systematic-review): Systematic review of 12 human studies links arsenic, lead, mercury, and cadmium exposure to gut microbiota dysbiosis, leaky gut, and disease, with dietary mitigation.
+- [Iron Chelation Therapy in Transfusion-Dependent Thalassemia](https://microbialmetallomics.com/library/iron-chelation-therapy-thalassemia): Clinical review of deferoxamine, deferiprone, and deferasirox for transfusion iron overload in thalassemia, covering cardiac and hepatic iron outcomes measured by MRI T2*.
+- [Metal Availability and Immune Function During Infection](https://microbialmetallomics.com/library/metal-availability-immune-function-infection): How zinc, iron, manganese, and copper availability shapes neutrophil and macrophage function during infection through nutritional immunity, calprotectin, and phagosomal metal handling.
+- [Nutritional Immunity and Trace Metals in Infection](https://microbialmetallomics.com/library/nutritional-immunity-trace-metals-infection): How the host uses iron, zinc, manganese and copper handling as nutritional immunity to starve or poison pathogens, plus metal-based therapeutic strategies.
+- [Prebiotics Blunt the Gut Cost of Iron-Fortified Cereal in Kenyan Infants](https://microbialmetallomics.com/library/prebiotic-iron-cereal-kenyan-infants): In a Kenyan infant RCT, adding prebiotic GOS/FOS to iron-fortified cereal raised iron absorption 60% and reduced gut inflammation, pathogens, and dysbiosis.
+- [Prenatal Lead Exposure and the Childhood Gut Microbiome](https://microbialmetallomics.com/library/prenatal-lead-childhood-gut-microbiome): Prenatal lead exposure is negatively linked to the childhood gut microbiome: metagenomics from a Mexico City cohort ties maternal Pb to fewer beneficial bacteria.
+- [Prenatal Metal Exposure, the Gut Microbiome, and Childhood Depression](https://microbialmetallomics.com/library/prenatal-metals-microbiome-childhood-depression): A Mexico City birth-cohort study links a prenatal zinc-cobalt profile plus specific gut bacteria to 15.4% higher childhood depression scores at ages 9-11.
+- [Spatial Metallomics in Colorectal Cancer: Copper-Immune and Iron-EMT Pathways](https://microbialmetallomics.com/library/spatial-metallomics-colorectal-cancer): Spatial metallomics pairs LA-ICP-TOF-MS with Visium transcriptomics in colorectal cancer, mapping copper to immune genes and iron to EMT at the tumor front.
+- [Proteome-Scale Mapping of Iron-Binding Proteins in Bread Wheat](https://microbialmetallomics.com/library/wheat-iron-binding-proteome): A proteome-wide scan of bread wheat mapped ~600 iron-binding proteins with Fe(II)/Fe(III) sites coordinated by His, Glu, Asp and Cys, aiding metallomics.
+- [Nitric Oxide Sensing by the [4Fe-4S] Regulator ArnR](https://microbialmetallomics.com/library/arnr-4fe4s-nitric-oxide-sensing): ArnR uses a [4Fe-4S] cluster to sense nitric oxide: NO nitrosylates the cluster, abolishing DNA binding and derepressing nitrate-respiration and hmp genes.
+- [Maternal Metallomic Profiles in Pregnancy with Obesity: A Secondary Analysis of UPBEAT](https://microbialmetallomics.com/library/heavy-metals-obesity-pregnancy-upbeat): UPBEAT analysis profiled 18 serum metals in 755 pregnant women with obesity: elevated manganese linked to antepartum hemorrhage, phosphorus to NICU care.
+- [The Iron Metalloproteome of Pseudomonas aeruginosa Under Oxic and Anoxic Conditions](https://microbialmetallomics.com/library/iron-metalloproteome-pseudomonas): Native metalloproteomics maps how Pseudomonas aeruginosa partitions iron across four protein complexes, with denitrification raising iron demand in anoxia.
+- [Iron-Sulfur Clusters and Oxygen in Human Disease](https://microbialmetallomics.com/library/iron-sulfur-clusters-oxygen-disease): How iron-sulfur (Fe-S) cluster biogenesis and oxygen shape human disease: NFS1 in lung cancer, hyperoxia injury, and hypoxia therapy for Friedreich ataxia.
+- [[NiFe]-Hydrogenase Cofactor Biosynthesis and the Hyp Maturation Proteins (HypA-F) in E. coli](https://microbialmetallomics.com/library/nife-cofactor-biosynthesis-ecoli): How E. coli builds the NiFe(CN)2CO cofactor of [NiFe]-hydrogenases: the HypA-F maturation proteins, cyanide and CO ligand synthesis, and nickel insertion.
+- [The Zinc Clasp: How Zn2+ Shapes T-Cell Signaling](https://microbialmetallomics.com/library/zinc-clasp-cd4-cd8-lck-tcell): The zinc clasp is a Zn2+-bridged interface that tethers the kinase Lck to CD4 and CD8 coreceptors, a labile-zinc switch central to T-cell activation and immunity.
+
+## Core pages
+- [The Science](https://microbialmetallomics.com/science)
+- [The Metals](https://microbialmetallomics.com/metals)
+- [Methods](https://microbialmetallomics.com/methods)
+- [Metals & the Microbiome](https://microbialmetallomics.com/microbiome)
+- [Applications](https://microbialmetallomics.com/applications)
+- [Research Landscape](https://microbialmetallomics.com/landscape)
+- [Who's Who](https://microbialmetallomics.com/people)
+- [Research hub](https://microbialmetallomics.com/research)
+- [Blog](https://microbialmetallomics.com/blog)
+- [Glossary](https://microbialmetallomics.com/glossary)
+- [Paper Reviews](https://microbialmetallomics.com/library)
+- [FAQ](https://microbialmetallomics.com/faq)
+
+## Critical Commentary
+- [Critical Commentary](https://microbialmetallomics.com/commentary): Independent assessments of published papers and their limitations.
+- [Tampon Metals and the Vaginal Microbiome](https://microbialmetallomics.com/blog/tampon-metals-vaginal-microbiome-blind-spot): Karen Pendergrass on systemic risk assessment and unmeasured local microbial effects.
+
+## Host metal defenses and unexpected metal biology
+
+Narrative research syntheses with source-linked claims, model boundaries, and clearly identified future research questions.
+
+- [Host metal defenses](https://microbialmetallomics.com/host-metal-defense): Explore lactoferrin, hepcidin, glutathione and biliary metal handling: how host compartments change microbial access, and what the evidence makes possible.
+- [Unexpected metal biology](https://microbialmetallomics.com/unexpected-metal-biology): Investigate vancomycin and zinc, silymarin metal binding, and probiotic yeast biosorption through primary studies, competing explanations, and next questions.
+- [Lactoferrin: iron withholding and microbial countermeasures](https://microbialmetallomics.com/library/lactoferrin-iron-withholding-microbial-countermeasures): How lactoferrin withholds iron, disrupts microbial behavior, and faces bacterial countermeasures, and what oral human studies actually establish.
+- [Hepcidin and ferroportin: iron redistribution in host defense](https://microbialmetallomics.com/library/hepcidin-ferroportin-iron-redistribution): How hepcidin controls ferroportin, redistributes iron during inflammation, and creates different tradeoffs for microbes and red-cell production.
+- [Transferrin, ferritin and the race to recycle heme](https://microbialmetallomics.com/library/transferrin-ferritin-heme-recycling): How transferrin, ferritin, haptoglobin and hemopexin route iron, protect tissue and face microbial piracy, and which experiments distinguish those effects.
+- [Glutathione, metals and the mitochondrial reserve](https://microbialmetallomics.com/library/glutathione-metals-mitochondria-drug-metabolism): How glutathione supports enzymes, binds metals and enters mitochondria, and what drug metabolism does and does not establish about shared cellular reserve.
+- [Bile, metal export and the route back](https://microbialmetallomics.com/library/bile-acids-biliary-metal-excretion): Bile carries metal-containing cargo, but bile acids, glutathione complexes, copper pumps and microbial transformations govern different steps toward elimination.
+- [Vancomycin and zinc: starvation, assembly and resistance](https://microbialmetallomics.com/library/vancomycin-zinc-binding-antimicrobial-mechanisms): Vancomycin can bind zinc, yet added zinc can also strengthen its activity in resistant bacteria. The experiments distinguish starvation from drug assembly.
+- [Silymarin, metal binding and the liver](https://microbialmetallomics.com/library/silymarin-metal-binding-liver-evidence): Milk-thistle chemistry can bind or reduce metals, but nickel protection, lead measurements and human liver trials answer different mechanistic questions.
+- [Can probiotic yeast carry metals out of the gut?](https://microbialmetallomics.com/library/saccharomyces-boulardii-metal-biosorption): How Saccharomyces boulardii and other yeasts bind lead, arsenic and mercury, and which experiments can distinguish adsorption from lasting removal.

@@ -7,6 +7,7 @@ from collections import Counter,deque
 from datetime import date
 import xml.etree.ElementTree as ET
 import json
+from site_files import is_google_verification
 ROOT=Path(__file__).resolve().parents[1]
 ORIGIN='https://microbialmetallomics.com'
 class Page(HTMLParser):
@@ -29,6 +30,7 @@ class Page(HTMLParser):
 pages={};errors=[]
 for path in ROOT.rglob('*.html'):
  if any(x.startswith('.') or x=='node_modules' for x in path.relative_to(ROOT).parts):continue
+ if is_google_verification(path, ROOT):continue
  p=Page(path.read_text())
  if p.noindex:continue
  route='/' if path.name=='index.html' else '/'+path.relative_to(ROOT).with_suffix('').as_posix()

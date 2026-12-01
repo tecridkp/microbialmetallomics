@@ -7,6 +7,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 from authorship import refresh_page, SCRIPT, attrs, nodes, types, ARTICLE_TYPES, Tags
+from site_files import is_google_verification
 
 AUTHORS = {p['name']: p for p in json.loads((ROOT / 'assets/data/people.json').read_text()) if p.get('siteAuthor')}
 
@@ -49,6 +50,8 @@ class Authorship(unittest.TestCase):
     def test_every_published_page_has_verified_research_identity(self):
         for path in ROOT.rglob('*.html'):
             if any(p.startswith('.') or p == 'node_modules' for p in path.relative_to(ROOT).parts):
+                continue
+            if is_google_verification(path, ROOT):
                 continue
             with self.subTest(page=str(path.relative_to(ROOT))):
                 source = path.read_text()

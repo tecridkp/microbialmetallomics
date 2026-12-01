@@ -4,7 +4,7 @@
       <circle cx="1.4" cy="1.4" r="1.4" fill="#006f5b" fill-opacity="0.06"/>
     </pattern>
   </defs>
-  <rect width="1200" height="630" fill="#fdfbf7"/>
+  <rect width="1200" height="630" fill="#ffffff"/>
   <rect width="1200" height="630" fill="url(#dots)"/>
   <g transform="translate(90,96)">
     <g stroke="#006f5b" stroke-width="3.2" fill="none">

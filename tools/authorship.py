@@ -9,6 +9,7 @@ from html.parser import HTMLParser
 import json
 import re
 from author_identity import author_byline, author_schema
+from site_files import is_google_verification
 
 ORIGIN = 'https://microbialmetallomics.com'
 BRAND = 'Microbial Metallomics'
@@ -149,6 +150,8 @@ def refresh_authorship(root):
     count = 0
     for path in sorted(root.rglob('*.html')):
         if any(part.startswith('.') or part == 'node_modules' for part in path.relative_to(root).parts):
+            continue
+        if is_google_verification(path, root):
             continue
         old = path.read_text()
         new = refresh_page(old, authors)

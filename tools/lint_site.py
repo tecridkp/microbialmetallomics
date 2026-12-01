@@ -19,6 +19,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 from check_citations import Document
+from site_files import is_google_verification
 
 ORIGIN = "https://microbialmetallomics.com"
 HOSTS = {"microbialmetallomics.com", "www.microbialmetallomics.com"}
@@ -57,7 +58,7 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
     files = public_files(root)
-    pages = {path: Document(path.read_text(encoding="utf-8")) for path in files if path.suffix == ".html"}
+    pages = {path: Document(path.read_text(encoding="utf-8")) for path in files if path.suffix == ".html" and not is_google_verification(path, root)}
     errors = []
     counts = Counter(pages=len(pages))
     ids = {path: {el.attrs["id"] for el in doc.elements if el.attrs.get("id")} for path, doc in pages.items()}
