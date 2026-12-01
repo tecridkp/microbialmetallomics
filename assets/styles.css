@@ -372,17 +372,6 @@ section { padding: 74px 0; }
 .band .btn-ghost { background: transparent; border-color: rgba(255,255,255,.3); color: #fff; }
 .band .btn-ghost:hover { border-color: #fff; color: #fff; }
 
-/* ---- footer ---- */
-.site-footer { border-top: 1px solid var(--line); padding: 56px 0 40px; margin-top: 20px; background: var(--surface); }
-.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 32px; }
-.foot-grid h5 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); margin: 0 0 14px; font-weight: 500; }
-.foot-grid a { display: block; color: var(--ink-soft); font-size: 14.5px; padding: 4px 0; }
-.foot-grid a:hover { color: var(--copper); text-decoration: none; }
-.foot-about p { color: var(--ink-soft); font-size: 14.5px; max-width: 34ch; }
-.foot-bottom { margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
-.foot-bottom p { margin: 0; font-size: 13px; color: var(--ink-mute); }
-.disclaimer { font-size: 12.5px; color: var(--ink-mute); max-width: 80ch; line-height: 1.6; }
-
 /* ---- misc ---- */
 .tag-inline { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--patina); background: var(--patina-tint); padding: 3px 9px; border-radius: 6px; }
 .hr { height: 1px; background: var(--line); border: 0; margin: 0; }
@@ -399,7 +388,6 @@ section { padding: 74px 0; }
   .menu-btn { display: inline-grid; }
   .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .people-grid { grid-template-columns: 1fr; }
-  .foot-grid { grid-template-columns: 1fr 1fr; gap: 26px; }
   .two-col { grid-template-columns: 1fr; }
   .toc { display: none; }
 }
@@ -410,7 +398,6 @@ section { padding: 74px 0; }
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr; }
   .band { padding: 40px 26px; }
-  .foot-grid { grid-template-columns: 1fr; }
   .compare tbody th { width: auto; }
 }
 

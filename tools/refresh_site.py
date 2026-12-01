@@ -79,8 +79,8 @@ def public_html():
 links=[('/textbooks','Textbooks'),('/metals','Metals atlas'),('/research','Research'),('/library','Paper Reviews'),('/disease-signatures','Disease signatures'),('/people',"Who’s Who"),('/commentary','Commentary')]
 nav='<nav class="nav-links" aria-label="Primary">'+''.join('<a href="'+url+'">'+title+'</a>' for url,title in links)+'</nav>'
 mega='''<div class="mega-menu" id="mega-menu"><div class="wrap"><div class="mega-grid"><div class="mega-col"><h5>Read the field</h5><a href="/textbooks"><b>Textbooks</b><span>The Microbial Metallomics textbook series</span></a><a href="/topics"><b>Topics</b><span>Explore the guide by subject</span></a><a href="/start-here"><b>Start here</b><span>The organizing thesis</span></a><a href="/metal-access"><b>Follow the metal</b><span>Form, compartment, and microbial access</span></a><a href="/science"><b>The Science</b><span>How microbes use and compete for metals</span></a><a href="/metals"><b>Metals atlas</b><span>Elements, mechanisms, and biological consequences</span></a><a href="/glossary"><b>Glossary</b><span>Find a term and its meaning</span></a><a href="/faq"><b>Frequently asked questions</b><span>Answers about microbes and metals</span></a><a href="/blog"><b>Essays</b><span>The metal–microbiome–disease axis</span></a></div><div class="mega-col"><h5>Work with the evidence</h5><a href="/host-metal-defense"><b>Host metal defenses</b><span>Binding, routing, buffering, and export</span></a><a href="/unexpected-metal-biology"><b>Unexpected metal biology</b><span>Surprising interactions, investigated</span></a><a href="/disease-signatures"><b>Disease signatures</b><span>Metal patterns, microbial mechanisms, next experiments</span></a><a href="/evidence"><b>Evidence explorer</b><span>Search, filter, and export the catalog</span></a><a href="/library"><b>Paper Reviews</b><span>Studies, read in context</span></a><a href="/commentary"><b>Critical Commentary</b><span>Close readings and open questions</span></a><a href="/methods"><b>Methods comparison</b><span>Match a tool to a question</span></a><a href="/evidence-guide"><b>Evidence guide</b><span>Design, inference, and publication status</span></a></div><div class="mega-col"><h5>People &amp; participation</h5><a href="/people"><b>Who’s Who</b><span>Researchers, expertise, and public contacts</span></a><a href="/projects"><b>Research questions</b><span>Proposed directions and missing measurements</span></a><a href="/contribute"><b>Contribute or correct</b><span>Prepare a sourced suggestion</span></a><a href="/reading-list"><b>Saved reading</b><span>Your list on this browser</span></a><a href="/about"><b>About this resource</b><span>Purpose and affiliations</span></a></div><div class="mega-col"><h5>Follow &amp; understand</h5><a href="/newsletter"><b>Follow the field</b><span>Ways to keep up with new writing</span></a><a href="/feeds"><b>RSS feeds</b><span>All writing or a selected section</span></a><a href="/updates"><b>Latest &amp; changes</b><span>New articles and site revisions</span></a><a href="/editorial"><b>Editorial standards</b><span>Sources, disclosures, and corrections</span></a><a href="/landscape"><b>Research Landscape</b><span>Journals, facilities, and milestones</span></a></div></div></div></div>'''
-footerlinks='<p class="utility-links"><a href="/about">About</a><a href="/editorial">Editorial standards</a><a href="/editorial#privacy">Privacy</a><a href="/contribute">Contribute / correct</a><a href="/feeds">RSS</a><a href="/updates">Updates</a><a href="/reading-list">Saved reading</a></p>'
-footercredit='<p class="project-credit">© 2026 Microbial Metallomics. A project associated with <a href="https://microbiomemedicine.com/">Microbiome Medicine</a> and <a href="https://www.wikibiome.com/">Wikibiome.com</a>.</p>'
+footer = (ROOT / 'tools/site-footer.html.in').read_text().rstrip()
+footer_pattern = re.compile(r'<footer class="site-footer"(?: id="site-footer")?>.*?</footer>', re.S)
 cat_hash=hashlib.sha256((ROOT/'assets/data/articles.json').read_bytes()).hexdigest()[:12]
 for p in public_html():
  s=p.read_text()
@@ -95,8 +95,9 @@ for p in public_html():
  s=s.replace('</head>','<meta name="reading-catalogue" content="/assets/data/articles.json?v='+cat_hash+'">\n</head>')
  if 'rel="alternate" type="application/rss+xml"' not in s:s=s.replace('</head>','<link rel="alternate" type="application/rss+xml" title="Microbial Metallomics — all writing" href="/feeds/all.xml">\n</head>')
  s=s.replace('<a href="/#newsletter">Newsletter</a>','<a href="/newsletter">Follow the field</a>')
- if 'class="utility-links"' not in s:s=s.replace('<div class="foot-bottom">','<div class="foot-bottom">'+footerlinks)
- s=re.sub(r'<p(?: class="project-credit")?>© \d{4} Microbial Metallomics\..*?</p>',footercredit,s,flags=re.S)
+ s, footer_count = footer_pattern.subn(lambda _: footer, s, count=1)
+ if footer_count and '/assets/footer.css' not in s:
+  s = s.replace('</head>', '<link rel="stylesheet" href="/assets/footer.css">\n</head>')
  s=s.replace('An independent, open field guide to the science of metals','An open field guide to the science of metals')
  # Every changed asset gets a content-based URL, matching immutable hosting cache.
  def bust(match):
@@ -106,7 +107,7 @@ for p in public_html():
    digest=hashlib.sha256(asset.read_bytes()).hexdigest()[:12]
    return attr+'="'+u.path+'?v='+digest+'"'
   return match.group(0)
- s=re.sub(r'(href|src)="(/assets/[^\"]+\.(?:css|js|json|csv)(?:\?[^\"]*)?)"',bust,s)
+ s=re.sub(r'(href|src)="(/assets/(?:[^\"]+\.(?:css|js|json|csv)|footer-biofilm\.webp)(?:\?[^\"]*)?)"',bust,s)
  s='\n'.join(line.rstrip() for line in s.splitlines())+'\n'
  p.write_text(s)
 refresh_links(ROOT)
