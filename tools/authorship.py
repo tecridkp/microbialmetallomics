@@ -144,6 +144,20 @@ def refresh_page(source, authors):
     return head + '</head>' + body
 
 
+HOME_CARD_BYLINE = re.compile(r'<div class="journal-card-author">[^<]*</div>')
+HOME_REVIEW_BYLINE = re.compile(r'(<p class="jr-item-meta">)' + re.escape(DEFAULT_AUTHOR) + r'\. ')
+
+
+def institution_first_home(body):
+    """Homepage presentation rule: no per-card personal bylines.
+
+    Bylines stay on article pages (authorship transparency) and in structured data. Listing cards on the
+    homepage show the content type and date, and paper reviews name the reviewed study instead.
+    """
+    body = HOME_CARD_BYLINE.sub('', body)
+    return HOME_REVIEW_BYLINE.sub(r'\1', body)
+
+
 def refresh_authorship(root):
     authors = {person['name']: person for person in json.loads((root / 'assets/data/people.json').read_text())
                if person.get('siteAuthor')}
@@ -155,6 +169,8 @@ def refresh_authorship(root):
             continue
         old = path.read_text()
         new = refresh_page(old, authors)
+        if path == root / 'index.html':
+            new = institution_first_home(new)
         if new != old:
             path.write_text(new)
         count += 1
