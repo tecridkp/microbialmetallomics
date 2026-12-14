@@ -6,13 +6,26 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-from authorship import refresh_page, SCRIPT, attrs, nodes, types, ARTICLE_TYPES, Tags
+from authorship import refresh_page, institution_first_home, SCRIPT, attrs, nodes, types, ARTICLE_TYPES, Tags
 from site_files import is_google_verification
 
 AUTHORS = {p['name']: p for p in json.loads((ROOT / 'assets/data/people.json').read_text()) if p.get('siteAuthor')}
 
 
 class Authorship(unittest.TestCase):
+    def test_homepage_cards_carry_no_personal_bylines(self):
+        home = ('<a class="post-card"><h3>Title</h3><div class="journal-card-author">Karen Pendergrass</div></a>'
+                '<p class="jr-item-meta">Karen Pendergrass. Narrative synthesis</p>')
+        output = institution_first_home(home)
+        self.assertNotIn('Karen Pendergrass', output)
+        self.assertIn('<p class="jr-item-meta">Narrative synthesis</p>', output)
+        self.assertEqual(output, institution_first_home(output))
+
+    def test_homepage_names_no_publisher_location(self):
+        text = (ROOT / 'index.html').read_text()
+        self.assertNotIn('Marina del Rey', text)
+        self.assertNotIn('Publication information', text)
+
     def test_page_author_changes_but_cited_author_and_collection_survive(self):
         article = {'@type': 'Article', 'author': {'@type': 'Organization', 'name': 'Microbial Metallomics'},
                    'citation': {'@type': 'ScholarlyArticle', 'author': {'@type': 'Person', 'name': 'Source Researcher'}},

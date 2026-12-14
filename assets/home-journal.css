@@ -65,7 +65,7 @@
 .jr-faq dt:first-child{border-top:0;padding-top:0}
 .jr-faq dd{margin:6px 0 14px;font-size:.93rem;line-height:1.6;color:var(--ink)}
 /* Publication information */
-.jr-info-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:40px}
+.jr-info-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px}
 .jr-info p{font-size:.92rem;line-height:1.55}
 .jr-info h3{margin-top:4px}
 .jr-info h3+p,.jr-info ul+h3{margin-top:0}
@@ -83,8 +83,7 @@
 .jr-ids{grid-template-columns:8.5em minmax(0,1fr)}
 @media (max-width:1000px){
  .jr-volume-grid,.jr-field{grid-template-columns:1fr;gap:32px}
- .jr-info-grid{grid-template-columns:1fr 1fr}
- .jr-info-grid>div:first-child{grid-column:1/-1}
+ .jr-info-grid{grid-template-columns:1fr}
  .jr-index{grid-template-columns:1fr 1fr}
 }
 @media (max-width:680px){

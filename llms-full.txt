@@ -245,7 +245,7 @@ Core thesis (the metal–microbiome–disease axis): heavy-metal exposure reshap
 
 ## Textbook series
 
-The Microbial Metallomics textbook series is published by the Institute of Contaminant Standards (Marina del Rey, California). Series page: https://microbialmetallomics.com/textbooks. Chapter abstracts for every volume: https://microbialmetallomics.com/llms-full.txt
+The Microbial Metallomics textbook series is published by the Institute of Contaminant Standards. Series page: https://microbialmetallomics.com/textbooks. Chapter abstracts for every volume: https://microbialmetallomics.com/llms-full.txt
 
 ### Volume 1
 - Title: Microbial Metallomics: Principles, Methods, and the Metal–Microbiome–Disease Axis
