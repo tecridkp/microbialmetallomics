@@ -39,6 +39,18 @@
     {
       "source": "/volume-1/download",
       "destination": "/api/volume-1-download"
+    },
+    {
+      "source": "/volume-7/download",
+      "destination": "/api/volume-7-download"
+    },
+    {
+      "source": "/volume-5/download",
+      "destination": "/api/volume-5-download"
+    },
+    {
+      "source": "/volume-8/download",
+      "destination": "/api/volume-8-download"
     }
   ]
 }

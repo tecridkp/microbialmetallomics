@@ -58,6 +58,83 @@ Part V. Metallotherapeutics, Live Biotherapeutics, and Repurposed Pharmacology
 - [Chapter 26. Metal-Based and Mismetallation Drugs](https://microbialmetallomics.com/volume-1/ch-26). DOI: https://doi.org/10.83376/mm.v1.ch26
 - [Chapter 27. Hidden Metallopharmacology, Live Biotherapeutics, and Redistribution Safety](https://microbialmetallomics.com/volume-1/ch-27). DOI: https://doi.org/10.83376/mm.v1.ch27
 
+### Volume 7
+- Title: Microbial Metallomics: Pediatric and Neurodevelopmental Health
+- Editor: Karen Pendergrass (https://microbialmetallomics.com/people/karen-pendergrass; ORCID record: https://orcid.org/0000-0002-2348-7259)
+- Publisher: Institute of Contaminant Standards
+- Published: 2026-12-10
+- DOI: https://doi.org/10.83376/mm.v7 (registered with DataCite, prefix 10.83376)
+- Volume page with full contents: https://microbialmetallomics.com/volume-7
+- Free preview (PDF): https://microbialmetallomics.com/books/mm-vol7-preview.pdf
+- Format: digital edition (PDF); 12 chapters in four parts, each chapter with its own DOI
+- License: the free edition (front matter and Chapter 1) is CC BY 4.0
+- Cite as: Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Pediatric and Neurodevelopmental Health (Vol. 7). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v7
+
+### Volume 7 contents
+- Chapter 1. The Assembling Infant Gut and the Metal Variable. DOI: https://doi.org/10.83376/mm.v7.ch1
+- Chapter 2. Measuring Early-Life Metal Exposure: Matrices and Their Limits. DOI: https://doi.org/10.83376/mm.v7.ch2
+- Chapter 3. Iron Fortification and the Infant Gut Microbiome: The African Trials. DOI: https://doi.org/10.83376/mm.v7.ch3
+- Chapter 4. Prebiotic and Synbiotic Mitigation of Iron's Effects. DOI: https://doi.org/10.83376/mm.v7.ch4
+- Chapter 5. Iron Dose, Preterm Infants, and the Limits of Generalization. DOI: https://doi.org/10.83376/mm.v7.ch5
+- Chapter 6. Metals in Breast Milk and Donor Milk. DOI: https://doi.org/10.83376/mm.v7.ch6
+- Chapter 7. Metals in Infant Formula and Complementary Foods. DOI: https://doi.org/10.83376/mm.v7.ch7
+- Chapter 8. Prenatal and Early-Life Metal Exposure and the Developing Microbiome. DOI: https://doi.org/10.83376/mm.v7.ch8
+- Chapter 9. Metals, the Microbiome, and Neurodevelopment: Lead and Manganese. DOI: https://doi.org/10.83376/mm.v7.ch9
+- Chapter 10. Autism and ADHD: Associations, Contested Causality, and the Microbiome. DOI: https://doi.org/10.83376/mm.v7.ch10
+- Chapter 11. Necrotizing Enterocolitis: Iron, Lactoferrin, and the Enterobacterial Bloom. DOI: https://doi.org/10.83376/mm.v7.ch11
+- Chapter 12. Nickel, Zinc, and Other Trace Elements in Pediatric Disease, and the Reading Rule for This Volume. DOI: https://doi.org/10.83376/mm.v7.ch12
+
+### Volume 5
+- Title: Microbial Metallomics: Gastrointestinal and Autoimmune Disease
+- Editor: Karen Pendergrass (https://microbialmetallomics.com/people/karen-pendergrass; ORCID record: https://orcid.org/0000-0002-2348-7259)
+- Publisher: Institute of Contaminant Standards
+- Published: 2026-12-10
+- DOI: https://doi.org/10.83376/mm.v5 (registered with DataCite, prefix 10.83376)
+- Volume page with full contents: https://microbialmetallomics.com/volume-5
+- Free preview (PDF): https://microbialmetallomics.com/books/mm-vol5-preview.pdf
+- Format: digital edition (PDF); 11 chapters in three parts, each chapter with its own DOI
+- License: the free edition (front matter and Chapter 1) is CC BY 4.0
+- Cite as: Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Gastrointestinal and Autoimmune Disease (Vol. 5). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v5
+
+### Volume 5 contents
+- Chapter 1. Calprotectin as Metal Sequestration and as a Gastrointestinal Biomarker. DOI: https://doi.org/10.83376/mm.v5.ch1
+- Chapter 2. Iron Deficiency, Hepcidin, and Metal Handling in Inflammatory Bowel Disease. DOI: https://doi.org/10.83376/mm.v5.ch2
+- Chapter 3. Oral and Intravenous Iron Replacement and the IBD Microbiota. DOI: https://doi.org/10.83376/mm.v5.ch3
+- Chapter 4. Zinc, Copper, and Manganese in Intestinal Inflammation. DOI: https://doi.org/10.83376/mm.v5.ch4
+- Chapter 5. Toxic Metals, Intestinal Barrier Integrity, and the Gut Microbiota. DOI: https://doi.org/10.83376/mm.v5.ch5
+- Chapter 6. Iron Fortification, Free Luminal Iron, and the Infant Gut Microbiota. DOI: https://doi.org/10.83376/mm.v5.ch6
+- Chapter 7. Lactoferrin, Luminal Iron Sequestration, and the Preterm Trial Record. DOI: https://doi.org/10.83376/mm.v5.ch7
+- Chapter 8. Systemic Nickel Allergy Syndrome and Dietary Nickel. DOI: https://doi.org/10.83376/mm.v5.ch8
+- Chapter 9. Celiac Disease, Persistent Symptoms on a Gluten-Free Diet, and Nickel. DOI: https://doi.org/10.83376/mm.v5.ch9
+- Chapter 10. Autoimmune Thyroid Disease, Rheumatoid Arthritis, and Other Intersections. DOI: https://doi.org/10.83376/mm.v5.ch10
+- Chapter 11. Dietary Heme Iron, the Gut Microbiota, and Colorectal Neoplasia. DOI: https://doi.org/10.83376/mm.v5.ch11
+
+### Volume 8
+- Title: Microbial Metallomics: Infectious Disease
+- Editor: Karen Pendergrass (https://microbialmetallomics.com/people/karen-pendergrass; ORCID record: https://orcid.org/0000-0002-2348-7259)
+- Publisher: Institute of Contaminant Standards
+- Published: 2026-12-10
+- DOI: https://doi.org/10.83376/mm.v8 (registered with DataCite, prefix 10.83376)
+- Volume page with full contents: https://microbialmetallomics.com/volume-8
+- Free preview (PDF): https://microbialmetallomics.com/books/mm-vol8-preview.pdf
+- Format: digital edition (PDF); 12 chapters in three parts, each chapter with its own DOI
+- License: the free edition (front matter and Chapter 1) is CC BY 4.0
+- Cite as: Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Infectious Disease (Vol. 8). Institute of Contaminant Standards. https://doi.org/10.83376/mm.v8
+
+### Volume 8 contents
+- Chapter 1. Nutritional Immunity for the Infectious-Disease Clinician. DOI: https://doi.org/10.83376/mm.v8.ch1
+- Chapter 2. Calprotectin, Lactoferrin, and Lipocalin-2 as Clinical Readouts. DOI: https://doi.org/10.83376/mm.v8.ch2
+- Chapter 3. Phagosomal Copper and Zinc. DOI: https://doi.org/10.83376/mm.v8.ch3
+- Chapter 4. Siderophores and Heme Acquisition in Clinical Failure. DOI: https://doi.org/10.83376/mm.v8.ch4
+- Chapter 5. Zincophores and Metallophores Beyond Iron. DOI: https://doi.org/10.83376/mm.v8.ch5
+- Chapter 6. Biofilms, Devices, and Cation-Targeted Strategies. DOI: https://doi.org/10.83376/mm.v8.ch6
+- Chapter 7. Co-selection of Metal and Antibiotic Resistance. DOI: https://doi.org/10.83376/mm.v8.ch7
+- Chapter 8. Gallium as an Iron Mimic: Preclinical Promise and Clinical Limits. DOI: https://doi.org/10.83376/mm.v8.ch8
+- Chapter 9. Cefiderocol and Siderophore Antibiotics. DOI: https://doi.org/10.83376/mm.v8.ch9
+- Chapter 10. Helicobacter pylori Nickel Urease as a Drug Target. DOI: https://doi.org/10.83376/mm.v8.ch10
+- Chapter 11. Borrelia and Unusual Metal Physiology. DOI: https://doi.org/10.83376/mm.v8.ch11
+- Chapter 12. Intravenous and Oral Iron and Infection Outcomes. DOI: https://doi.org/10.83376/mm.v8.ch12
+
 ## Preprints
 - [Heavy Metals, Microbial Metallomics, and the US Obesity Epidemic: A Mechanistic Examination of a Population-Level Metabolic Disruption](https://microbialmetallomics.com/papers/obesity-microbial-metallomics). DOI: https://doi.org/10.83376/mmet.obesity-microbial-metallomics
 
