@@ -63,6 +63,14 @@
     {
       "source": "/volume-11/download",
       "destination": "/api/volume-11-download"
+    },
+    {
+      "source": "/volume-9/download",
+      "destination": "/api/volume-9-download"
+    },
+    {
+      "source": "/volume-10/download",
+      "destination": "/api/volume-10-download"
     }
   ]
 }

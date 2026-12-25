@@ -260,3 +260,9 @@ Narrative research syntheses with source-linked claims, model boundaries, and cl
 
 ### Volume 11: Clinical Signatures
 - [Microbial Metallomics, Volume 11: Clinical Signatures](https://microbialmetallomics.com/volume-11). DOI: https://doi.org/10.83376/mm.v11. Free preview PDF: https://microbialmetallomics.com/books/mm-vol11-preview.pdf
+
+### Volume 9: Oral, Sinus, and Implant Medicine
+- [Microbial Metallomics, Volume 9: Oral, Sinus, and Implant Medicine](https://microbialmetallomics.com/volume-9). DOI: https://doi.org/10.83376/mm.v9. Free preview PDF: https://microbialmetallomics.com/books/mm-vol9-preview.pdf
+
+### Volume 10: Veterinary Medicine and One Health
+- [Microbial Metallomics, Volume 10: Veterinary Medicine and One Health](https://microbialmetallomics.com/volume-10). DOI: https://doi.org/10.83376/mm.v10. Free preview PDF: https://microbialmetallomics.com/books/mm-vol10-preview.pdf
