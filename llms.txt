@@ -251,3 +251,12 @@ Narrative research syntheses with source-linked claims, model boundaries, and cl
 - [Vancomycin and zinc: starvation, assembly and resistance](https://microbialmetallomics.com/library/vancomycin-zinc-binding-antimicrobial-mechanisms): Vancomycin can bind zinc, yet added zinc can also strengthen its activity in resistant bacteria. The experiments distinguish starvation from drug assembly.
 - [Silymarin, metal binding and the liver](https://microbialmetallomics.com/library/silymarin-metal-binding-liver-evidence): Milk-thistle chemistry can bind or reduce metals, but nickel protection, lead measurements and human liver trials answer different mechanistic questions.
 - [Can probiotic yeast carry metals out of the gut?](https://microbialmetallomics.com/library/saccharomyces-boulardii-metal-biosorption): How Saccharomyces boulardii and other yeasts bind lead, arsenic and mercury, and which experiments can distinguish adsorption from lasting removal.
+
+### Volume 2: Neurodegenerative Disease
+- [Microbial Metallomics, Volume 2: Neurodegenerative Disease](https://microbialmetallomics.com/volume-2). DOI: https://doi.org/10.83376/mm.v2. Free preview PDF: https://microbialmetallomics.com/books/mm-vol2-preview.pdf
+
+### Volume 4: Cancer
+- [Microbial Metallomics, Volume 4: Cancer](https://microbialmetallomics.com/volume-4). DOI: https://doi.org/10.83376/mm.v4. Free preview PDF: https://microbialmetallomics.com/books/mm-vol4-preview.pdf
+
+### Volume 11: Clinical Signatures
+- [Microbial Metallomics, Volume 11: Clinical Signatures](https://microbialmetallomics.com/volume-11). DOI: https://doi.org/10.83376/mm.v11. Free preview PDF: https://microbialmetallomics.com/books/mm-vol11-preview.pdf
