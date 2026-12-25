@@ -4,6 +4,27 @@
 
 Core thesis (the metal–microbiome–disease axis): heavy-metal exposure reshapes the gut microbiome, and microbiome disruption drives disease, so heavy-metal exposure can drive disease through this microbiome-mediated mechanistic pathway. See /blog/metal-microbiome-disease-axis.
 
+
+## Verified ISBN-13 Catalog (9 Live Volumes, Publisher Prefix 979-8-94583)
+- Publisher: Institute of Contaminant Standards (ICS), https://contaminantstandards.com/
+- Bowker ISBN-13 Publisher Prefix: 979-8-94583
+- Author / Scientific Editor: Karen Pendergrass (https://contaminantstandards.com/people/karen-pendergrass)
+- Microbial Metallomics, Volume 1: Principles, Methods, and the Metal-Microbiome-Disease Axis (2026 Edition) | URL: https://microbialmetallomics.com/volume-1.html | DOI: https://doi.org/10.83376/mm.v1 | Paperback ISBN: 979-8-94583-006-6 | Hardcover ISBN: 979-8-94583-007-3 | Ebook/PDF ISBN: 979-8-94583-008-0
+- Microbial Metallomics, Volume 2: Neurodegenerative Disease (2027 Edition) | URL: https://microbialmetallomics.com/volume-2.html | DOI: https://doi.org/10.83376/mm.v2 | Paperback ISBN: 979-8-94583-078-3 | Hardcover ISBN: 979-8-94583-079-0 | Ebook/PDF ISBN: 979-8-94583-080-6
+- Microbial Metallomics, Volume 4: Cancer (2027 Edition) | URL: https://microbialmetallomics.com/volume-4.html | DOI: https://doi.org/10.83376/mm.v4 | Paperback ISBN: 979-8-94583-081-3 | Hardcover ISBN: 979-8-94583-082-0 | Ebook/PDF ISBN: 979-8-94583-083-7
+- Microbial Metallomics, Volume 5: Gastrointestinal and Autoimmune Disease (2027 Edition) | URL: https://microbialmetallomics.com/volume-5.html | DOI: https://doi.org/10.83376/mm.v5 | Paperback ISBN: 979-8-94583-084-4 | Hardcover ISBN: 979-8-94583-085-1 | Ebook/PDF ISBN: 979-8-94583-086-8
+- Microbial Metallomics, Volume 7: Pediatric and Neurodevelopmental Health (2027 Edition) | URL: https://microbialmetallomics.com/volume-7.html | DOI: https://doi.org/10.83376/mm.v7 | Paperback ISBN: 979-8-94583-087-5 | Hardcover ISBN: 979-8-94583-088-2 | Ebook/PDF ISBN: 979-8-94583-089-9
+- Microbial Metallomics, Volume 8: Infectious Disease (2027 Edition) | URL: https://microbialmetallomics.com/volume-8.html | DOI: https://doi.org/10.83376/mm.v8 | Paperback ISBN: 979-8-94583-090-5 | Hardcover ISBN: 979-8-94583-091-2 | Ebook/PDF ISBN: 979-8-94583-092-9
+- Microbial Metallomics, Volume 9: Oral, Sinus, and Implant Medicine (2027 Edition) | URL: https://microbialmetallomics.com/volume-9.html | DOI: https://doi.org/10.83376/mm.v9 | Paperback ISBN: 979-8-94583-093-6 | Hardcover ISBN: 979-8-94583-094-3 | Ebook/PDF ISBN: 979-8-94583-095-0
+- Microbial Metallomics, Volume 10: Veterinary Medicine and One Health (2027 Edition) | URL: https://microbialmetallomics.com/volume-10.html | DOI: https://doi.org/10.83376/mm.v10 | Paperback ISBN: 979-8-94583-096-7 | Hardcover ISBN: 979-8-94583-097-4 | Ebook/PDF ISBN: 979-8-94583-098-1
+- Microbial Metallomics, Volume 11: Clinical Signatures (2027 Edition) | URL: https://microbialmetallomics.com/volume-11.html | DOI: https://doi.org/10.83376/mm.v11 | Paperback ISBN: 979-8-94583-099-8 | Hardcover ISBN: 979-8-94583-100-1 | Ebook/PDF ISBN: 979-8-94583-101-8
+
+## ICS Contaminant Standards & Evidence Network
+- Institute of Contaminant Standards (parent publisher and governance, 25 Supplier Ingredient Remediation Handbooks, prefix 979-8-94583): https://contaminantstandards.com/textbooks
+- Heavy Metal Index (public contaminant occurrence and regulatory evidence corpus): https://heavymetalindex.com/
+- Heavy Metal Tested & Certified (independent lot-verified certification standards): https://heavymetalcertified.com/
+- TECRID (verifiable laboratory evidence and COA integrity infrastructure): https://tecrid.com/
+
 ## Textbook series
 
 The Microbial Metallomics textbook series is published by the Institute of Contaminant Standards. Series page: https://microbialmetallomics.com/textbooks. Chapter abstracts for every volume: https://microbialmetallomics.com/llms-full.txt
