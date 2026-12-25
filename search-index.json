@@ -2295,5 +2295,23 @@
     "section": "Textbooks",
     "description": "Microbial Metallomics, Volume 11: Clinical Signatures. Edited by Karen Pendergrass. Institute of Contaminant Standards, 2026. Biomonitoring matrices, graded disease metal signatures, and clinical reading rules.",
     "keywords": "microbial metallomics, clinical signatures, biomonitoring, ICP-MS, metal biomarkers, disease signatures, speciation, multi-omics, confounding"
+  },
+  {
+    "title": "Microbial Metallomics, Volume 9: Oral, Sinus, and Implant Medicine",
+    "url": "/volume-9",
+    "section": "Textbooks",
+    "description": "Microbial Metallomics, Volume 9: Oral, Sinus, and Implant Medicine. Edited by Karen Pendergrass. Institute of Contaminant Standards, 2026. Metals, oral biofilms, dental materials, implants, and the sinus microbiome, graded at study design.",
+    "keywords": "microbial metallomics, oral microbiome, dental amalgam, mercury, periodontitis, dental caries, titanium implants, peri-implantitis, tribocorrosion, chronic rhinosinusitis",
+    "kind": "Textbook",
+    "desc": "Microbial Metallomics, Volume 9: Oral, Sinus, and Implant Medicine. Edited by Karen Pendergrass. Institute of Contaminant Standards, 2026. Metals, oral biofilms, dental materials, implants, and the sinus microbiome, graded at study design."
+  },
+  {
+    "title": "Microbial Metallomics, Volume 10: Veterinary Medicine and One Health",
+    "url": "/volume-10",
+    "section": "Textbooks",
+    "description": "Microbial Metallomics, Volume 10: Veterinary Medicine and One Health. Edited by Karen Pendergrass. Institute of Contaminant Standards, 2026. Feed additives, rumen metallomics, copper disease, companion animals, aquaculture, resistomes, zoonoses, wildlife, and the equine hindgut, graded at study design.",
+    "keywords": "microbial metallomics, veterinary medicine, One Health, zinc oxide, copper feed additives, rumen microbiome, copper toxicosis, pet food heavy metals, aquaculture, mercury methylation, resistome, zoonotic pathogens, equine laminitis",
+    "kind": "Textbook",
+    "desc": "Microbial Metallomics, Volume 10: Veterinary Medicine and One Health. Edited by Karen Pendergrass. Institute of Contaminant Standards, 2026. Feed additives, rumen metallomics, copper disease, companion animals, aquaculture, resistomes, zoonoses, wildlife, and the equine hindgut, graded at study design."
   }
 ]
