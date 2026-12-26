@@ -83,7 +83,8 @@
 }
 
 .footer-brand svg { width: 2rem; height: 2rem; flex: none; color: var(--footer-copper); }
-.footer-institute { margin: .8rem 0 1rem; color: var(--footer-muted); line-height: 1.55; }
+.footer-institute { margin: .8rem 0 .45rem; color: var(--footer-muted); line-height: 1.55; }
+.footer-trade-name { margin: 0 0 1rem; color: var(--footer-muted); font-size: .875rem; line-height: 1.55; }
 .footer-institute a {
   display: block;
   width: fit-content;
