@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:03.554
+A host and the bacteria living with it both need metals,
+
+2
+00:00:03.596 --> 00:00:06.158
+but they do not use them in the same proportions.
+
+3
+00:00:06.358 --> 00:00:09.155
+Human cells, like other eukaryotic cells,
+
+4
+00:00:09.249 --> 00:00:13.036
+favor zinc and calcium over iron, compared with the rest of life.
+
+5
+00:00:13.233 --> 00:00:16.278
+Their bacteria do not share that bias in the same way.
+
+6
+00:00:16.475 --> 00:00:19.249
+Let's follow zinc and manganese to see how bacteria
+
+7
+00:00:19.249 --> 00:00:21.903
+sense metals, and how a host can withhold them.
+
+8
+00:00:22.280 --> 00:00:26.848
+In Escherichia coli, a sensor protein called Zur controls zinc uptake.
+
+9
+00:00:27.048 --> 00:00:28.933
+Zur proteins work in pairs.
+
+10
+00:00:29.131 --> 00:00:33.178
+When zinc is available, zinc binds at two sites in each Zur protein.
+
+11
+00:00:33.377 --> 00:00:36.227
+One site uses four sulfur atoms from cysteine.
+
+12
+00:00:36.426 --> 00:00:39.952
+The other uses histidine, cysteine, and glutamate,
+
+13
+00:00:40.163 --> 00:00:43.220
+which supply nitrogen, sulfur, and oxygen.
+
+14
+00:00:43.592 --> 00:00:47.562
+Zinc binding favors a closed shape of the part of Zur that grips DNA.
+
+15
+00:00:47.762 --> 00:00:51.501
+Two zinc-loaded pairs then bind side by side to the control
+
+16
+00:00:51.501 --> 00:00:55.562
+region of the zinc uptake genes, nearly encircling the DNA.
+
+17
+00:00:55.761 --> 00:00:59.786
+This represses transcription, the copying of DNA into RNA,
+
+18
+00:00:59.951 --> 00:01:02.421
+so fewer zinc uptake transporters are made.
+
+19
+00:01:02.620 --> 00:01:06.420
+When zinc becomes scarce, Zur no longer represses these genes.
+
+20
+00:01:06.618 --> 00:01:09.469
+Transcription resumes, and the bacterium makes
+
+21
+00:01:09.469 --> 00:01:12.058
+the transporter that brings zinc into the cell.
+
+22
+00:01:12.431 --> 00:01:15.294
+Another sensor, CueR, works differently.
+
+23
+00:01:15.493 --> 00:01:18.343
+It detects copper carrying one positive charge,
+
+24
+00:01:18.475 --> 00:01:21.103
+and it stays attached to DNA in either state.
+
+25
+00:01:21.302 --> 00:01:25.279
+Without copper, CueR bends the DNA slightly, keeping it from
+
+26
+00:01:25.279 --> 00:01:29.882
+fitting well against RNA polymerase, the enzyme that copies DNA.
+
+27
+00:01:30.082 --> 00:01:34.562
+When copper binds between two sulfur atoms, CueR changes shape.
+
+28
+00:01:34.762 --> 00:01:39.312
+Its DNA-binding parts twist and kink the DNA while keeping their contacts.
+
+29
+00:01:39.512 --> 00:01:42.946
+The reshaped DNA now fits RNA polymerase better,
+
+30
+00:01:43.142 --> 00:01:47.733
+turning on copper-response genes, including the gene for a copper export pump.
+
+31
+00:01:48.088 --> 00:01:51.640
+The host can also change which metals a bacterium can reach.
+
+32
+00:01:51.840 --> 00:01:56.525
+Neutrophils, a type of immune cell, produce a protein called calprotectin.
+
+33
+00:01:56.723 --> 00:01:59.350
+Calprotectin joins two protein chains,
+
+34
+00:01:59.353 --> 00:02:03.387
+and six histidine amino acids form a pocket that binds manganese.
+
+35
+00:02:03.585 --> 00:02:04.989
+It also binds zinc.
+
+36
+00:02:05.186 --> 00:02:07.931
+By holding these metals outside the bacterium,
+
+37
+00:02:07.960 --> 00:02:11.955
+calprotectin reduces the supply available to microbial proteins.
+
+38
+00:02:12.152 --> 00:02:15.080
+This host withholding is called nutritional immunity.
+
+39
+00:02:15.454 --> 00:02:19.814
+In Staphylococcus aureus, two enzymes that remove superoxide,
+
+40
+00:02:20.051 --> 00:02:22.926
+a reactive form of oxygen, need manganese.
+
+41
+00:02:23.126 --> 00:02:26.596
+When calprotectin limits manganese, those defenses weaken,
+
+42
+00:02:26.767 --> 00:02:29.729
+superoxide accumulates inside the bacterium,
+
+43
+00:02:29.888 --> 00:02:31.976
+and neutrophils kill it more effectively.
+
+44
+00:02:32.175 --> 00:02:36.885
+Adding excess manganese in laboratory experiments restored enzyme activity.
+
+45
+00:02:37.240 --> 00:02:39.946
+Across the metal-microbiome-host axis,
+
+46
+00:02:39.975 --> 00:02:43.527
+the same change in metal availability can affect both partners.
+
+47
+00:02:43.727 --> 00:02:47.998
+A diet, soil, or water supply that changes iron or zinc
+
+48
+00:02:47.998 --> 00:02:51.433
+availability can perturb two sets of proteins at once.
+
+49
+00:02:51.630 --> 00:02:54.729
+The comparison between host and microbial proteins
+
+50
+00:02:54.729 --> 00:02:57.409
+comes from protein structures and genomes.
+
+51
+00:02:57.607 --> 00:03:02.058
+It does not, by itself, establish what happens in an individual person.
