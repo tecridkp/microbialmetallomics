@@ -19,7 +19,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
+import math
+import re
 import json
 import sys
 from pathlib import Path
@@ -131,7 +134,10 @@ IDENTITY = ""
 def page(catalog, header, footer, *, route, title, description, body, robots="index,follow", tier=None, hub=False, scripts=(), identity=""):
     ld = jsonld(catalog, route, title, description, None if hub else tier) if robots.startswith("index") else ""
     extra = "".join('<script defer src="%s"></script>\n' % s for s in scripts)
-    return """<!DOCTYPE html>
+    redesigned = route != "/courses/verify"
+    if redesigned:
+        body = '<div class="mm-redesign" data-mm-route="%s">\n' % esc(route) + body + "</div>\n"
+    result = """<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="utf-8">
@@ -173,6 +179,12 @@ def page(catalog, header, footer, *, route, title, description, body, robots="in
 </html>
 """ % {"title": esc(title), "desc": esc(description), "origin": ORIGIN, "route": route, "canon": route, "robots": robots,
        "ld": ld, "identity": identity, "header": header, "body": body, "footer": footer, "extra": extra}
+    if redesigned:
+        for asset in ("css", "js"):
+            version = ASSET_VERSIONS.get(asset)
+            if version:
+                result = result.replace('/assets/courses.%s"' % asset, '/assets/courses.%s?v=%s"' % (asset, version))
+    return result
 
 
 def price_block(t) -> str:
@@ -202,21 +214,131 @@ def tier_meta(t) -> str:
     return '<dl class="course-meta">' + "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (esc(k), esc(v)) for k, v in rows) + "</dl>\n"
 
 
-def syllabus_html(t) -> str:
+# Estimated reading minutes only, calculated at 200 words per minute from the
+# existing module text. No private module text is stored here.
+PRIVATE_READING_MINUTES = {'1.2': 3, '1.3': 3, '1.4': 3, '1.5': 3, '2.2': 5, '2.3': 5, '2.4': 5, '2.5': 4, '2.6': 4, '2.7': 4, '3.2': 5, '3.3': 5, '3.4': 4, '3.5': 3, '3.6': 4, '3.7': 3, '4.2': 4, '4.3': 3, '4.4': 2, '4.5': 3, '4.6': 4}
+LESSONS = {}
+
+REVIEW_SECTIONS = {
+    "foundations": [0, 1, 2],
+    "clinical-translational": [1, 2, 0],
+    "systems-disease-signatures": [0, 1, 2],
+    "research-seminar": [0, 1, 2],
+}
+
+
+def reading_minutes(lesson) -> int:
+    words = sum(len((sec["h"] + " " + " ".join(sec["p"])).split()) for sec in lesson["sections"])
+    return max(1, math.ceil(words / 200))
+
+
+def module_minutes(t, m):
+    lesson = LESSONS.get(t["id"])
+    if m.get("freePreview") and lesson:
+        return reading_minutes(lesson)
+    return PRIVATE_READING_MINUTES.get(m["id"])
+
+
+def first_sentence(text) -> str:
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text.strip(), maxsplit=1)
+    return parts[0]
+
+
+def segments_html(t) -> str:
+    items = "".join(
+        '<span class="mm-segment" data-segment="%s"></span>' % esc(m["id"])
+        for m in t["modules"]
+    )
+    return (
+        '<div class="mm-progress-top" data-course-progress="%s">'
+        '<div class="mm-progress-label"><span>Tier %d progress</span>'
+        '<span data-progress-text>0 of %d modules completed</span></div>'
+        '<div class="mm-segments" role="progressbar" aria-label="Course progress" '
+        'aria-valuemin="0" aria-valuemax="%d" aria-valuenow="0">%s</div></div>\n'
+        % (esc(t["id"]), t["tier"], len(t["modules"]), len(t["modules"]), items)
+    )
+
+
+def curriculum_html(t, current=None) -> str:
     items = []
     for m in t["modules"]:
-        srcs = " ".join('<a class="volume-doi" href="https://doi.org/%s">%s</a>' % (esc(d), esc(d)) for d in m.get("sources", []))
-        preview = ' <a href="%s">Free Lesson 1 preview</a>' % t["lesson1"] if m.get("freePreview") else ""
-        note = ' <span class="course-note">%s</span>' % esc(m["note"]) if m.get("note") else ""
-        summary = '<p class="course-module-summary">%s</p>' % esc(m["summary"]) if m.get("summary") else ""
+        mid = esc(m["id"])
+        is_current = m["id"] == current
+        if m.get("freePreview"):
+            tag, attrs = "a", ' href="%s"' % esc(t["lesson1"])
+        elif t["id"] == "foundations":
+            tag, attrs = "a", ' href="/courses/portal#open-module-%s"' % mid.replace(".", "-")
+        else:
+            tag, attrs = "a", ' href="%s#module-%s"' % (esc(t["slug"]), mid.replace(".", "-"))
+        if is_current:
+            attrs += ' aria-current="page"'
+        state = "Free Preview" if m.get("freePreview") else "Locked"
         items.append(
-            '<li class="volume-toc-chapter" id="module-%s"><span class="n">%s</span> <div class="course-module-body"><span class="course-module-title">%s</span>%s%s%s%s</div></li>'
-            % (esc(m["id"].replace(".", "-")), esc(m["id"]), esc(m["title"]), preview, note, summary,
-               '<div class="volume-toc-links">%s</div>' % srcs if srcs else "")
+            '<li data-curriculum="%s" data-state="%s"><%s%s>'
+            '<span class="mm-curriculum-mark" aria-hidden="true" data-mark>%s</span>'
+            '<span class="mm-curriculum-copy"><span class="mm-curriculum-number">Module %s</span>'
+            '<span class="mm-curriculum-title">%s</span>'
+            '<span class="mm-curriculum-state" data-state-label>%s</span></span></%s></li>'
+            % (mid, "free" if m.get("freePreview") else "locked", tag, attrs,
+               mid, mid, esc(m["title"]), state, tag)
+        )
+    return '<ol class="mm-curriculum">' + "".join(items) + "</ol>"
+
+
+def classroom_sidebar(t, current=None, extra="") -> str:
+    cur = curriculum_html(t, current)
+    return (
+        '<div class="mm-classroom-nav">'
+        '<aside class="mm-sidebar" aria-label="Course curriculum">'
+        '<p class="volume-kicker">Tier %d curriculum</p>'
+        '<p class="mm-sidebar-title">%s</p>%s%s'
+        '<a class="mm-sidebar-back" href="%s">Course overview and syllabus</a></aside>'
+        '<details class="mm-drawer"><summary>Contents</summary>'
+        '<nav aria-label="Course curriculum">%s%s'
+        '<a class="mm-sidebar-back" href="%s">Course overview and syllabus</a></nav></details>'
+        '</div>\n'
+        % (t["tier"], esc(t["title"]), cur, extra, esc(t["slug"]),
+           cur, extra, esc(t["slug"]))
+    )
+
+
+def syllabus_html(t) -> str:
+    lesson = LESSONS.get(t["id"])
+    groups = []
+    for m in t["modules"]:
+        mid = esc(m["id"])
+        mins = module_minutes(t, m)
+        time = "%d min" % mins if mins else "See course"
+        srcs = " ".join('<a class="volume-doi" href="https://doi.org/%s">DOI %s</a>' % (esc(d), esc(d)) for d in m.get("sources", []))
+        note = '<p class="course-note">%s</p>' % esc(m["note"]) if m.get("note") else ""
+        summary = '<p class="course-module-summary">%s</p>' % esc(m["summary"]) if m.get("summary") else ""
+        access = ('<a class="mm-tag mm-tag-free" href="%s">Free Preview</a>' % esc(t["lesson1"])
+                  if m.get("freePreview") else '<span class="mm-tag mm-tag-locked">Locked</span>')
+        title = esc(m["title"])
+        if m.get("freePreview"):
+            title = '<a href="%s">%s</a>' % (esc(t["lesson1"]), title)
+        sections = ""
+        if m.get("freePreview") and lesson:
+            sections = '<ol class="mm-syllabus-sections">' + "".join(
+                '<li><a href="%s#sec-%d">%s</a></li>' % (esc(t["lesson1"]), i + 1, esc(sec["h"]))
+                for i, sec in enumerate(lesson["sections"])
+            ) + "</ol>"
+        groups.append(
+            '<tbody id="module-%s" class="mm-syllabus-group">'
+            '<tr class="mm-group-heading"><th colspan="3" scope="rowgroup">Module %s</th></tr>'
+            '<tr><td><h3 class="course-module-title">%s</h3>%s%s%s%s</td>'
+            '<td class="mm-time" data-label="Reading time">%s</td>'
+            '<td class="mm-access" data-label="Access">%s</td></tr></tbody>'
+            % (mid.replace(".", "-"), mid, title, summary, sections, note,
+               '<div class="mm-sources">%s</div>' % srcs if srcs else "", time, access)
         )
     cap = '<p class="course-capstone"><strong>Capstone:</strong> %s</p>\n' % esc(t["capstone"]) if t.get("capstone") else ""
-    return '<ol class="volume-toc course-syllabus">\n' + "\n".join(items) + "\n</ol>\n" + cap
-
+    return (
+        '<table class="mm-syllabus"><caption class="mm-caption">Estimated reading times cover the lesson text at 200 words per minute. '
+        'The course contact hours also include workbook exercises and assessment.</caption>'
+        '<thead><tr><th scope="col">Contents</th><th scope="col">Reading time</th><th scope="col">Access</th></tr></thead>'
+        + "\n".join(groups) + "</table>\n" + cap
+    )
 
 def intake_form(t) -> str:
     application = t["enrollment"] == "application"
@@ -291,14 +413,16 @@ def build_hub(catalog, header, footer) -> str:
     b = catalog["bundle"]
     p = catalog["pricing"]
     seats = ", ".join("%s seats (%d%% off)" % (s["seats"], s["discountPercent"]) for s in p["multiSeatPacks"])
-    body = """<div class="volume-intro">
+    body = """<div class="volume-intro mm-hub-hero">
 <p class="volume-kicker">Course suite</p>
 <h1 class="volume-title">Microbial Metallomics Courses</h1>
 <p class="volume-subtitle">A four-tier course suite from the Institute of Contaminant Standards</p>
 <p>Four tiers take learners from research literacy in microbial metallomics to original research design. Every tier offers a free Lesson 1 preview. Tier 1, Foundations of Microbial Metallomics, is the first tier to open for enrollment. Each course is self-contained, with its own workbook and readings.</p>
+<p class="volume-actions"><a class="volume-btn volume-btn-primary" href="/courses/foundations">Explore Tier 1</a><a class="volume-btn volume-btn-secondary" href="/courses/portal">Open the learner portal</a></p>
 <p><a href="/courses/verify">Verify an ICS Certificate of Completion</a></p>
 </div>
-%(disc)s%(cards)s<section class="volume-section" aria-labelledby="bundle-h">
+<div class="mm-catalog">%(cards)s</div>
+%(disc)s<section class="volume-section" aria-labelledby="bundle-h">
 <h2 id="bundle-h">%(btitle)s</h2>
 <p>%(bhours)d contact hours across all four tiers. Founding launch price %(bf)s; standard price %(bs)s from February 1, 2027. %(bnote)s.</p>
 </section>
@@ -324,27 +448,70 @@ def build_hub(catalog, header, footer) -> str:
                 body=body, hub=True, identity=IDENTITY)
 
 
+def course_lede(lesson) -> str:
+    description = lesson["description"]
+    if ": " in description and description.startswith("Free Lesson 1 preview of "):
+        topic = description.split(": ", 1)[1]
+        return topic[0].upper() + topic[1:]
+    return description
+
+
 def build_tier(catalog, header, footer, t) -> str:
-    body = """<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / Tier %(n)d</nav>
-<div class="volume-intro">
-<p class="volume-kicker">Tier %(n)d · %(level)s · %(state)s</p>
-<h1 class="volume-title">%(title)s</h1>
-<p class="volume-subtitle">Microbial Metallomics course suite</p>
-</div>
-%(meta)s%(price)s%(actions)s%(disc)s<section class="volume-section" aria-labelledby="syllabus-h">
-<h2 id="syllabus-h">Syllabus</h2>
-%(syllabus)s</section>
-<section class="volume-section" aria-labelledby="complete-h">
-<h2 id="complete-h">Completion requirements</h2>
-<p>Complete all required lessons, score at least 80%% on the post-test, and submit the learner evaluation to receive an Institute of Contaminant Standards Certificate of Completion. Post-tests are graded on the server.</p>
-</section>
-%(intake)s""" % {"n": t["tier"], "level": esc(t["level"]), "state": esc(enrollment_label(t)), "title": esc(t["title"]),
-                 "meta": tier_meta(t), "price": price_block(t), "actions": tier_actions(catalog, t), "disc": disclosure_html(catalog),
-                 "syllabus": syllabus_html(t), "intake": "" if t["purchasable"] else intake_form(t)}
+    lesson = LESSONS[t["id"]]
+    outcomes = "".join(
+        '<li><span class="mm-outcome-number" aria-hidden="true">%02d</span><p>%s</p></li>' % (i + 1, esc(o))
+        for i, o in enumerate(lesson["objectives"])
+    )
+    portal = ('<a class="mm-card-link" href="/courses/portal">Open the learner portal</a>'
+              if t["id"] == "foundations" else "")
+    body = (
+        '<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / Tier %d</nav>\n' % t["tier"]
+        + '<div class="mm-overview">\n'
+        + '<div class="volume-intro mm-hero">'
+        + '<p class="volume-kicker">Tier %d · %s · %s</p>' % (t["tier"], esc(t["level"]), esc(enrollment_label(t)))
+        + '<h1 class="volume-title">%s</h1>' % esc(t["title"])
+        + '<p class="volume-subtitle">Microbial Metallomics course suite</p>'
+        + '<p class="mm-lede">%s</p>' % esc(course_lede(lesson))
+        + '<dl class="mm-facts"><div><dt>Modules</dt><dd>%d</dd></div>'
+          '<div><dt>Contact hours</dt><dd>%d</dd></div>'
+          '<div><dt>Level</dt><dd>%s</dd></div></dl>' % (len(t["modules"]), t["contactHours"], esc(t["level"]))
+        + '<nav class="mm-jump" aria-label="On this page"><a href="#syllabus">Syllabus</a>'
+          '<a href="#outcomes">Learning outcomes</a><a href="#course-details">Course details</a></nav>'
+        + '</div>\n'
+        + '<aside class="mm-enroll-card" aria-labelledby="enroll-h">'
+        + '<p class="volume-kicker">%s</p><h2 id="enroll-h">Your course</h2>' % esc(enrollment_label(t))
+        + '<div class="mm-price-main"><span class="mm-price">%s</span><span>Founding launch price</span></div>' % money(t["priceFoundingUsd"])
+        + '<p class="mm-standard-price">Standard price from February 1, 2027: <strong>%s</strong></p>' % money(t["priceStandardUsd"])
+        + '<dl class="mm-card-facts"><div><dt>Contact hours</dt><dd>%d</dd></div>'
+          '<div><dt>Modules</dt><dd>%d</dd></div>'
+          '<div><dt>Credential</dt><dd>ICS Certificate of Completion</dd></div></dl>' % (t["contactHours"], len(t["modules"]))
+        + '<div class="mm-card-progress" data-course-progress="%s">'
+          '<div class="mm-progress-label"><span>Your progress</span><span data-progress-percent>0%%</span></div>'
+          '<div class="mm-meter" role="progressbar" aria-label="Your course progress" aria-valuemin="0" aria-valuemax="%d" aria-valuenow="0"><span data-meter></span></div>'
+          '<p data-progress-text>0 of %d modules completed</p></div>' % (esc(t["id"]), len(t["modules"]), len(t["modules"]))
+        + tier_actions(catalog, t) + portal
+        + '</aside>\n'
+        + '<div class="mm-overview-main">\n'
+        + '<section class="volume-section" id="syllabus" aria-labelledby="syllabus-h">'
+          '<div class="mm-section-head"><h2 id="syllabus-h">Syllabus</h2><span>%d modules</span></div>' % len(t["modules"])
+        + syllabus_html(t) + '</section>\n'
+        + disclosure_html(catalog)
+        + '<section class="volume-section" id="outcomes" aria-labelledby="outcomes-h">'
+          '<div class="mm-section-head"><h2 id="outcomes-h">Learning outcomes</h2><span>Free Lesson 1</span></div>'
+          '<ol class="mm-outcomes">%s</ol></section>\n' % outcomes
+        + '<section class="volume-section" id="course-details" aria-labelledby="details-h">'
+          '<div class="mm-section-head"><h2 id="details-h">Course details</h2></div>'
+        + tier_meta(t) + '</section>\n'
+        + '<section class="volume-section mm-completion" aria-labelledby="complete-h">'
+          '<h2 id="complete-h">Completion requirements</h2>'
+          '<p>Complete all required lessons, score at least 80% on the post-test, and submit the learner evaluation to receive an Institute of Contaminant Standards Certificate of Completion. Post-tests are graded on the server.</p>'
+          '</section>\n'
+        + ("" if t["purchasable"] else intake_form(t))
+        + '</div>\n</div>\n'
+    )
     return page(catalog, header, footer, route=t["slug"], title="%s, Tier %d" % (t["title"], t["tier"]),
                 description="Tier %d of the Microbial Metallomics course suite: %s. %d contact hours. Syllabus and free Lesson 1 preview." % (t["tier"], t["title"], t["contactHours"]),
                 body=body, tier=t, scripts=("/assets/courses.js",), identity=IDENTITY)
-
 
 def build_lesson(catalog, header, footer, t, lesson) -> str:
     refs_index = {r["doi"]: i + 1 for i, r in enumerate(lesson["references"])}
@@ -373,47 +540,79 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
                     % (n, n, esc(r["text"]), esc(r["doi"]), esc(r["doi"]), backs))
     objectives = "\n".join("<li>%s</li>" % esc(o) for o in lesson["objectives"])
     checks = []
-    for q in lesson["check"]:
-        opts = "\n".join("<li>%s</li>" % esc(o) for o in q["options"])
-        checks.append('<li><p>%s</p><ol class="course-options" type="A">\n%s\n</ol></li>' % (esc(q["q"]), opts))
+    mapping = REVIEW_SECTIONS.get(t["id"], [])
+    for qi, q in enumerate(lesson["check"]):
+        si = mapping[qi] if qi < len(mapping) else min(qi, len(lesson["sections"]) - 1)
+        sec = lesson["sections"][si]
+        opts = "".join(
+            '<li><button type="button" class="mm-self-option" aria-pressed="false">'
+            '<span class="mm-option-letter" aria-hidden="true">%s</span><span>%s</span></button></li>'
+            % (chr(65 + oi), esc(o)) for oi, o in enumerate(q["options"])
+        )
+        checks.append(
+            '<li class="mm-selfcheck-card"><p class="mm-selfcheck-number">Question %d of %d</p>'
+            '<p class="mm-selfcheck-question">%s</p><ol class="course-options">%s</ol>'
+            '<details class="mm-reveal"><summary>Reveal review passage</summary>'
+            '<div><p class="mm-review-heading">%s</p>%s<a href="#sec-%d">Return to this section</a></div>'
+            '</details></li>'
+            % (qi + 1, len(lesson["check"]), esc(q["q"]), opts, esc(sec["h"]),
+               "".join("<p>%s</p>" % esc(para) for para in sec["p"]), si + 1)
+        )
     workbook = "\n".join("<li>%s</li>" % esc(w) for w in lesson["workbook"])
-    body = """<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / <a href="%(slug)s">Tier %(n)d</a> / Lesson 1</nav>
-<div class="volume-intro">
-<p class="volume-kicker">Tier %(n)d · Module %(mid)s · Free Lesson 1 preview</p>
-<h1 class="volume-title">%(title)s</h1>
-<p class="volume-subtitle">%(tier)s</p>
-</div>
-%(disc)s<section class="volume-section" aria-labelledby="obj-h">
-<h2 id="obj-h">Learning objectives</h2>
-<ol>
-%(obj)s
-</ol>
-</section>
-%(sections)s<section class="volume-section" aria-labelledby="check-h">
-<h2 id="check-h">Self-check questions</h2>
-<p>Use these ungraded questions to review the lesson. Compare your reasoning with the sections above.</p>
-<ol class="course-selfcheck">
-%(checks)s
-</ol>
-</section>
-<section class="volume-section course-workbook" aria-labelledby="wb-h">
-<h2 id="wb-h">Sample workbook exercises</h2>
-<ol>
-%(wb)s
-</ol>
-</section>
-<section class="volume-section" aria-labelledby="refs-h">
-<h2 id="refs-h">References</h2>
-<ol class="reference-list course-refs">
-%(refs)s
-</ol>
-</section>
-<p class="volume-actions"><a class="volume-btn volume-btn-secondary" href="%(slug)s">Back to the Tier %(n)d syllabus</a></p>
-""" % {"slug": t["slug"], "n": t["tier"], "mid": esc(lesson["moduleId"]), "title": esc(lesson["title"]), "tier": esc(t["title"]),
-       "disc": disclosure_html(catalog), "obj": objectives, "sections": "".join(sections), "checks": "\n".join(checks),
-       "wb": workbook, "refs": "\n".join(refs)}
+    takeaways = "".join(
+        '<li><strong>%s.</strong> %s</li>' % (esc(sec["h"].rstrip(".")), esc(first_sentence(sec["p"][0])))
+        for sec in lesson["sections"] if sec["p"]
+    )
+    in_page = (
+        '<div class="mm-inpage"><p class="volume-kicker">In this lesson</p><ol>'
+        '<li><a href="#obj-h">Learning objectives</a></li>'
+        + "".join('<li><a href="#sec-%d">%s</a></li>' % (i + 1, esc(sec["h"])) for i, sec in enumerate(lesson["sections"]))
+        + '<li><a href="#takeaways-h">Key takeaways</a></li>'
+          '<li><a href="#check-h">Self-check questions</a></li>'
+          '<li><a href="#refs-h">References</a></li></ol></div>'
+    )
+    mods = t["modules"]
+    idx = next((i for i, m in enumerate(mods) if m["id"] == lesson["moduleId"]), 0)
+    if idx + 1 < len(mods):
+        nm = mods[idx + 1]
+        if t["id"] == "foundations":
+            nxt = '<a class="volume-btn volume-btn-secondary" href="/courses/portal#open-module-%s">Next</a>' % nm["id"].replace(".", "-")
+        else:
+            nxt = '<a class="volume-btn volume-btn-secondary" href="%s#module-%s">Next</a>' % (esc(t["slug"]), nm["id"].replace(".", "-"))
+    else:
+        nxt = '<a class="volume-btn volume-btn-secondary" href="%s">Next</a>' % esc(t["slug"])
+    if t["id"] == "foundations":
+        complete = '<button class="volume-btn volume-btn-primary" type="button" data-complete-module="%s">Mark module complete</button>' % esc(lesson["moduleId"])
+    else:
+        complete = '<button class="volume-btn volume-btn-primary" type="button" data-complete-module="%s" disabled title="Progress tracking opens with enrollment">Mark module complete</button>' % esc(lesson["moduleId"])
+
+    body = (
+        '<div class="mm-lesson" data-classroom="%s">\n' % esc(t["id"])
+        + '<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / <a href="%s">Tier %d</a> / Lesson 1</nav>\n' % (esc(t["slug"]), t["tier"])
+        + segments_html(t)
+        + '<div class="mm-classroom">\n'
+        + classroom_sidebar(t, lesson["moduleId"], in_page)
+        + '<div class="mm-reading">\n'
+        + '<div class="volume-intro mm-lesson-intro"><p class="volume-kicker">Tier %d · Module %s · Free Lesson 1 preview</p>' % (t["tier"], esc(lesson["moduleId"]))
+        + '<h1 class="volume-title">%s</h1><p class="volume-subtitle">%s</p>' % (esc(lesson["title"]), esc(t["title"]))
+        + '<p class="mm-reading-meta">%d min read · %d sections</p></div>\n' % (reading_minutes(lesson), len(lesson["sections"]))
+        + '<section class="volume-section mm-objectives" aria-labelledby="obj-h"><h2 id="obj-h">Learning objectives</h2><ol>%s</ol></section>\n' % objectives
+        + "".join(sections)
+        + '<section class="volume-section mm-takeaways" aria-labelledby="takeaways-h"><h2 id="takeaways-h">Key takeaways</h2><ul>%s</ul></section>\n' % takeaways
+        + '<section class="volume-section" aria-labelledby="check-h"><h2 id="check-h">Self-check questions</h2>'
+          '<p>Use these ungraded questions to review the lesson. Choose an option, then reveal the related passage and compare your reasoning.</p>'
+          '<ol class="course-selfcheck">%s</ol></section>\n' % "\n".join(checks)
+        + '<section class="volume-section course-workbook" aria-labelledby="wb-h"><h2 id="wb-h">Sample workbook exercises</h2><ol>%s</ol></section>\n' % workbook
+        + '<section class="volume-section" aria-labelledby="refs-h"><h2 id="refs-h">References</h2><ol class="reference-list course-refs">%s</ol></section>\n' % "\n".join(refs)
+        + disclosure_html(catalog)
+        + '<div class="mm-lesson-bar"><nav aria-label="Lesson navigation">'
+          '<a class="volume-btn volume-btn-secondary" href="%s">Previous</a>%s%s</nav>'
+          '<p class="mm-completion-status" data-completion-status role="status" aria-live="polite"></p></div>\n' % (esc(t["slug"]), complete, nxt)
+        + '</div>\n</div>\n</div>\n'
+    )
     return page(catalog, header, footer, route=t["lesson1"], title="%s: Free Lesson 1" % lesson["title"],
-                description=lesson["description"], body=body, tier=t, identity=IDENTITY)
+                description=lesson["description"], body=body, tier=t, scripts=("/assets/courses.js",), identity=IDENTITY)
+
 
 def build_portal(catalog, header, footer) -> str:
     t = catalog["tiers"][0]
@@ -423,12 +622,111 @@ def build_portal(catalog, header, footer) -> str:
         return "\n".join('<label class="course-check"><input type="radio" name="%s" value="%s"%s> %s</label>'
                          % (name, v, " required" if v == "5" else "", lab) for v, lab in scale)
 
-    body = """<div class="volume-intro">
+    guest_modules = []
+    for mod in t["modules"]:
+        free = mod.get("freePreview")
+        action = ('<a class="volume-btn volume-btn-primary" href="%s">Read free Lesson 1</a>' % esc(t["lesson1"])
+                  if free else '<a class="volume-btn volume-btn-secondary" href="#access">Access this module</a>')
+        guest_modules.append(
+            '<li class="mm-module-card" data-state="%s"><div class="mm-module-card-top"><span>Module %s</span>'
+            '<span class="mm-tag %s">%s</span></div><h3>%s</h3><p>%s</p><div class="mm-module-card-actions">%s</div></li>'
+            % ("free" if free else "locked", esc(mod["id"]), "mm-tag-free" if free else "mm-tag-locked",
+               "Free Preview" if free else "Locked", esc(mod["title"]), esc(mod.get("summary", "")), action)
+        )
+    body = """<div class="mm-portal" data-portal-layout>
+<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / <a href="/courses/foundations">Tier 1</a> / Portal</nav>
+<div class="volume-intro mm-portal-hero">
 <p class="volume-kicker">Learner portal</p>
 <h1 class="volume-title">Course Portal</h1>
 <p class="volume-subtitle">%(tier)s</p>
+<p class="mm-lede">Your modules, progress, and path to the ICS Certificate of Completion.</p>
+<nav class="mm-jump" aria-label="Portal navigation"><a href="#access">Course access</a><a href="#portal-modules">Modules</a><a href="#completion-path">Completion path</a></nav>
 </div>
-%(disc)s<section class="volume-section" aria-labelledby="access-h" data-portal>
+<div id="portal-modules" class="mm-portal-anchor"></div>
+<section id="progress" class="volume-section mm-panel mm-progress-panel" aria-labelledby="progress-h" data-portal-progress hidden>
+<div class="mm-dashboard-progress">
+<div class="mm-ring" data-ring role="progressbar" aria-label="Completed modules" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span data-ring-text>0%%</span></div>
+<div><p class="volume-kicker">Tier 1</p><h2 id="progress-h">Your progress</h2>
+<p data-portal-progress-text>0 of 5 modules completed</p></div>
+</div>
+<h3 class="mm-subhead">Path to your certificate</h3>
+<ol class="course-steps">
+<li data-step="lessons">Complete all required lessons</li>
+<li data-step="posttest">Score at least 80%% on the post-test</li>
+<li data-step="evaluation">Submit the learner evaluation</li>
+<li data-step="certificate">Receive your ICS Certificate of Completion</li>
+</ol>
+</section>
+<section id="modules" class="volume-section mm-modules-panel" aria-labelledby="modules-h" data-portal-modules hidden>
+<h2 id="modules-h">Course modules</h2>
+<p>Module 1.1 is the free Lesson 1 preview. Modules 1.2 to 1.5 open here after enrollment.</p>
+<ol class="course-module-list" data-module-list></ol>
+<div data-module-view></div>
+<form class="course-form" action="/api/courses" method="get">
+<input type="hidden" name="action" value="workbook">
+<input type="hidden" name="tier" value="foundations">
+<button class="volume-btn volume-btn-secondary" type="submit">Download the Tier 1 workbook (PDF)</button>
+</form>
+</section>
+<div data-portal-guest>
+<section class="volume-section mm-panel mm-progress-panel" aria-labelledby="guest-progress-h">
+<div class="mm-dashboard-progress">
+<div class="mm-ring" role="img" aria-label="No course progress recorded in this session"><span>0%%</span></div>
+<div><p class="volume-kicker">Tier 1</p><h2 id="guest-progress-h">Your progress</h2>
+<p>Open your course access to see your saved progress. The first lesson is free to read.</p></div>
+<dl class="mm-portal-stats"><div><dt>Modules</dt><dd>5</dd></div><div><dt>Contact hours</dt><dd>4</dd></div></dl>
+</div>
+</section>
+<section class="volume-section mm-modules-panel" aria-labelledby="guest-modules-h">
+<div class="mm-section-head"><h2 id="guest-modules-h">Course modules</h2><span>Foundations</span></div>
+<ol class="course-module-list">%(guest_modules)s</ol>
+</section>
+</div>
+<section id="completion-path" class="volume-section mm-panel" aria-labelledby="path-h" data-portal-path>
+<div class="mm-section-head"><h2 id="path-h">From lessons to certificate</h2></div>
+<ol class="mm-path">
+<li data-path="lessons"><span class="mm-path-number">01</span><h3>Complete the lessons</h3><p>Read all five modules and mark each one complete.</p><span class="mm-path-state" data-path-state>Start with the free preview</span></li>
+<li data-path="posttest"><span class="mm-path-number">02</span><h3>Take the post-test</h3><p>Score at least 80%%. The post-test is graded on the server.</p><span class="mm-path-state" data-path-state>After all lessons</span></li>
+<li data-path="evaluation"><span class="mm-path-number">03</span><h3>Submit the evaluation</h3><p>Share your feedback after passing the post-test.</p><span class="mm-path-state" data-path-state>After passing the post-test</span></li>
+<li data-path="certificate"><span class="mm-path-number">04</span><h3>Receive your certificate</h3><p>Get your verifiable ICS Certificate of Completion. No CME or CEU credit is offered.</p><span class="mm-path-state" data-path-state>After the evaluation</span></li>
+</ol>
+</section>
+<section id="posttest" class="volume-section mm-panel" aria-labelledby="test-h" data-portal-posttest hidden>
+<h2 id="test-h">Post-test</h2>
+<p>The post-test is graded on the server. A score of at least 80%% is required.</p>
+<form class="course-form" data-course-form="assessment" action="/api/courses" method="post">
+<input type="hidden" name="action" value="assessment-submit"></form>
+</section>
+<section id="evaluation" class="volume-section mm-panel" aria-labelledby="eval-h" data-portal-evaluation hidden>
+<h2 id="eval-h">Learner evaluation</h2>
+<form class="course-form" data-course-form="evaluation" action="/api/courses" method="post">
+<input type="hidden" name="action" value="evaluation">
+<fieldset><legend>The course met its stated learning objectives</legend>
+%(r1)s
+</fieldset>
+<fieldset><legend>The course content was free of commercial bias</legend>
+%(r2)s
+</fieldset>
+<label for="eval-application">How do you intend to apply what you learned in your practice, teaching, or research?</label>
+<textarea id="eval-application" name="intendedApplication" rows="4" maxlength="2000" required></textarea>
+<button class="volume-btn volume-btn-primary" type="submit">Submit evaluation</button>
+<p class="course-form-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="certificate" class="volume-section mm-panel" aria-labelledby="cert-h" data-portal-certificate hidden>
+<h2 id="cert-h">Certificate</h2>
+<p><button class="volume-btn volume-btn-primary" type="button" data-certificate-issue>Get my certificate</button></p>
+<div data-certificate-output></div>
+<form class="course-form" action="/api/courses" method="get">
+<input type="hidden" name="action" value="certificate-file">
+<button class="volume-btn volume-btn-secondary" type="submit">Open the certificate</button>
+</form>
+<form class="course-form" action="/api/courses" method="get">
+<input type="hidden" name="action" value="certificate-pdf">
+<button class="volume-btn volume-btn-secondary" type="submit">Download the certificate (PDF)</button>
+</form>
+</section>
+<section id="access" class="volume-section mm-panel mm-access-panel" aria-labelledby="access-h" data-portal>
 <h2 id="access-h">Access your course</h2>
 <p>Open the portal from your checkout confirmation, or request a secure access link by email.</p>
 <form class="course-form" data-course-form="preview-enroll" action="/api/courses" method="post" hidden>
@@ -462,62 +760,10 @@ def build_portal(catalog, header, footer) -> str:
 <p class="course-form-status" role="status" aria-live="polite"></p>
 </form>
 </section>
-<section class="volume-section" aria-labelledby="progress-h" data-portal-progress hidden>
-<h2 id="progress-h">Your progress</h2>
-<ol class="course-steps">
-<li data-step="lessons">Complete all required lessons</li>
-<li data-step="posttest">Score at least 80%% on the post-test</li>
-<li data-step="evaluation">Submit the learner evaluation</li>
-<li data-step="certificate">Receive your ICS Certificate of Completion</li>
-</ol>
-</section>
-<section class="volume-section" aria-labelledby="modules-h" data-portal-modules hidden>
-<h2 id="modules-h">Course modules</h2>
-<p>Module 1.1 is the free Lesson 1 preview. Modules 1.2 to 1.5 open here after enrollment.</p>
-<ol class="course-module-list" data-module-list></ol>
-<div data-module-view></div>
-<form class="course-form" action="/api/courses" method="get">
-<input type="hidden" name="action" value="workbook">
-<input type="hidden" name="tier" value="foundations">
-<button class="volume-btn volume-btn-secondary" type="submit">Download the Tier 1 workbook (PDF)</button>
-</form>
-</section>
-<section class="volume-section" aria-labelledby="test-h" data-portal-posttest hidden>
-<h2 id="test-h">Post-test</h2>
-<p>The post-test is graded on the server. A score of at least 80%% is required.</p>
-<form class="course-form" data-course-form="assessment" action="/api/courses" method="post">
-<input type="hidden" name="action" value="assessment-submit"></form>
-</section>
-<section class="volume-section" aria-labelledby="eval-h" data-portal-evaluation hidden>
-<h2 id="eval-h">Learner evaluation</h2>
-<form class="course-form" data-course-form="evaluation" action="/api/courses" method="post">
-<input type="hidden" name="action" value="evaluation">
-<fieldset><legend>The course met its stated learning objectives</legend>
-%(r1)s
-</fieldset>
-<fieldset><legend>The course content was free of commercial bias</legend>
-%(r2)s
-</fieldset>
-<label for="eval-application">How do you intend to apply what you learned in your practice, teaching, or research?</label>
-<textarea id="eval-application" name="intendedApplication" rows="4" maxlength="2000" required></textarea>
-<button class="volume-btn volume-btn-primary" type="submit">Submit evaluation</button>
-<p class="course-form-status" role="status" aria-live="polite"></p>
-</form>
-</section>
-<section class="volume-section" aria-labelledby="cert-h" data-portal-certificate hidden>
-<h2 id="cert-h">Certificate</h2>
-<p><button class="volume-btn volume-btn-primary" type="button" data-certificate-issue>Get my certificate</button></p>
-<div data-certificate-output></div>
-<form class="course-form" action="/api/courses" method="get">
-<input type="hidden" name="action" value="certificate-file">
-<button class="volume-btn volume-btn-secondary" type="submit">Open the certificate</button>
-</form>
-<form class="course-form" action="/api/courses" method="get">
-<input type="hidden" name="action" value="certificate-pdf">
-<button class="volume-btn volume-btn-secondary" type="submit">Download the certificate (PDF)</button>
-</form>
-</section>
-""" % {"tier": esc(t["title"]), "disc": disclosure_html(catalog), "r1": radios("objectivesMet"), "r2": radios("commercialBiasFree")}
+<p class="mm-verify-link"><a href="/courses/verify">Verify an ICS Certificate of Completion</a></p>
+%(disc)s
+</div>
+""" % {"guest_modules": "".join(guest_modules), "tier": esc(t["title"]), "disc": disclosure_html(catalog), "r1": radios("objectivesMet"), "r2": radios("commercialBiasFree")}
     return page(catalog, header, footer, route="/courses/portal", title="Course Portal",
                 description="Learner portal for Microbial Metallomics courses.", body=body,
                 robots="noindex,nofollow", scripts=("/assets/courses.js",), identity=IDENTITY)
@@ -548,7 +794,13 @@ def build_verify(catalog, header, footer) -> str:
 
 
 def outputs(root: Path) -> dict:
+    global LESSONS, ASSET_VERSIONS
     catalog, lessons, header, footer, identity = load_sources(root)
+    LESSONS = lessons
+    ASSET_VERSIONS = {
+        asset: hashlib.sha256((root / "course-src" / "templates" / ("courses." + asset)).read_bytes()).hexdigest()[:12]
+        for asset in ("css", "js")
+    }
     global IDENTITY
     IDENTITY = identity
     tiers = {t["id"]: t for t in catalog["tiers"]}
