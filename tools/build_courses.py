@@ -513,6 +513,16 @@ def build_tier(catalog, header, footer, t) -> str:
                 description="Tier %d of the Microbial Metallomics course suite: %s. %d contact hours. Syllabus and free Lesson 1 preview." % (t["tier"], t["title"], t["contactHours"]),
                 body=body, tier=t, scripts=("/assets/courses.js",), identity=IDENTITY)
 
+def lesson_audio_html() -> str:
+    root = Path(__file__).resolve().parents[1]
+    data = json.loads((root / "course-src" / "free-lesson-narration.json").read_text(encoding="utf-8"))
+    lines = []
+    for i, item in enumerate(data["paragraphs"]):
+        lines.append('<p data-cue="%d"%s>%s</p>' % (i, " data-heading" if item.get("heading") else "", esc(item["text"])))
+    return ('<section class="mm-audio" data-lesson-audio="1.1" aria-label="Listen to this lesson">'
+            '<template>' + "".join(lines) + '</template></section>' + "\n")
+
+
 def build_lesson(catalog, header, footer, t, lesson) -> str:
     refs_index = {r["doi"]: i + 1 for i, r in enumerate(lesson["references"])}
     backlinks = {i + 1: [] for i in range(len(lesson["references"]))}
@@ -596,6 +606,7 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
         + '<div class="volume-intro mm-lesson-intro"><p class="volume-kicker">Tier %d · Module %s · Free Lesson 1 preview</p>' % (t["tier"], esc(lesson["moduleId"]))
         + '<h1 class="volume-title">%s</h1><p class="volume-subtitle">%s</p>' % (esc(lesson["title"]), esc(t["title"]))
         + '<p class="mm-reading-meta">%d min read · %d sections</p></div>\n' % (reading_minutes(lesson), len(lesson["sections"]))
+        + (lesson_audio_html() if t["id"] == "foundations" else "")
         + '<section class="volume-section mm-objectives" aria-labelledby="obj-h"><h2 id="obj-h">Learning objectives</h2><ol>%s</ol></section>\n' % objectives
         + "".join(sections)
         + '<section class="volume-section mm-takeaways" aria-labelledby="takeaways-h"><h2 id="takeaways-h">Key takeaways</h2><ul>%s</ul></section>\n' % takeaways
@@ -610,6 +621,9 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
           '<p class="mm-completion-status" data-completion-status role="status" aria-live="polite"></p></div>\n' % (esc(t["slug"]), complete, nxt)
         + '</div>\n</div>\n</div>\n'
     )
+    if t["id"] == "foundations":
+        body = re.sub(r'<section class="volume-section" aria-labelledby="(sec-[0-9]+)">',
+                      r'<section class="volume-section" data-audio-section aria-labelledby="\1">', body)
     return page(catalog, header, footer, route=t["lesson1"], title="%s: Free Lesson 1" % lesson["title"],
                 description=lesson["description"], body=body, tier=t, scripts=("/assets/courses.js",), identity=IDENTITY)
 

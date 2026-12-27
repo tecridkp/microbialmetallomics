@@ -11,6 +11,7 @@
 //   courses/intake/<tier>/<intakeId>.json        waitlist and cohort application records
 //   courses/certificates/<certificateId>.json    verifiable ICS Certificate of Completion records
 //   courses/modules/<tier>/<moduleId>.json       paid module content (never a public static file)
+//   courses/audio/foundations/module-1-<n>.mp3  paid narration for modules 1.2 through 1.5
 //   courses/workbooks/<tier>/workbook.json       workbook PDF as base64, served only to enrolled learners
 
 async function streamToString(stream) {
@@ -106,6 +107,8 @@ function withSeedFallback(store) {
     },
     putJson: (...args) => store.putJson(...args),
     claim: (...args) => store.claim(...args),
+    // Private audio has no seed fallback.
+    ...(typeof store.getAudio === 'function' ? { getAudio: (...args) => store.getAudio(...args) } : {}),
   };
 }
 
