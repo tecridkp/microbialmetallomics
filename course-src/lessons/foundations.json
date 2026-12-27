@@ -4,7 +4,7 @@
   "title": "What Is Microbial Metallomics?",
   "description": "Free Lesson 1 preview of Foundations of Microbial Metallomics: the definition of microbial metallomics, the metal-microbiome-host axis, and metalloprotein ecology.",
   "objectives": [
-    "State the definition of microbial metallomics used in Volume 1, including the boundaries of the field.",
+    "State the definition of microbial metallomics, including the boundaries of the field.",
     "Describe the Irving-Williams series as a thermodynamic stability order and explain why mismetallation is the expected default without cellular control.",
     "Explain the metal-microbiome premise: host and microbial proteomes do not share the same metal-use bias.",
     "Separate a comparative research result from an extrapolation to an individual person."
@@ -13,8 +13,8 @@
     {
       "h": "Definition and scope",
       "p": [
-        "Volume 1 defines microbial metallomics as the study of how microbes and hosts handle metals, and of how that handling becomes disease. The field is narrower than bioinorganic chemistry, which takes every metal site in a living system as its subject, and broader than infection metallomics, which is confined to the contest between host and pathogen.",
-        "Its distinguishing contribution is tracing environmental heavy-metal exposure through diet, agriculture, soil, and water, by way of microbial mechanisms, to disease pathogenesis. At its center stands nutritional immunity, the host withholding of metals from microbes. The field is mechanism-centered: a mechanism specifies which chemical form is relevant and which step would have to change."
+        "Microbial metallomics is the study of how environmental metal exposures and environmental conditions act through microbial and host metal handling to govern homeostasis and drive disease pathogenesis. The field is narrower than bioinorganic chemistry, which takes every metal site in a living system as its subject, and broader than infection metallomics, which is confined to the contest between host and pathogen.",
+        "Its distinguishing contribution is tracing environmental heavy-metal exposure through diet, agriculture, soil, and water, by way of microbial mechanisms, to disease pathogenesis. Nutritional immunity, the host withholding of metals from microbes, is one major host-defense mechanism within the field. The field is mechanism-centered: a mechanism specifies which chemical form is relevant and which step would have to change."
       ],
       "cites": [
         "10.83376/mm.v1.ch1"
@@ -54,10 +54,10 @@
   ],
   "check": [
     {
-      "q": "Which statement best matches the Volume 1 definition of microbial metallomics?",
+      "q": "Which statement best matches the definition of microbial metallomics?",
       "options": [
         "The study of every metal site in every living system",
-        "The study of how microbes and hosts handle metals, and of how that handling becomes disease",
+        "Microbial metallomics is the study of how environmental metal exposures and environmental conditions act through microbial and host metal handling to govern homeostasis and drive disease pathogenesis",
         "The study of host and pathogen competition only",
         "The study of industrial metal refining"
       ]
@@ -82,7 +82,7 @@
     }
   ],
   "workbook": [
-    "Write the Volume 1 definition of microbial metallomics in your own words, and name one subject it excludes.",
+    "Write the definition of microbial metallomics in your own words, and name one subject it excludes.",
     "Draw the Irving-Williams order for manganese, iron, cobalt, nickel, and copper, and explain in one sentence why this order predicts mismetallation.",
     "List two cellular strategies that help bacteria metallate enzymes correctly despite the stability order.",
     "Explain why a change in iron or zinc availability can perturb both a human host and its resident microbes."

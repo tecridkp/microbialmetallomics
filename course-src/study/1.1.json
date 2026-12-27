@@ -5,8 +5,8 @@
   "cards": [
     {
       "id": "m1-1-c1",
-      "front": "How does Volume 1 define microbial metallomics?",
-      "back": "The study of how microbes and hosts handle metals, and of how that handling becomes disease.",
+      "front": "How is microbial metallomics defined?",
+      "back": "Microbial metallomics is the study of how environmental metal exposures and environmental conditions act through microbial and host metal handling to govern homeostasis and drive disease pathogenesis.",
       "section": "Definition and scope"
     },
     {
@@ -18,7 +18,7 @@
     {
       "id": "m1-1-c3",
       "front": "What is nutritional immunity?",
-      "back": "The host withholding of metals from microbes. It stands at the center of microbial metallomics.",
+      "back": "The host withholding of metals from microbes. It is one major host-defense mechanism within microbial metallomics.",
       "section": "Definition and scope"
     },
     {
@@ -104,7 +104,7 @@
         "label": "Disease pathogenesis",
         "tone": "dark",
         "subtitle": "Mechanism-centered study",
-        "detail": "Microbial metallomics studies how microbes and hosts handle metals, and how that handling becomes disease. A mechanism specifies which chemical form is relevant and which step would have to change."
+        "detail": "Microbial metallomics is the study of how environmental metal exposures and environmental conditions act through microbial and host metal handling to govern homeostasis and drive disease pathogenesis. A mechanism specifies which chemical form is relevant and which step would have to change."
       }
     ],
     "edges": [
