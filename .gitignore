@@ -6,3 +6,6 @@ __pycache__/
 .agents/
 skills-lock.json
 node_modules/
+
+private-blob-seed/
+course-src/modules/

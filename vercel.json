@@ -71,6 +71,10 @@
     {
       "source": "/volume-10/download",
       "destination": "/api/volume-10-download"
+    },
+    {
+      "source": "/api/courses/:action",
+      "destination": "/api/courses?action=:action"
     }
   ]
 }

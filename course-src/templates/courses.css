@@ -1,0 +1,27 @@
+/* Microbial Metallomics course suite. Uses the site design tokens from styles.css. */
+.course-page .course-breadcrumb { font-size: 0.875rem; color: var(--ink-mute); margin: 0 0 1rem; }
+.course-disclosure { border: 1px solid var(--line-strong); border-left: 4px solid var(--copper); background: var(--copper-tint); padding: 1rem 1.25rem; margin: 1.5rem 0; border-radius: var(--radius-sm); }
+.course-disclosure p { margin: 0.4rem 0; }
+.course-disclosure-title { letter-spacing: 0.04em; }
+.course-meta, .course-price { display: grid; gap: 0.4rem 1.5rem; margin: 1rem 0; }
+.course-meta div, .course-price div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 0.75rem; border-bottom: 1px solid var(--line); padding: 0.3rem 0; }
+.course-meta dt, .course-price dt { font-weight: 600; color: var(--ink-soft); }
+.course-meta dd, .course-price dd { margin: 0; }
+.course-price dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.course-syllabus .course-module-title { font-weight: 600; }
+.course-module-body { min-width: 0; overflow-wrap: normal; }
+.course-module-body .volume-toc-links { margin-top: 0.15rem; }
+.course-module-summary, .course-note { color: var(--ink-soft); font-size: 0.9375rem; }
+.course-form { display: grid; gap: 0.4rem; max-width: 36rem; }
+.course-form input[type="text"], .course-form input[type="email"], .course-form textarea { font: inherit; padding: 0.55rem 0.7rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); }
+.course-form label { font-weight: 600; margin-top: 0.4rem; }
+.course-form .course-check, .course-enroll .course-check { font-weight: 400; display: flex; gap: 0.5rem; align-items: flex-start; }
+.course-form button { justify-self: start; margin-top: 0.6rem; }
+.course-form fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.6rem 0.9rem; }
+.course-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.course-form-status { min-height: 1.4em; color: var(--ink-soft); }
+.course-options { margin: 0.25rem 0 0.75rem; }
+.course-steps li[data-done="true"] { font-weight: 600; }
+:root[data-theme="dark"] .course-disclosure { background: rgba(120, 210, 188, 0.08); }
+@media (max-width: 36rem) { .course-meta div, .course-price div { grid-template-columns: 1fr; gap: 0.1rem; } }
+.course-page [hidden], .course-form[hidden] { display: none !important; }

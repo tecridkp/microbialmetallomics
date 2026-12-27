@@ -1,0 +1,116 @@
+{
+  "tierId": "research-seminar",
+  "moduleId": "4.1",
+  "title": "Research Design for Microbial Metallomics Studies",
+  "description": "Free Lesson 1 preview of Research Seminar and Practicum: designing measurements that can count as evidence, from pre-analytical control to cross-laboratory comparability and evidence grading.",
+  "objectives": [
+    "Identify the pre-analytical steps that can invalidate a metal measurement.",
+    "Distinguish a bulk metal value from free ion availability and from a spatial map.",
+    "Explain why reference materials and proficiency schemes are part of study design.",
+    "Match a claim to the study design that produced it and grade it accordingly."
+  ],
+  "sections": [
+    {
+      "h": "Design starts before the instrument",
+      "p": [
+        "A metal result can be invalidated before the instrument starts. Needles, tubes, and archived serum add metal. Acid, bottle type, and freeze-thaw change which species remain. Detection limits and matrix effects decide whether a small number is a signal. A research design for microbial metallomics therefore specifies collection materials, storage, and handling before it specifies an instrument."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch8"
+      ]
+    },
+    {
+      "h": "Choose the measurement that matches the question",
+      "p": [
+        "A bulk metal value is a mass in a volume or a mass in a tissue. It is not the free ion detected by a sensor, and it is not a map. Inductively coupled plasma mass spectrometry is the principal method for serum and water. Laser ablation adds a spatial map of a thin section, and single-cell methods show that one average conceals differences among cells.",
+        "Chemical speciation and oxidation state determine which form of a metal is present, and a total is not the labile pool a cell actually uses. The design should state which of these quantities the hypothesis requires."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch5",
+        "10.83376/mm.v1.ch6",
+        "10.83376/mm.v1.ch8"
+      ]
+    },
+    {
+      "h": "Comparability across laboratories",
+      "p": [
+        "A metal number is comparable only if another laboratory, using a shared material, can obtain the same number. Certified blood for total mercury and methylmercury, seafood materials for inorganic arsenic, food collaboratives, and human-biomonitoring proficiency schemes are worked cases in Volume 1. Isotope dilution is the accuracy method."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch9"
+      ]
+    },
+    {
+      "h": "Grade claims by study design",
+      "p": [
+        "Volume 1 separates findings that are established from those that remain associations or hypotheses. Association is not treated as establishment, and a hypothesis is labeled as such. The Institute of Contaminant Standards frames measurement rigor as defensible quantification, attention to speciation, use of appropriate reference materials, and control of the pre-analytical steps that can create an apparent result.",
+        "For studies that pair metals with the microbiome, Volume 11 adds that metal co-exposure, speciation, and matrix selection each introduce systematic biases, and that the metallomic-microbiomic axis multiplies confounding variables."
+      ],
+      "cites": [
+        "10.83376/mm.v1",
+        "10.83376/mm.v11.ch1"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "Which of these can invalidate a metal result before the instrument starts?",
+      "options": [
+        "Needles, tubes, and archived serum adding metal",
+        "The journal name",
+        "The font used in the report",
+        "The day of the week the paper is read"
+      ]
+    },
+    {
+      "q": "A bulk metal value is:",
+      "options": [
+        "The free ion detected by a sensor",
+        "A mass in a volume or a mass in a tissue",
+        "A spatial map of a thin section",
+        "A measure of microbial diversity"
+      ]
+    },
+    {
+      "q": "When is a metal number comparable across laboratories?",
+      "options": [
+        "When each laboratory uses its own unshared standard",
+        "When another laboratory, using a shared material, can obtain the same number",
+        "When the result is rounded",
+        "When the sample is large"
+      ]
+    }
+  ],
+  "workbook": [
+    "Write a pre-analytical plan for a serum metal measurement, naming collection, container, and storage controls.",
+    "For a hypothesis about metal availability to microbes, state whether you need a bulk value, a speciation measurement, or a spatial map, and why.",
+    "Name two tools Volume 1 describes for making metal results comparable across laboratories.",
+    "Take one published association and write one sentence that labels it as an association rather than an established finding."
+  ],
+  "references": [
+    {
+      "doi": "10.83376/mm.v1",
+      "text": "Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Principles, Methods, and the Metal-Microbiome-Disease Axis (Vol. 1). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch5",
+      "text": "Bulk Quantification and Spatial Metallomics. In Microbial Metallomics (Vol. 1, Chapter 5). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch6",
+      "text": "Chemical Speciation, Oxidation State, and Metalloproteomics. In Microbial Metallomics (Vol. 1, Chapter 6). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch8",
+      "text": "Pre-Analytical Artifacts and Matrix Effects. In Microbial Metallomics (Vol. 1, Chapter 8). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch9",
+      "text": "Reference Materials, Inter-Lab Comparability, and Reporting Standards. In Microbial Metallomics (Vol. 1, Chapter 9). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v11.ch1",
+      "text": "What a Metallomic Signature Is, and How a Signature Becomes a Biomarker. In Microbial Metallomics (Vol. 11, Chapter 1). Institute of Contaminant Standards."
+    }
+  ]
+}

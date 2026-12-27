@@ -1,0 +1,115 @@
+{
+  "tierId": "systems-disease-signatures",
+  "moduleId": "3.1",
+  "title": "Multi-Omics Integration in Microbial Metallomics",
+  "description": "Free Lesson 1 preview of Systems Biology and Disease Signatures: what a metallomic signature is, how it differs from a validated biomarker, and why multi-omics integration multiplies confounding.",
+  "objectives": [
+    "Define a metallomic signature and distinguish it from a validated clinical biomarker.",
+    "Apply the analytical validity, clinical validity, and clinical utility triad to metallomic findings.",
+    "Identify matrix, speciation, and co-exposure sources of variability.",
+    "Explain why combining metallomic and microbiomic data adds plausibility and also multiplies confounding."
+  ],
+  "sections": [
+    {
+      "h": "Metallomics and the metallomic signature",
+      "p": [
+        "Metallomics is the systematic measurement of metal and metalloid concentrations, ratios, and speciation states across biological matrices. As a subdiscipline of systems biology, it encompasses the characterization of metal and metalloid content, speciation, and trafficking within a biological system at a defined time point.",
+        "A metallomic signature is a reproducible, multivariate pattern of metal concentrations, element-to-element ratios, or speciation states observed in a defined biological matrix, such as whole blood, serum, urine, fecal extract, biopsy tissue, or hair and nail, under specified physiological or pathological conditions."
+      ],
+      "cites": [
+        "10.83376/mm.v11.ch1"
+      ]
+    },
+    {
+      "h": "From signature to biomarker",
+      "p": [
+        "The conceptual distance between a reproducible metallomic signature and a validated clinical biomarker is substantial and frequently underappreciated. Volume 11 distinguishes the two through a structured qualification framework built on analytical validity, clinical validity, and clinical utility.",
+        "Most published metallomic signatures are cross-sectional associations or mechanistic observations and do not yet meet analytical or clinical validity standards for biomarker status. Volume 11 reports that no metallomic panel across the disease domains it reviews has progressed through the full biomarker qualification pipeline to clinical utility."
+      ],
+      "cites": [
+        "10.83376/mm.v11.ch1"
+      ]
+    },
+    {
+      "h": "Integrating metallomic and microbiomic layers",
+      "p": [
+        "The metallomic-microbiomic axis adds biological plausibility to multi-metal signatures, but it also multiplies confounding variables in ways that the existing literature has not adequately addressed. Volume 11 devotes its final part to multi-omics validation standards and a clinical overreach checklist.",
+        "Volume 1 supplies the measurement foundations for each layer: bulk quantification and spatial metallomics, chemical speciation, and the pre-analytical steps that can create an apparent result. A bulk metal value is a mass in a volume or a mass in a tissue; it is not the free ion detected by a sensor, and it is not a map."
+      ],
+      "cites": [
+        "10.83376/mm.v11",
+        "10.83376/mm.v1.ch5",
+        "10.83376/mm.v1.ch8"
+      ]
+    },
+    {
+      "h": "Confounders to record before integrating",
+      "p": [
+        "Metal co-exposure, speciation, and matrix selection each introduce systematic biases that require explicit acknowledgment. A metal result can be invalidated before the instrument starts: needles, tubes, and archived serum add metal, and acid, bottle type, and freeze-thaw change which species remain.",
+        "A metal number is comparable only if another laboratory, using a shared material, can obtain the same number. Certified reference materials, isotope dilution, and proficiency schemes are the tools Volume 1 uses to make results comparable across laboratories."
+      ],
+      "cites": [
+        "10.83376/mm.v11.ch1",
+        "10.83376/mm.v1.ch8",
+        "10.83376/mm.v1.ch9"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "What is a metallomic signature?",
+      "options": [
+        "A single validated diagnostic cutoff",
+        "A reproducible, multivariate pattern of metal concentrations, ratios, or speciation states in a defined matrix",
+        "A genetic sequence",
+        "A list of supplement doses"
+      ]
+    },
+    {
+      "q": "Which triad does Volume 11 use to assess metallomic findings?",
+      "options": [
+        "Analytical validity, clinical validity, and clinical utility",
+        "Cost, speed, and convenience",
+        "Sensitivity, marketing, and price",
+        "Dose, duration, and frequency"
+      ]
+    },
+    {
+      "q": "What does adding microbiomic data to a metallomic signature do to confounding?",
+      "options": [
+        "Removes all confounding",
+        "Multiplies confounding variables",
+        "Has no effect on study design",
+        "Makes the matrix irrelevant"
+      ]
+    }
+  ],
+  "workbook": [
+    "Define metallomic signature and validated clinical biomarker in two separate sentences.",
+    "Choose one matrix (blood, urine, stool, hair, or tissue) and list two biases it can introduce.",
+    "List three pre-analytical factors that can change a measured metal result before the instrument starts.",
+    "Draft a four-item checklist for judging whether a multi-omics signature paper has addressed confounding."
+  ],
+  "references": [
+    {
+      "doi": "10.83376/mm.v11",
+      "text": "Pendergrass, K. (Ed.). (2026). Microbial Metallomics, Volume 11: Clinical Signatures. Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v11.ch1",
+      "text": "What a Metallomic Signature Is, and How a Signature Becomes a Biomarker. In Microbial Metallomics (Vol. 11, Chapter 1). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch5",
+      "text": "Bulk Quantification and Spatial Metallomics. In Microbial Metallomics (Vol. 1, Chapter 5). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch8",
+      "text": "Pre-Analytical Artifacts and Matrix Effects. In Microbial Metallomics (Vol. 1, Chapter 8). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch9",
+      "text": "Reference Materials, Inter-Lab Comparability, and Reporting Standards. In Microbial Metallomics (Vol. 1, Chapter 9). Institute of Contaminant Standards."
+    }
+  ]
+}

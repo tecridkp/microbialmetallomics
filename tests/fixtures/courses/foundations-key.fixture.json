@@ -1,0 +1,208 @@
+{
+  "tier": "foundations",
+  "credentialMode": "ics_completion",
+  "fixture": true,
+  "note": "TEST FIXTURE ONLY. The real Tier 1 bank (25+ items) is authored on Day 2 and uploaded to private Blob.",
+  "items": [
+    {
+      "id": "fx1",
+      "prompt": "Scaffold fixture item 1 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "b",
+      "rationale": "Fixture rationale 1 (test only)."
+    },
+    {
+      "id": "fx2",
+      "prompt": "Scaffold fixture item 2 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "c",
+      "rationale": "Fixture rationale 2 (test only)."
+    },
+    {
+      "id": "fx3",
+      "prompt": "Scaffold fixture item 3 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "a",
+      "rationale": "Fixture rationale 3 (test only)."
+    },
+    {
+      "id": "fx4",
+      "prompt": "Scaffold fixture item 4 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "b",
+      "rationale": "Fixture rationale 4 (test only)."
+    },
+    {
+      "id": "fx5",
+      "prompt": "Scaffold fixture item 5 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "c",
+      "rationale": "Fixture rationale 5 (test only)."
+    },
+    {
+      "id": "fx6",
+      "prompt": "Scaffold fixture item 6 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "a",
+      "rationale": "Fixture rationale 6 (test only)."
+    },
+    {
+      "id": "fx7",
+      "prompt": "Scaffold fixture item 7 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "b",
+      "rationale": "Fixture rationale 7 (test only)."
+    },
+    {
+      "id": "fx8",
+      "prompt": "Scaffold fixture item 8 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "c",
+      "rationale": "Fixture rationale 8 (test only)."
+    },
+    {
+      "id": "fx9",
+      "prompt": "Scaffold fixture item 9 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "a",
+      "rationale": "Fixture rationale 9 (test only)."
+    },
+    {
+      "id": "fx10",
+      "prompt": "Scaffold fixture item 10 (test only, not course content)",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fixture option A"
+        },
+        {
+          "id": "b",
+          "text": "Fixture option B"
+        },
+        {
+          "id": "c",
+          "text": "Fixture option C"
+        }
+      ],
+      "answer": "b",
+      "rationale": "Fixture rationale 10 (test only)."
+    }
+  ]
+}
