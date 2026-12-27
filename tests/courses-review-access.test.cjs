@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createHandler } = require('../api/courses.js');
-const { createMemoryStore, paths } = require('../lib/courses/store.cjs');
+const { createMemoryStore, paths } = require('../api/_course-lib/store.cjs');
 
 const SECRET = 'test-secret-'.padEnd(48, 'x');
 const CODE = 'review-code-for-tests-only-0123456789';

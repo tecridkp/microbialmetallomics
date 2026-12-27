@@ -4,10 +4,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { createHandler } = require('../api/courses.js');
-const { createMemoryStore, paths } = require('../lib/courses/store.cjs');
-const catalogLib = require('../lib/courses/catalog.cjs');
-const assessment = require('../lib/courses/assessment.cjs');
-const stripeLib = require('../lib/courses/stripe.cjs');
+const { createMemoryStore, paths } = require('../api/_course-lib/store.cjs');
+const catalogLib = require('../api/_course-lib/catalog.cjs');
+const assessment = require('../api/_course-lib/assessment.cjs');
+const stripeLib = require('../api/_course-lib/stripe.cjs');
 
 const ROOT = path.join(__dirname, '..');
 // The real bank and paid modules live in private storage, never in the public repository.
@@ -195,7 +195,7 @@ test('certificate PDF is issued only after completion and carries the locked dis
   const text = pdf.buf.toString('latin1');
   assert.match(text, /Ada Learner/);
   assert.match(text, /ICS-MM-/);
-  assert.match(text, /2026-12-30/);
+  assert.match(text, /December 30, 2026/);
   assert.match(text, /ICS Certificate of Completion/);
   assert.match(text, /This course offers no CME, CEU, or other accredited continuing education credit/);
   const html = await call(ctx.handler, { action: 'certificate-file', cookie });

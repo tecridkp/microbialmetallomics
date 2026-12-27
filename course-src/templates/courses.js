@@ -277,6 +277,16 @@
       var s = document.createElement('p'); s.className = 'course-form-status'; s.setAttribute('role', 'status'); form.appendChild(s);
     }).catch(function () {});
   }
-  function init() { refreshPortal(); initPreview(); initReview(); }
+  function initVerifyFromUrl() {
+    var form = document.querySelector('[data-course-form="verify"]');
+    if (!form || !window.URLSearchParams) return;
+    var id = (new URLSearchParams(window.location.search).get('id') || '').trim().toUpperCase();
+    if (!id) return;
+    form.elements.id.value = id.slice(0, 40);
+    if (typeof form.requestSubmit === 'function') form.requestSubmit();
+    else form.dispatchEvent(new Event('submit', { cancelable: true }));
+  }
+
+  function init() { refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

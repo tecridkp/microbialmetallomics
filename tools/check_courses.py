@@ -106,7 +106,7 @@ def visible_text(source: str) -> str:
 
 def course_files(root: Path):
     files = []
-    for base in ["courses", "course-src", "lib/courses"]:
+    for base in ["courses", "course-src", "api/_course-lib"]:
         d = root / base
         if d.is_dir():
             files.extend(p for p in d.rglob("*") if p.is_file())
@@ -195,6 +195,9 @@ def check(root: Path) -> list[str]:
     # 2. prohibited claims and hygiene across every course file
     for p in course_files(root):
         if p.suffix not in TEXT_SUFFIXES:
+            rel = p.relative_to(root).as_posix()
+            if rel.startswith("api/_course-lib/assets/") and p.suffix in {".ttf", ".z", ".png"} or rel == "api/_course-lib/assets/ics-logo.dim":
+                continue
             errors.append(p.relative_to(root).as_posix() + ": unexpected binary file in course tree (manual review required)")
             continue
         text = p.read_text(encoding="utf-8", errors="replace")

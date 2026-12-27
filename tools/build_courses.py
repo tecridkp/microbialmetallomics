@@ -557,7 +557,7 @@ def outputs(root: Path) -> dict:
         root / "courses.html": build_hub(catalog, header, footer),
         root / "courses" / "portal.html": build_portal(catalog, header, footer),
         root / "courses" / "verify.html": build_verify(catalog, header, footer),
-        root / "lib" / "courses" / "catalog.json": (root / "course-src" / "catalog.json").read_text(encoding="utf-8"),
+        root / "api" / "_course-lib" / "catalog.json": (root / "course-src" / "catalog.json").read_text(encoding="utf-8"),
         root / "assets" / "courses.css": (tpl / "courses.css").read_text(encoding="utf-8"),
         root / "assets" / "courses.js": (tpl / "courses.js").read_text(encoding="utf-8"),
     }
