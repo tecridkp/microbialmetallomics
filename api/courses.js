@@ -2,14 +2,14 @@
 // Consolidated course API router. Reached as /api/courses/<action> through the vercel.json rewrite
 // /api/courses/:action -> /api/courses?action=:action. DRAFT ONLY scaffold: checkout is mock/test-safe.
 const { randomBytes } = require('node:crypto');
-const catalogLib = require('../lib/courses/catalog.cjs');
-const storeLib = require('../lib/courses/store.cjs');
-const auth = require('../lib/courses/auth.cjs');
-const stripeLib = require('../lib/courses/stripe.cjs');
-const assessment = require('../lib/courses/assessment.cjs');
-const evaluation = require('../lib/courses/evaluation.cjs');
-const certificate = require('../lib/courses/certificate.cjs');
-const pdf = require('../lib/courses/pdf.cjs');
+const catalogLib = require('./_course-lib/catalog.cjs');
+const storeLib = require('./_course-lib/store.cjs');
+const auth = require('./_course-lib/auth.cjs');
+const stripeLib = require('./_course-lib/stripe.cjs');
+const assessment = require('./_course-lib/assessment.cjs');
+const evaluation = require('./_course-lib/evaluation.cjs');
+const certificate = require('./_course-lib/certificate.cjs');
+const pdf = require('./_course-lib/pdf.cjs');
 
 const ORIGIN = 'https://microbialmetallomics.com';
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;

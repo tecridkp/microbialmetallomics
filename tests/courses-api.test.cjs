@@ -6,9 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createHmac } = require('node:crypto');
 const { createHandler } = require('../api/courses.js');
-const { createMemoryStore, paths } = require('../lib/courses/store.cjs');
-const catalogLib = require('../lib/courses/catalog.cjs');
-const assessment = require('../lib/courses/assessment.cjs');
+const { createMemoryStore, paths } = require('../api/_course-lib/store.cjs');
+const catalogLib = require('../api/_course-lib/catalog.cjs');
+const assessment = require('../api/_course-lib/assessment.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const KEY = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures/courses/foundations-key.fixture.json'), 'utf8'));

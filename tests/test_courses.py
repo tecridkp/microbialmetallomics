@@ -112,7 +112,7 @@ class CourseBuildTests(unittest.TestCase):
         self.assertFails("credentialMode must be 'ics_completion'")
 
     def test_negative_wrong_credential_mode_in_api_lib(self):
-        p = self.repo / "lib/courses/stripe.cjs"
+        p = self.repo / "api/_course-lib/stripe.cjs"
         p.write_text(p.read_text() + "\nconst x = { credentialMode: 'accredited_track' };\n")
         self.assertFails("is not 'ics_completion'")
 

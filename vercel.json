@@ -76,5 +76,10 @@
       "source": "/api/courses/:action",
       "destination": "/api/courses?action=:action"
     }
-  ]
+  ],
+  "functions": {
+    "api/courses.js": {
+      "includeFiles": "api/_course-lib/**"
+    }
+  }
 }
