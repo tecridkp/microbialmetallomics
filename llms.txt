@@ -1,6 +1,6 @@
 # Microbial Metallomics
 
-> Microbial metallomics is the integrated study of the metals and metalloids a microbe uses, stores, senses, and competes for. This site is an independent, comprehensively cited field guide: the science, the metals, the methods, the microbiome/health connections, applications, the research landscape, a who's who, an in-depth glossary, a research library of paper reviews, original research, and a blog developing the metal–microbiome–disease axis.
+> Microbial metallomics is the study of how environmental metal exposures and environmental conditions act through microbial and host metal handling to govern homeostasis and drive disease pathogenesis. This site is an independent, comprehensively cited field guide: the science, the metals, the methods, the microbiome/health connections, applications, the research landscape, a who's who, an in-depth glossary, a research library of paper reviews, original research, and a blog developing the metal–microbiome–disease axis.
 
 Core thesis (the metal–microbiome–disease axis): heavy-metal exposure reshapes the gut microbiome, and microbiome disruption drives disease, so heavy-metal exposure can drive disease through this microbiome-mediated mechanistic pathway. See /blog/metal-microbiome-disease-axis.
 
