@@ -1,0 +1,56 @@
+{
+  "paragraphs": [
+    {
+      "text": "Foundations of Microbial Metallomics. Module one point one: What Is Microbial Metallomics?"
+    },
+    {
+      "text": "By the end of this lesson, you should be able to state the definition of microbial metallomics used in Volume One, including the boundaries of the field. You should also be able to describe the Irving-Williams series as a thermodynamic stability order, and explain why mismetallation is the expected default without cellular control. Finally, you should be able to explain the metal-microbiome premise, that host and microbial proteomes do not share the same metal-use bias, and to separate a comparative research result from an extrapolation to an individual person."
+    },
+    {
+      "text": "Definition and scope",
+      "heading": true
+    },
+    {
+      "text": "Volume One defines microbial metallomics as the study of how microbes and hosts handle metals, and of how that handling becomes disease. The field is narrower than bioinorganic chemistry, which takes every metal site in a living system as its subject, and broader than infection metallomics, which is confined to the contest between host and pathogen."
+    },
+    {
+      "text": "Its distinguishing contribution is tracing environmental heavy-metal exposure through diet, agriculture, soil, and water, by way of microbial mechanisms, to disease pathogenesis. At its center stands nutritional immunity, the host withholding of metals from microbes. The field is mechanism-centered. A mechanism specifies which chemical form is relevant and which step would have to change."
+    },
+    {
+      "text": "The Irving-Williams series and mismetallation",
+      "heading": true
+    },
+    {
+      "text": "Irving and Williams ordered the stability of divalent metal complexes. For the divalent ions that dominate biological catalysis, complex stability increases along the sequence manganese, iron, cobalt, nickel, and copper, with copper two at the apex. A protein site with high copper affinity will also bind the ions below copper if those ions are available, so the series predicts mismetallation as the thermodynamic default."
+    },
+    {
+      "text": "Bacteria nonetheless metallate the majority of their enzymes correctly. Correct metallation depends not on an intrinsic binding preference alone, but on scavenging, sensing, and storage systems that set the intracellular availability of each metal, so that the cognate ion arrives at the site. Intracellular availabilities are maintained as the inverse of the Irving-Williams series, so that the tightest-binding metals are the least available."
+    },
+    {
+      "text": "Compartmentalization can also override the stability series. In the cyanobacterium Synechocystis, the most abundant copper protein and the most abundant manganese protein in the periplasm use the same ligands in the same cupin fold. Yet each receives its cognate metal, because the two proteins fold and acquire metal in different compartments."
+    },
+    {
+      "text": "The metal-microbiome-host axis",
+      "heading": true
+    },
+    {
+      "text": "Phylogenomics finds one proteome-size scaling for metal-binding proteins across life, and a eukaryotic shift away from iron toward zinc and calcium. Eukaryotic cells, human cells included, carry a proteome biased toward zinc and calcium and away from iron, relative to the scaling the rest of life follows. The bacteria that live on and inside those cells do not share the bias in the same way."
+    },
+    {
+      "text": "A diet, a soil, or a water supply that alters iron or zinc availability therefore perturbs two proteomes at the same time. Volume One states this as the metal-microbiome premise of the volume, as a comparative result. The underlying phylogenomic work measured folds and genomes, not a clinical specimen, so the extrapolation to a person is framing, and is graded accordingly."
+    },
+    {
+      "text": "Metalloprotein ecology is contingent",
+      "heading": true
+    },
+    {
+      "text": "Metal use is contingent on evolutionary history. It is not an optimal design. Early life, on structural evidence, lacked both metal homeostasis machinery and the proteins that use metals for electron transport. If homeostasis structures and redox-metal enzymes arrived bound to whatever the Archean ocean offered, then a metal enzyme represents a historical contingency that proved functional."
+    },
+    {
+      "text": "The nickel enzymes are the clearest clinical example of that contingency. They are widespread in microbes, absent as a known human catalyst, and still dependent on the metal being deliverable."
+    },
+    {
+      "text": "This concludes Module one point one."
+    }
+  ]
+}

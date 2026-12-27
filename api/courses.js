@@ -10,10 +10,11 @@ const assessment = require('./_course-lib/assessment.cjs');
 const evaluation = require('./_course-lib/evaluation.cjs');
 const certificate = require('./_course-lib/certificate.cjs');
 const pdf = require('./_course-lib/pdf.cjs');
+const audioLib = require('./_course-lib/audio.cjs');
 
 const ORIGIN = 'https://microbialmetallomics.com';
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
-const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook']);
+const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'audio']);
 const POST_ACTIONS = new Set(['checkout', 'review-enroll', 'webhook', 'waitlist', 'application', 'recover', 'lesson-complete', 'assessment-submit', 'evaluation', 'certificate', 'mock-complete']);
 
 function allowedOrigin(origin, env) {
@@ -92,6 +93,15 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
       try { data = await readBody(req); } catch (e) { return fail(e.status || 400, 'The request body could not be read.'); }
       if (!data || typeof data !== 'object' || Array.isArray(data)) return fail(400, 'The request body could not be read.');
       if (typeof data.action === 'string' && data.action !== action) return fail(400, 'Action mismatch.');
+    }
+
+    // Audio always rejects unauthenticated requests with 401, including when course services are unconfigured.
+    if (action === 'audio') {
+      let audioLearner = null;
+      try {
+        if (secret().length >= 32) audioLearner = auth.readSession(secret(), auth.validLearnerId, req.headers.cookie, now());
+      } catch (e) { audioLearner = null; }
+      if (!audioLearner) return fail(401, 'Sign in to listen to course audio.');
     }
 
     const needsSecret = !['catalog', 'config', 'verify'].includes(action);
@@ -340,6 +350,11 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
           const mod = await db.getJson(storeLib.paths.module(tierId, moduleId));
           if (!mod) return fail(503, 'This module is not available yet.');
           return send(200, { ok: true, tier: tierId, module: mod });
+        }
+
+        case 'audio': {
+          const [, learner] = await loadLearner();
+          return await audioLib.serveAudio({ req, res, url, env, learner, db, send, fail });
         }
 
         case 'workbook': {
