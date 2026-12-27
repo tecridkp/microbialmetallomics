@@ -574,6 +574,33 @@ def lesson_audio_html() -> str:
             '<template>' + "".join(lines) + '</template></section>' + "\n")
 
 
+def lesson_video_html() -> str:
+    parts = [
+        ("1", "How a bacterial protein gets the metal it needs", "2:56"),
+        ("2", "How bacteria sense metals and how a host withholds them", "3:03"),
+    ]
+    items = []
+    for num, title, length in parts:
+        vid = "mm-video-1-1-part-" + num
+        items.append(
+            '<figure class="mm-video-item">'
+            '<figcaption class="mm-video-caption"><p class="mm-video-part">Part ' + num + ' of 2</p>'
+            '<h3 class="mm-video-title" id="' + vid + '-title">' + esc(title) + '</h3>'
+            '<p class="mm-video-meta">' + length + ' · Narrated explainer with captions</p></figcaption>'
+            '<video class="mm-video-player" controls playsinline preload="metadata" width="1920" height="1080"'
+            ' poster="/assets/courses-video/module-1-1-manim-part-' + num + '-poster.jpg"'
+            ' aria-labelledby="' + vid + '-title">'
+            '<source src="/assets/courses-video/module-1-1-manim-part-' + num + '.mp4" type="video/mp4">'
+            '<track kind="captions" srclang="en" label="English" src="/assets/courses-video/module-1-1-manim-part-' + num + '.en.vtt">'
+            '<p>Your browser cannot play this video. <a href="/assets/courses-video/module-1-1-manim-part-' + num + '.mp4">Open the Part ' + num + ' video file</a>.</p>'
+            '</video></figure>'
+        )
+    return ('<section class="mm-video" id="module-1-1-video-explainers" aria-labelledby="mm-video-h">'
+            '<div class="mm-video-head"><p class="mm-video-kicker">Video explainers</p>'
+            '<h2 class="mm-video-heading" id="mm-video-h">Watch Module 1.1 in two parts</h2></div>'
+            + "".join(items) + '</section>' + "\n")
+
+
 def build_lesson(catalog, header, footer, t, lesson) -> str:
     refs_index = {r["doi"]: i + 1 for i, r in enumerate(lesson["references"])}
     backlinks = {i + 1: [] for i in range(len(lesson["references"]))}
@@ -667,6 +694,7 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
         + '<h1 class="volume-title">%s</h1><p class="volume-subtitle">%s</p>' % (esc(lesson["title"]), esc(t["title"]))
         + '<p class="mm-reading-meta">%d min read · %d sections</p></div>\n' % (reading_minutes(lesson), len(lesson["sections"]))
         + (lesson_audio_html() if t["id"] == "foundations" else "")
+        + (lesson_video_html() if t["id"] == "foundations" else "")
         + '<section class="volume-section mm-objectives" aria-labelledby="obj-h"><h2 id="obj-h">Learning objectives</h2><ol>%s</ol></section>\n' % objectives
         + "".join(sections)
         + (('<figure class="mm-mechanism" id="mechanism-1-1" data-free-diagram><div class="mm-mechanism-head">'

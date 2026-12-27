@@ -53,7 +53,10 @@ async function serveAudio({ req, res, url, env, learner, db, send, fail }) {
   if (!PAID.has(id)) return fail(400, 'Unknown audio module.');
   if (url.searchParams.get('check') === '1') return send(200, { ok: true, module: id });
 
-  const pathname = PAID.get(id);
+  // Preview deployments read the Phase 2 copies stored under preview/, so production audio stays unchanged.
+  const pathname = env.VERCEL_ENV === 'preview'
+    ? PAID.get(id).replace('courses/audio/foundations/', 'courses/audio/foundations/preview/')
+    : PAID.get(id);
   const buf = db.getAudio ? await db.getAudio(pathname) : await getPrivateAudio(pathname, env);
   if (!buf || !buf.length) return fail(503, 'This audio is not available yet.');
 

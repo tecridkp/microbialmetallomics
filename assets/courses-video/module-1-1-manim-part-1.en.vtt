@@ -1,0 +1,197 @@
+WEBVTT
+
+1
+00:00:00.080 --> 00:00:02.955
+How does a bacterial protein get the metal it needs?
+
+2
+00:00:03.155 --> 00:00:07.439
+Microbial metallomics is the study of how environmental metal exposures
+
+3
+00:00:07.439 --> 00:00:10.981
+and environmental conditions act through microbial and host metal
+
+4
+00:00:10.981 --> 00:00:15.106
+handling to govern homeostasis and drive disease pathogenesis.
+
+5
+00:00:15.303 --> 00:00:17.816
+Let's start inside a bacterium, where several
+
+6
+00:00:17.816 --> 00:00:20.392
+metal ions compete for the same binding site.
+
+7
+00:00:20.747 --> 00:00:23.570
+Picture a protein chain that folds into a pocket.
+
+8
+00:00:23.770 --> 00:00:27.244
+Certain amino acids point their side chains into that pocket.
+
+9
+00:00:27.441 --> 00:00:32.687
+Sulfur, nitrogen, or oxygen atoms on those side chains can hold a metal ion.
+
+10
+00:00:32.886 --> 00:00:35.127
+These protein groups are called ligands,
+
+11
+00:00:35.154 --> 00:00:37.786
+and the atoms that touch the metal are donor atoms.
+
+12
+00:00:37.985 --> 00:00:42.644
+When several donor atoms surround one ion, they form a coordination complex.
+
+13
+00:00:42.841 --> 00:00:46.097
+The example here is a zinc-sensing protein, whose sulfur
+
+14
+00:00:46.097 --> 00:00:49.844
+atoms from four cysteine amino acids hold one zinc ion.
+
+15
+00:00:50.220 --> 00:00:53.060
+Not every metal forms an equally stable complex.
+
+16
+00:00:53.259 --> 00:00:58.700
+For ions carrying two positive charges, stability generally rises from manganese,
+
+17
+00:00:58.741 --> 00:01:02.580
+to iron, to cobalt, to nickel, and finally to copper.
+
+18
+00:01:02.778 --> 00:01:05.327
+This ranking is the Irving-Williams series.
+
+19
+00:01:05.525 --> 00:01:07.984
+Zinc does not simply continue the rise.
+
+20
+00:01:08.181 --> 00:01:12.398
+A site that binds copper strongly can also bind the metals below copper.
+
+21
+00:01:12.595 --> 00:01:15.291
+So if copper is available while a manganese-dependent
+
+22
+00:01:15.291 --> 00:01:18.986
+protein is folding, copper is favored to occupy the site.
+
+23
+00:01:19.184 --> 00:01:22.046
+Acquiring the wrong metal is called mismetallation.
+
+24
+00:01:22.415 --> 00:01:26.202
+Bacteria still supply most of their proteins with the correct metal,
+
+25
+00:01:26.360 --> 00:01:28.650
+because they control which ions are available.
+
+26
+00:01:28.849 --> 00:01:31.701
+Scavenging, sensing, and storage systems keep
+
+27
+00:01:31.701 --> 00:01:33.873
+the tightest-binding metals least available.
+
+28
+00:01:34.072 --> 00:01:37.887
+In the cytoplasm of Synechocystis, copper and zinc are tightly
+
+29
+00:01:37.887 --> 00:01:41.442
+bound and buffered, while manganese is much more available.
+
+30
+00:01:41.641 --> 00:01:44.063
+Most of the cell's metal can therefore be present
+
+31
+00:01:44.063 --> 00:01:46.899
+without being free to enter a newly folding protein.
+
+32
+00:01:47.275 --> 00:01:50.346
+Now compare two proteins from this cyanobacterium.
+
+33
+00:01:50.546 --> 00:01:53.291
+One needs manganese, and the other needs copper.
+
+34
+00:01:53.488 --> 00:01:56.442
+Both use the same ligands within the same cupin fold.
+
+35
+00:01:56.639 --> 00:02:00.075
+The manganese protein folds first, in the cytoplasm.
+
+36
+00:02:00.272 --> 00:02:04.476
+There, it captures manganese, because copper and zinc are held back.
+
+37
+00:02:04.673 --> 00:02:07.707
+The Tat transport system then moves this folded protein
+
+38
+00:02:07.707 --> 00:02:11.103
+into the periplasm, the space outside the inner membrane.
+
+39
+00:02:11.301 --> 00:02:16.338
+Once this protein has bound manganese, that manganese does not exchange with copper.
+
+40
+00:02:16.409 --> 00:02:18.672
+The copper protein takes a different route.
+
+41
+00:02:18.872 --> 00:02:22.602
+The Sec transport system exports it before it folds.
+
+42
+00:02:22.801 --> 00:02:25.872
+It folds in the periplasm and acquires copper there.
+
+43
+00:02:26.069 --> 00:02:30.223
+In laboratory mixtures, the manganese protein captured manganese
+
+44
+00:02:30.223 --> 00:02:33.632
+only when manganese greatly outnumbered copper or zinc.
+
+45
+00:02:33.830 --> 00:02:38.150
+Inside the cell, the folding location overrides that chemical preference.
+
+46
+00:02:38.206 --> 00:02:42.344
+So the binding site alone does not decide which metal a protein receives.
+
+47
+00:02:42.544 --> 00:02:46.617
+Availability, folding location, and transport work together.
+
+48
+00:02:46.815 --> 00:02:51.124
+This is compartmentalization: the cell controls where and when a protein
+
+49
+00:02:51.124 --> 00:02:55.705
+meets its metal, allowing two similar proteins to acquire different metals.
