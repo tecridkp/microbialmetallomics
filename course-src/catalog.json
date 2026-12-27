@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "credentialMode": "ics_completion",
+  "draftOnly": true,
+  "provider": {
+    "name": "Institute of Contaminant Standards",
+    "shortName": "ICS",
+    "url": "https://contaminantstandards.com/",
+    "site": "https://microbialmetallomics.com"
+  },
+  "currency": "USD",
+  "pricing": {
+    "foundingWindow": {
+      "start": "2026-12-30",
+      "end": "2027-01-31",
+      "label": "Founding launch price (December 30, 2026 to January 31, 2027)"
+    },
+    "standardFrom": "2027-02-01",
+    "companionTextbookAddOnUsd": 140,
+    "companionTextbookRetailUsd": 180,
+    "complimentaryAccessCodeSupported": true,
+    "multiSeatPacks": [
+      {
+        "seats": 5,
+        "discountPercent": 15,
+        "intake": "inquiry"
+      },
+      {
+        "seats": 10,
+        "discountPercent": 25,
+        "intake": "inquiry"
+      },
+      {
+        "seats": "25+",
+        "discountPercent": 35,
+        "intake": "inquiry"
+      }
+    ]
+  },
+  "assessment": {
+    "passThresholdPercent": 80,
+    "gradingLocation": "server",
+    "keyStorage": "private-blob",
+    "evaluationRequiredBeforeCertificate": true
+  },
+  "disclosure": {
+    "heading": "ICS Certificate of Completion",
+    "paragraphs": [
+      "This course is for educational and scientific research purposes only and does not constitute medical advice, diagnosis, or treatment. Complete all required lessons, score at least 80% on the post-test, and submit the learner evaluation to receive an Institute of Contaminant Standards Certificate of Completion.",
+      "This course offers no CME, CEU, or other accredited continuing education credit. Completion cannot be converted to credit later. Any future accredited offering will require formal provider approval and separate enrollment and completion under the approved provider's terms."
+    ],
+    "boldLead": "This course offers no CME, CEU, or other accredited continuing education credit."
+  },
+  "tiers": [
+    {
+      "id": "foundations",
+      "tier": 1,
+      "level": "Beginner",
+      "title": "Foundations of Microbial Metallomics",
+      "slug": "/courses/foundations",
+      "lesson1": "/courses/foundations/lesson-1",
+      "contactHours": 4,
+      "audience": "Undergraduates, allied health professionals, science educators, informed readers seeking research literacy",
+      "prerequisite": "None",
+      "mappedVolumes": [
+        "Vol 1 (all 5 modules)",
+        "Vol 5 intro"
+      ],
+      "priceFoundingUsd": 249,
+      "priceStandardUsd": 349,
+      "purchasable": true,
+      "enrollment": "checkout",
+      "dec30State": "Complete course with free Lesson 1 preview, server-graded post-test, learner evaluation, and verifiable ICS Certificate of Completion",
+      "modules": [
+        {
+          "id": "1.1",
+          "title": "What Is Microbial Metallomics?",
+          "summary": "Metal-microbiome-host axis, metalloprotein ecology",
+          "sources": [
+            "10.83376/mm.v1"
+          ],
+          "freePreview": true
+        },
+        {
+          "id": "1.2",
+          "title": "Essential and Toxic Metals in Biological Systems",
+          "summary": "Fe, Zn, Cu, Mn, Ni, Se vs Pb, Cd, Hg, As; chemical speciation, bioavailability, and mismetallation",
+          "sources": [
+            "10.83376/mm.v1"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "The Human Microbiome and Metal Homeostasis",
+          "summary": "Nutritional immunity, siderophores, microbial biosorption, gut barrier integrity",
+          "sources": [
+            "10.83376/mm.v1"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Analytical Methods in Microbial Metallomics",
+          "summary": "ICP-MS, metal speciation, 16S and shotgun metagenomics, contamination controls and analytical QA/QC",
+          "sources": [
+            "10.83376/mm.v1"
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Reading and Evaluating Metallomics Literature",
+          "summary": "Study designs, confounders, dose-response, distinguishing association from causation, worked study appraisal",
+          "sources": [
+            "10.83376/mm.v1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clinical-translational",
+      "tier": 2,
+      "level": "Intermediate",
+      "title": "Clinical and Translational Applications",
+      "slug": "/courses/clinical-translational",
+      "lesson1": "/courses/clinical-translational/lesson-1",
+      "contactHours": 8,
+      "audience": "Registered dietitians, nurses, pharmacists, naturopathic doctors, clinical lab scientists, functional medicine practitioners",
+      "prerequisite": "Tier 1 or equivalent background",
+      "mappedVolumes": [
+        "Vols 2, 4, 5, 7, 8, 9, 10"
+      ],
+      "priceFoundingUsd": 495,
+      "priceStandardUsd": 695,
+      "purchasable": false,
+      "enrollment": "waitlist",
+      "dec30State": "Syllabus and free Lesson 1 preview, waitlist open; paid enrollment opens when the full course is available",
+      "modules": [
+        {
+          "id": "2.1",
+          "title": "Metals and the Nervous System: Neurodegenerative Perspectives",
+          "sources": [
+            "10.83376/mm.v2"
+          ],
+          "freePreview": true
+        },
+        {
+          "id": "2.2",
+          "title": "Metals and Cancer Biology",
+          "sources": [
+            "10.83376/mm.v4"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Metals in Gastrointestinal and Autoimmune Disease",
+          "sources": [
+            "10.83376/mm.v5"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Metals in Pediatric and Neurodevelopmental Health",
+          "sources": [
+            "10.83376/mm.v7"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Metals in Infectious Disease and Nutritional Immunity",
+          "sources": [
+            "10.83376/mm.v8"
+          ]
+        },
+        {
+          "id": "2.6",
+          "title": "Metals in Oral, Sinus, and Implant Medicine",
+          "sources": [],
+          "note": "Opens after Volume 9 verification"
+        },
+        {
+          "id": "2.7",
+          "title": "Metals in Veterinary Medicine and One Health",
+          "sources": [],
+          "note": "Opens after Volume 10 verification"
+        }
+      ],
+      "capstone": "Structured Clinical Case Analysis Portfolio (3 applied research/case appraisals, educational framing only)"
+    },
+    {
+      "id": "systems-disease-signatures",
+      "tier": 3,
+      "level": "Advanced",
+      "title": "Systems Biology and Disease Signatures",
+      "slug": "/courses/systems-disease-signatures",
+      "lesson1": "/courses/systems-disease-signatures/lesson-1",
+      "contactHours": 12,
+      "audience": "Physicians (MD/DO), dentists, veterinarians, doctoral researchers, board-certified clinical nutritionists",
+      "prerequisite": "Tier 2 or equivalent background",
+      "mappedVolumes": [
+        "Vol 11 Disease Signatures",
+        "Vols 1, 2, 4, 5, 7, 8, 9"
+      ],
+      "priceFoundingUsd": 795,
+      "priceStandardUsd": 1095,
+      "purchasable": false,
+      "enrollment": "waitlist",
+      "dec30State": "Syllabus and free Lesson 1 preview, waitlist open; paid enrollment opens when the full course is available",
+      "modules": [
+        {
+          "id": "3.1",
+          "title": "Multi-Omics Integration in Microbial Metallomics",
+          "sources": [
+            "10.83376/mm.v1",
+            "10.83376/mm.v11"
+          ],
+          "freePreview": true
+        },
+        {
+          "id": "3.2",
+          "title": "Disease Signature Methodology and Classification Pitfalls",
+          "sources": [
+            "10.83376/mm.v11"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Neurodegenerative Disease Signatures",
+          "sources": [
+            "10.83376/mm.v2",
+            "10.83376/mm.v11"
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Cancer Disease Signatures",
+          "sources": [
+            "10.83376/mm.v4",
+            "10.83376/mm.v11"
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Gastrointestinal and Autoimmune Disease Signatures",
+          "sources": [
+            "10.83376/mm.v5",
+            "10.83376/mm.v11"
+          ]
+        },
+        {
+          "id": "3.6",
+          "title": "Pediatric, Infectious Disease, and One Health Signatures",
+          "sources": [
+            "10.83376/mm.v7",
+            "10.83376/mm.v8",
+            "10.83376/mm.v11"
+          ]
+        },
+        {
+          "id": "3.7",
+          "title": "Oral and Implant Disease Signatures",
+          "sources": [
+            "10.83376/mm.v11"
+          ]
+        }
+      ],
+      "capstone": "Integrative Disease Signature Report (3,000 to 4,000 words)"
+    },
+    {
+      "id": "research-seminar",
+      "tier": 4,
+      "level": "Graduate",
+      "title": "Research Seminar and Practicum",
+      "slug": "/courses/research-seminar",
+      "lesson1": "/courses/research-seminar/lesson-1",
+      "contactHours": 16,
+      "audience": "Graduate students, postdoctoral fellows, PIs, clinician-scientists pursuing original research",
+      "prerequisite": "Tier 3 or PI/faculty endorsement",
+      "mappedVolumes": [
+        "Vols 1, 2, 4, 7, 8",
+        "ICP-MS, metagenomics, quality systems"
+      ],
+      "priceFoundingUsd": 1295,
+      "priceStandardUsd": 1695,
+      "purchasable": false,
+      "enrollment": "application",
+      "dec30State": "Syllabus and free Lesson 1 preview, cohort application intake open; paid enrollment opens when the full course is available",
+      "modules": [
+        {
+          "id": "4.1",
+          "title": "Research Design for Microbial Metallomics Studies",
+          "sources": [
+            "10.83376/mm.v1"
+          ],
+          "freePreview": true
+        },
+        {
+          "id": "4.2",
+          "title": "Advanced Analytical Methods, ICP-MS QA/QC, and Contamination Prevention",
+          "sources": [
+            "10.83376/mm.v1"
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Computational Methods for Paired Metallomic and Metagenomic Data Analysis",
+          "sources": []
+        },
+        {
+          "id": "4.4",
+          "title": "Grant Writing, Reproducibility, and Research Communication",
+          "sources": []
+        },
+        {
+          "id": "4.5",
+          "title": "Ethical, Regulatory, and Translational Considerations",
+          "sources": [
+            "10.83376/mm.v7"
+          ]
+        },
+        {
+          "id": "4.6",
+          "title": "Landmark Literature Seminar Series",
+          "sources": [
+            "10.83376/mm.v2",
+            "10.83376/mm.v4",
+            "10.83376/mm.v7",
+            "10.83376/mm.v8"
+          ]
+        }
+      ],
+      "capstone": "Original Research Proposal (5,000 to 7,000 words) and structured review"
+    }
+  ],
+  "bundle": {
+    "id": "full-track-bundle",
+    "title": "Full 4-Tier Track Bundle",
+    "contactHours": 40,
+    "priceFoundingUsd": 2195,
+    "priceStandardUsd": 2995,
+    "purchasable": false,
+    "note": "Enabled when Tier 2 and later tiers open for enrollment"
+  }
+}

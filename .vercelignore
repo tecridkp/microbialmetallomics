@@ -3,3 +3,5 @@ skills-lock.json
 .env*
 tests/
 tools/
+course-src/
+private-blob-seed/

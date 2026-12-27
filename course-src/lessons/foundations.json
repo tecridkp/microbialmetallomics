@@ -1,0 +1,100 @@
+{
+  "tierId": "foundations",
+  "moduleId": "1.1",
+  "title": "What Is Microbial Metallomics?",
+  "description": "Free Lesson 1 preview of Foundations of Microbial Metallomics: the definition of microbial metallomics, the metal-microbiome-host axis, and metalloprotein ecology.",
+  "objectives": [
+    "State the definition of microbial metallomics used in Volume 1, including the boundaries of the field.",
+    "Describe the Irving-Williams series as a thermodynamic stability order and explain why mismetallation is the expected default without cellular control.",
+    "Explain the metal-microbiome premise: host and microbial proteomes do not share the same metal-use bias.",
+    "Separate a comparative research result from an extrapolation to an individual person."
+  ],
+  "sections": [
+    {
+      "h": "Definition and scope",
+      "p": [
+        "Volume 1 defines microbial metallomics as the study of how microbes and hosts handle metals, and of how that handling becomes disease. The field is narrower than bioinorganic chemistry, which takes every metal site in a living system as its subject, and broader than infection metallomics, which is confined to the contest between host and pathogen.",
+        "Its distinguishing contribution is tracing environmental heavy-metal exposure through diet, agriculture, soil, and water, by way of microbial mechanisms, to disease pathogenesis. At its center stands nutritional immunity, the host withholding of metals from microbes. The field is mechanism-centered: a mechanism specifies which chemical form is relevant and which step would have to change."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch1"
+      ]
+    },
+    {
+      "h": "The Irving-Williams series and mismetallation",
+      "p": [
+        "Irving and Williams ordered the stability of divalent metal complexes. For the divalent ions that dominate biological catalysis, complex stability increases along the sequence manganese, iron, cobalt, nickel, and copper, with copper(II) at the apex. A protein site with high copper affinity will also bind the ions below copper if those ions are available, so the series predicts mismetallation as the thermodynamic default.",
+        "Bacteria nonetheless metallate the majority of their enzymes correctly. Correct metallation depends not on an intrinsic binding preference alone but on scavenging, sensing, and storage systems that set the intracellular availability of each metal so that the cognate ion arrives at the site. Intracellular availabilities are maintained as the inverse of the Irving-Williams series, so that the tightest-binding metals are the least available.",
+        "Compartmentalization can also override the stability series. In the cyanobacterium Synechocystis, the most abundant copper protein and the most abundant manganese protein in the periplasm use the same ligands in the same cupin fold, yet each receives its cognate metal because the two proteins fold and acquire metal in different compartments."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch1"
+      ]
+    },
+    {
+      "h": "The metal-microbiome-host axis",
+      "p": [
+        "Phylogenomics finds one proteome-size scaling for metal-binding proteins across life, and a eukaryotic shift away from iron toward zinc and calcium. Eukaryotic cells, human cells included, carry a proteome biased toward zinc and calcium and away from iron relative to the scaling the rest of life follows, whereas the bacteria that live on and inside those cells do not share the bias in the same way.",
+        "A diet, a soil, or a water supply that alters iron or zinc availability therefore perturbs two proteomes at the same time. Volume 1 states this as the metal-microbiome premise of the volume, as a comparative result. The underlying phylogenomic work measured folds and genomes, not a clinical specimen, so the extrapolation to a person is framing and is graded accordingly."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch1"
+      ]
+    },
+    {
+      "h": "Metalloprotein ecology is contingent",
+      "p": [
+        "Metal use is contingent on evolutionary history; it is not an optimal design. Early life, on structural evidence, lacked both metal homeostasis machinery and the proteins that use metals for electron transport. If homeostasis structures and redox-metal enzymes arrived bound to whatever the Archean ocean offered, then a metal enzyme represents a historical contingency that proved functional.",
+        "The nickel enzymes are the clearest clinical example of that contingency: widespread in microbes, absent as a known human catalyst, and still dependent on the metal being deliverable."
+      ],
+      "cites": [
+        "10.83376/mm.v1.ch1"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "Which statement best matches the Volume 1 definition of microbial metallomics?",
+      "options": [
+        "The study of every metal site in every living system",
+        "The study of how microbes and hosts handle metals, and of how that handling becomes disease",
+        "The study of host and pathogen competition only",
+        "The study of industrial metal refining"
+      ]
+    },
+    {
+      "q": "According to the Irving-Williams series, which outcome is the thermodynamic default without cellular control?",
+      "options": [
+        "Perfect cognate metallation",
+        "Mismetallation",
+        "Loss of all metal binding",
+        "Exclusive zinc binding"
+      ]
+    },
+    {
+      "q": "What does the metal-microbiome premise compare?",
+      "options": [
+        "The metal-use bias of eukaryotic proteomes and the bacteria that live on and inside them",
+        "Two brands of laboratory instrument",
+        "Plant and soil mineral prices",
+        "Human and plant genomes only"
+      ]
+    }
+  ],
+  "workbook": [
+    "Write the Volume 1 definition of microbial metallomics in your own words, and name one subject it excludes.",
+    "Draw the Irving-Williams order for manganese, iron, cobalt, nickel, and copper, and explain in one sentence why this order predicts mismetallation.",
+    "List two cellular strategies that help bacteria metallate enzymes correctly despite the stability order.",
+    "Explain why a change in iron or zinc availability can perturb both a human host and its resident microbes."
+  ],
+  "references": [
+    {
+      "doi": "10.83376/mm.v1",
+      "text": "Pendergrass, K. (Ed.). (2026). Microbial Metallomics: Principles, Methods, and the Metal-Microbiome-Disease Axis (Vol. 1). Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v1.ch1",
+      "text": "Pendergrass, K. (2026). The Evolutionary Logic of the Microbial Metallome. In Microbial Metallomics (Vol. 1, Chapter 1). Institute of Contaminant Standards."
+    }
+  ]
+}

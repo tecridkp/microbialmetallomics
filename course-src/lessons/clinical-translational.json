@@ -1,0 +1,98 @@
+{
+  "tierId": "clinical-translational",
+  "moduleId": "2.1",
+  "title": "Metals and the Nervous System: Neurodegenerative Perspectives",
+  "description": "Free Lesson 1 preview of Clinical and Translational Applications: the gut-brain axis, microbial amyloids, metal catalysis, and how to grade the evidence.",
+  "objectives": [
+    "Describe the principal signaling routes linking intestinal microbiota to central nervous system function.",
+    "Explain how bacterial curli fibrils interact with redox-active metals and how these interactions inform cross-seeding hypotheses.",
+    "Differentiate the evidence quality of mechanistic in vitro and rodent studies from human observational data.",
+    "Identify methodological confounders in gut-brain-metal research."
+  ],
+  "sections": [
+    {
+      "h": "The gut-brain axis",
+      "p": [
+        "The gut-brain axis is a bidirectional communication network integrating neural, immune, endocrine, and metabolic signals between the enteric and central nervous systems, with the intestinal microbiome serving as a central modulator. Its principal routes include the enteric nervous system, the vagus nerve, the hypothalamic-pituitary-adrenal axis, circulating immune cells and cytokines, and microbially derived metabolites."
+      ],
+      "cites": [
+        "10.83376/mm.v2.ch1"
+      ]
+    },
+    {
+      "h": "Microbial amyloids and metal catalysis",
+      "p": [
+        "Bacterial structural proteins, particularly the amyloidogenic curli fibrils produced by Enterobacteriaceae, interact with redox-active trace metals including iron, copper, zinc, and manganese to generate nucleating complexes implicated in neuroinflammatory and proteinopathic cascades in rodent and in vitro models.",
+        "Microbial amyloid-metal interactions are well characterized in vitro and in rodent models, but direct translation to human pathology remains unproven."
+      ],
+      "cites": [
+        "10.83376/mm.v2.ch1"
+      ]
+    },
+    {
+      "h": "What the human evidence shows",
+      "p": [
+        "Human epidemiological and cohort studies associate altered microbiome composition and dysregulated metal homeostasis with neurodegenerative, neurodevelopmental, and neuropsychiatric outcomes, although the causal direction, effect size, and clinical relevance of these associations remain insufficiently established.",
+        "Manganese toxicity in occupational and environmental settings produces neurological deficits with imaging correlates, but the role of the gut microbiome as a mediating variable requires further longitudinal study. Microbiome-based interventions show promise in modulating neuroinflammatory markers in preliminary trials, yet efficacy in reversing metal-associated neurotoxicity is not established in controlled clinical studies."
+      ],
+      "cites": [
+        "10.83376/mm.v2.ch1"
+      ]
+    },
+    {
+      "h": "Reading the evidence by study design",
+      "p": [
+        "Mechanistic studies in cell-free systems and cell culture provide pathophysiological hypotheses but cannot establish in vivo relevance in humans. Rodent and invertebrate exposure models show that metals such as manganese, cadmium, and lead produce gut microbiome perturbations and neurological endpoints, but interspecies differences limit direct extrapolation.",
+        "Human evidence is predominantly cross-sectional or based on observational cohorts, which preclude causal inference owing to residual confounding, reverse causation, and population heterogeneity. Volume 2 reports that no randomized controlled trials were identified in its verified literature that specifically address metal-microbiome interactions on neural outcomes with adequate power and blinding."
+      ],
+      "cites": [
+        "10.83376/mm.v2.ch1"
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "In which systems are microbial amyloid-metal interactions well characterized?",
+      "options": [
+        "In vitro and rodent models",
+        "Large human randomized trials",
+        "Routine clinical laboratory panels",
+        "Population registries only"
+      ]
+    },
+    {
+      "q": "Why can observational cohort studies not establish causal direction?",
+      "options": [
+        "They are always too small to read",
+        "Residual confounding, reverse causation, and population heterogeneity",
+        "They never measure metals",
+        "They use only animal tissue"
+      ]
+    },
+    {
+      "q": "Which route is part of gut-brain axis signaling?",
+      "options": [
+        "The vagus nerve",
+        "The optic nerve only",
+        "Bone remodeling",
+        "Skin pigmentation"
+      ]
+    }
+  ],
+  "workbook": [
+    "List four signaling routes of the gut-brain axis.",
+    "For each of these findings, name the study type and state what it can and cannot establish: curli-metal nucleation of host amyloid; manganese gut-microbiome-neuroinflammation pathway; cadmium-associated cognitive impairment in humans.",
+    "Write two confounders that a reviewer should look for in a human study linking metals, the microbiome, and neurological outcomes.",
+    "Explain why a mechanistic in vitro result is a hypothesis about human disease rather than evidence of clinical effect."
+  ],
+  "references": [
+    {
+      "doi": "10.83376/mm.v2",
+      "text": "Pendergrass, K. (Ed.). (2026). Microbial Metallomics, Volume 2: Neurodegenerative Disease. Institute of Contaminant Standards."
+    },
+    {
+      "doi": "10.83376/mm.v2.ch1",
+      "text": "The Gut-Brain Axis, Microbial Amyloids, and Metal Catalysis. In Microbial Metallomics (Vol. 2, Chapter 1). Institute of Contaminant Standards."
+    }
+  ]
+}
