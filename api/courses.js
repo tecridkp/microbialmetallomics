@@ -14,7 +14,7 @@ const audioLib = require('./_course-lib/audio.cjs');
 
 const ORIGIN = 'https://microbialmetallomics.com';
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
-const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'audio']);
+const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'study', 'audio']);
 const POST_ACTIONS = new Set(['checkout', 'review-enroll', 'webhook', 'waitlist', 'application', 'recover', 'lesson-complete', 'assessment-submit', 'evaluation', 'certificate', 'mock-complete']);
 
 function allowedOrigin(origin, env) {
@@ -350,6 +350,22 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
           const mod = await db.getJson(storeLib.paths.module(tierId, moduleId));
           if (!mod) return fail(503, 'This module is not available yet.');
           return send(200, { ok: true, tier: tierId, module: mod });
+        }
+
+        case 'study': {
+          const [, learner] = await loadLearner();
+          const requested = clean(url.searchParams.get('module'), 10);
+          const requestedTier = clean(url.searchParams.get('tier') || 'foundations', 60);
+          if (requested === '1.1' && requestedTier === 'foundations') {
+            const free = require('./_course-lib/study-free.json');
+            return send(200, { ok: true, tier: 'foundations', moduleId: '1.1', study: free });
+          }
+          if (!learner) return fail(401, 'Sign in to open course flashcards and recall prompts.');
+          if (requestedTier !== learner.tier || learner.enrolled === false) return fail(403, 'This study material is not part of your enrollment.');
+          if (requestedTier !== 'foundations' || !['1.2', '1.3', '1.4', '1.5'].includes(requested)) return fail(400, 'Unknown study module.');
+          const mod = await db.getJson(storeLib.paths.module(requestedTier, requested));
+          if (!mod || !mod.study) return fail(503, 'This study material is not available yet.');
+          return send(200, { ok: true, tier: requestedTier, moduleId: requested, study: mod.study });
         }
 
         case 'audio': {

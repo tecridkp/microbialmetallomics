@@ -1,0 +1,134 @@
+{
+  "tierId": "foundations",
+  "moduleId": "1.1",
+  "title": "What Is Microbial Metallomics?",
+  "cards": [
+    {
+      "id": "m1-1-c1",
+      "front": "How does Volume 1 define microbial metallomics?",
+      "back": "The study of how microbes and hosts handle metals, and of how that handling becomes disease.",
+      "section": "Definition and scope"
+    },
+    {
+      "id": "m1-1-c2",
+      "front": "How does the scope of microbial metallomics compare with bioinorganic chemistry and infection metallomics?",
+      "back": "It is narrower than bioinorganic chemistry, which studies every metal site in a living system, and broader than infection metallomics, which is confined to the contest between host and pathogen.",
+      "section": "Definition and scope"
+    },
+    {
+      "id": "m1-1-c3",
+      "front": "What is nutritional immunity?",
+      "back": "The host withholding of metals from microbes. It stands at the center of microbial metallomics.",
+      "section": "Definition and scope"
+    },
+    {
+      "id": "m1-1-c4",
+      "front": "In what order does complex stability increase along the Irving-Williams series for the divalent ions that dominate biological catalysis?",
+      "back": "Manganese, iron, cobalt, nickel, and copper, with copper(II) at the apex.",
+      "section": "The Irving-Williams series and mismetallation"
+    },
+    {
+      "id": "m1-1-c5",
+      "front": "How do bacteria metallate most of their enzymes correctly despite the stability series?",
+      "back": "Scavenging, sensing, and storage systems set the intracellular availability of each metal. The tightest-binding metals are kept least available. Compartmentalization can also override the stability series.",
+      "section": "The Irving-Williams series and mismetallation"
+    },
+    {
+      "id": "m1-1-c6",
+      "front": "How do eukaryotic proteomes differ from the bacteria that live on and inside eukaryotic cells in their metal use?",
+      "back": "Eukaryotic proteomes are biased toward zinc and calcium and away from iron relative to the general proteome-size scaling. The bacteria that live on and inside those cells do not share that bias in the same way.",
+      "section": "The metal-microbiome-host axis"
+    },
+    {
+      "id": "m1-1-c7",
+      "front": "Why is the metal-microbiome premise a comparative result rather than a finding about an individual person?",
+      "back": "The underlying phylogenomic work measured folds and genomes, not a clinical specimen. Extrapolation to a person is framing and is graded accordingly.",
+      "section": "The metal-microbiome-host axis"
+    },
+    {
+      "id": "m1-1-c8",
+      "front": "Why are nickel enzymes a clear example of historical contingency in metal use?",
+      "back": "Nickel enzymes are widespread in microbes, absent as a known human catalyst, and still dependent on nickel being deliverable.",
+      "section": "Metalloprotein ecology is contingent"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "m1-1-p1",
+      "after": 0,
+      "question": "A researcher traces environmental heavy metals from soil and water through microbial mechanisms to disease. What makes this question characteristic of microbial metallomics?",
+      "back": "Tracing environmental heavy-metal exposure through diet, agriculture, soil, and water, by way of microbial mechanisms, to disease pathogenesis is the field's distinguishing contribution. A mechanism specifies which chemical form is relevant and which step would have to change.",
+      "section": "Definition and scope"
+    },
+    {
+      "id": "m1-1-p2",
+      "after": 1,
+      "question": "Two Synechocystis proteins use the same ligands in the same cupin fold. Why does one receive copper and the other manganese?",
+      "back": "The two proteins fold and acquire metal in different compartments. Compartmentalization can override the stability series.",
+      "section": "The Irving-Williams series and mismetallation"
+    },
+    {
+      "id": "m1-1-p3",
+      "after": 2,
+      "question": "A water supply changes the availability of iron or zinc. Whose metal-binding proteins are affected, and what limits applying this to one person?",
+      "back": "Two proteomes are perturbed at the same time: the host proteome and the proteomes of the bacteria that live on and inside its cells. The premise comes from comparative phylogenomics of folds and genomes, not from a clinical specimen.",
+      "section": "The metal-microbiome-host axis"
+    }
+  ],
+  "diagram": {
+    "title": "Host, Microbe, and Metal Triad and the Scope of Microbial Metallomics",
+    "nodes": [
+      {
+        "id": "A",
+        "label": "Environmental metals",
+        "tone": "patina",
+        "subtitle": "Diet, agriculture, soil, and water",
+        "detail": "Environmental heavy-metal exposure occurs through diet, agriculture, soil, and water. Microbial metallomics traces this exposure, by way of microbial mechanisms, to disease pathogenesis."
+      },
+      {
+        "id": "B",
+        "label": "Host",
+        "tone": "patina",
+        "subtitle": "Zinc and calcium bias",
+        "detail": "Eukaryotic cells, including human cells, carry a proteome biased toward zinc and calcium and away from iron relative to the scaling the rest of life follows."
+      },
+      {
+        "id": "C",
+        "label": "Microbes",
+        "tone": "copper",
+        "subtitle": "Different metal-use bias",
+        "detail": "Bacteria that live on and inside eukaryotic cells do not share the eukaryotic metal-use bias in the same way."
+      },
+      {
+        "id": "D",
+        "label": "Disease pathogenesis",
+        "tone": "dark",
+        "subtitle": "Mechanism-centered study",
+        "detail": "Microbial metallomics studies how microbes and hosts handle metals, and how that handling becomes disease. A mechanism specifies which chemical form is relevant and which step would have to change."
+      }
+    ],
+    "edges": [
+      {
+        "from": "A",
+        "to": "B",
+        "label": ""
+      },
+      {
+        "from": "A",
+        "to": "C",
+        "label": ""
+      },
+      {
+        "from": "B",
+        "to": "C",
+        "label": "withholds metals"
+      },
+      {
+        "from": "C",
+        "to": "D",
+        "label": "microbial mechanisms"
+      }
+    ],
+    "caption": "The metal-microbiome premise is a comparative result from folds and genomes. Applying it to an individual person is framing."
+  }
+}

@@ -179,6 +179,8 @@ def page(catalog, header, footer, *, route, title, description, body, robots="in
 </html>
 """ % {"title": esc(title), "desc": esc(description), "origin": ORIGIN, "route": route, "canon": route, "robots": robots,
        "ld": ld, "identity": identity, "header": header, "body": body, "footer": footer, "extra": extra}
+    if route in ("/courses/foundations/lesson-1", "/courses/portal"):
+        result = result.replace('<script defer src="/assets/courses.js', study_script() + '<script defer src="/assets/courses.js')
     if redesigned:
         for asset in ("css", "js"):
             version = ASSET_VERSIONS.get(asset)
@@ -513,6 +515,55 @@ def build_tier(catalog, header, footer, t) -> str:
                 description="Tier %d of the Microbial Metallomics course suite: %s. %d contact hours. Syllabus and free Lesson 1 preview." % (t["tier"], t["title"], t["contactHours"]),
                 body=body, tier=t, scripts=("/assets/courses.js",), identity=IDENTITY)
 
+STUDY_ASSETS = {}
+
+
+def study_assets(root: Path) -> dict:
+    names = {
+        "free": "courses-study-1-1.json",
+        "study": "courses-study.js",
+        "fsrs": "courses-fsrs.js",
+        "mermaid": "courses-mermaid.js",
+    }
+    result = {}
+    for key, name in names.items():
+        if key == "free":
+            src = root / "course-src" / "study" / "1.1.json"
+        elif key == "study":
+            src = root / "course-src" / "templates" / name
+        else:
+            src = root / "assets" / name
+        version = hashlib.sha256(src.read_bytes()).hexdigest()[:12]
+        result[key] = "/assets/%s?v=%s" % (name, version)
+    return result
+
+
+def study_script() -> str:
+    data = {k: STUDY_ASSETS[k] for k in ("free", "fsrs", "mermaid")}
+    return ('<script defer src="%s" data-assets="%s"></script>\n'
+            % (esc(STUDY_ASSETS["study"]), esc(json.dumps(data, separators=(",", ":")))))
+
+
+def free_study(root=None) -> dict:
+    root = root or Path(__file__).resolve().parents[1]
+    data = json.loads((root / "course-src" / "study" / "1.1.json").read_text(encoding="utf-8"))
+    if data.get("tierId") != "foundations" or data.get("moduleId") != "1.1":
+        raise SystemExit("build_courses: only Module 1.1 study content may be public")
+    return data
+
+
+FREE_STUDY = {}
+
+
+def portal_deck_html() -> str:
+    return ('<section id="review-deck" class="volume-section mm-panel mm-deck" aria-labelledby="review-deck-h" data-review-deck>'
+            '<div class="mm-deck-head"><div><p class="mm-study-kicker">Spaced repetition</p>'
+            '<h2 id="review-deck-h">Review Deck</h2>'
+            '<p>Recall each answer, then rate how well you remembered it. Your ratings set the timing of the next review.</p></div></div>'
+            '<div class="mm-deck-tabs" data-deck-tabs role="group" aria-label="Choose a flashcard deck"></div>'
+            '<div data-deck-body><p>Loading your Review Deck...</p></div>'
+            '<noscript><p>Enable JavaScript to use the Review Deck.</p></noscript>'
+            '</section>\n')
 def lesson_audio_html() -> str:
     root = Path(__file__).resolve().parents[1]
     data = json.loads((root / "course-src" / "free-lesson-narration.json").read_text(encoding="utf-8"))
@@ -542,6 +593,15 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
             out.append("<p>" + esc(p) + (cites if pi == len(paras) - 1 else "") + "</p>")
         sections.append('<section class="volume-section" aria-labelledby="sec-%d">\n<h2 id="sec-%d">%s</h2>\n%s\n</section>\n'
                         % (si + 1, si + 1, esc(s["h"]), "\n".join(out)))
+        if t["id"] == "foundations" and si < len(lesson["sections"]) - 1:
+            for pi2, prompt in enumerate(FREE_STUDY.get("prompts", [])):
+                if prompt["after"] == si:
+                    sections.append(
+                        '<aside class="mm-recall" data-recall-index="%d" aria-label="Recall prompt %d of %d">'
+                        '<p class="mm-study-kicker">Pause and recall</p><p class="mm-recall-question">%s</p>'
+                        '<details class="mm-reveal"><summary>Reveal answer</summary><div><p>%s</p></div></details></aside>\n'
+                        % (pi2, pi2 + 1, len(FREE_STUDY["prompts"]), esc(prompt["question"]), esc(prompt["back"]))
+                    )
     refs = []
     for i, r in enumerate(lesson["references"]):
         n = i + 1
@@ -597,7 +657,7 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
         complete = '<button class="volume-btn volume-btn-primary" type="button" data-complete-module="%s" disabled title="Progress tracking opens with enrollment">Mark module complete</button>' % esc(lesson["moduleId"])
 
     body = (
-        '<div class="mm-lesson" data-classroom="%s">\n' % esc(t["id"])
+        '<div class="mm-lesson" data-classroom="%s"%s>\n' % (esc(t["id"]), ' data-free-study' if t["id"] == "foundations" else "")
         + '<nav class="course-breadcrumb" aria-label="Breadcrumb"><a href="/courses">Courses</a> / <a href="%s">Tier %d</a> / Lesson 1</nav>\n' % (esc(t["slug"]), t["tier"])
         + segments_html(t)
         + '<div class="mm-classroom">\n'
@@ -609,6 +669,11 @@ def build_lesson(catalog, header, footer, t, lesson) -> str:
         + (lesson_audio_html() if t["id"] == "foundations" else "")
         + '<section class="volume-section mm-objectives" aria-labelledby="obj-h"><h2 id="obj-h">Learning objectives</h2><ol>%s</ol></section>\n' % objectives
         + "".join(sections)
+        + (('<figure class="mm-mechanism" id="mechanism-1-1" data-free-diagram><div class="mm-mechanism-head">'
+            '<p class="mm-study-kicker">Module 1.1, mechanism diagram</p><h2 class="mm-mechanism-title">%s</h2></div>'
+            '<p class="mm-mechanism-caption">%s</p></figure>\n'
+            '<p class="mm-study-link"><a href="/courses/portal#review-deck-1-1">Review Module 1.1 flashcards</a></p>\n')
+           % (esc(FREE_STUDY["diagram"]["title"]), esc(FREE_STUDY["diagram"]["caption"])) if t["id"] == "foundations" else "")
         + '<section class="volume-section mm-takeaways" aria-labelledby="takeaways-h"><h2 id="takeaways-h">Key takeaways</h2><ul>%s</ul></section>\n' % takeaways
         + '<section class="volume-section" aria-labelledby="check-h"><h2 id="check-h">Self-check questions</h2>'
           '<p>Use these ungraded questions to review the lesson. Choose an option, then reveal the related passage and compare your reasoning.</p>'
@@ -654,7 +719,7 @@ def build_portal(catalog, header, footer) -> str:
 <h1 class="volume-title">Course Portal</h1>
 <p class="volume-subtitle">%(tier)s</p>
 <p class="mm-lede">Your modules, progress, and path to the ICS Certificate of Completion.</p>
-<nav class="mm-jump" aria-label="Portal navigation"><a href="#access">Course access</a><a href="#portal-modules">Modules</a><a href="#completion-path">Completion path</a></nav>
+<nav class="mm-jump" aria-label="Portal navigation"><a href="#access">Course access</a><a href="#portal-modules">Modules</a><a href="#review-deck">Review Deck</a><a href="#completion-path">Completion path</a></nav>
 </div>
 <div id="portal-modules" class="mm-portal-anchor"></div>
 <section id="progress" class="volume-section mm-panel mm-progress-panel" aria-labelledby="progress-h" data-portal-progress hidden>
@@ -696,7 +761,7 @@ def build_portal(catalog, header, footer) -> str:
 <ol class="course-module-list">%(guest_modules)s</ol>
 </section>
 </div>
-<section id="completion-path" class="volume-section mm-panel" aria-labelledby="path-h" data-portal-path>
+%(deck)s<section id="completion-path" class="volume-section mm-panel" aria-labelledby="path-h" data-portal-path>
 <div class="mm-section-head"><h2 id="path-h">From lessons to certificate</h2></div>
 <ol class="mm-path">
 <li data-path="lessons"><span class="mm-path-number">01</span><h3>Complete the lessons</h3><p>Read all five modules and mark each one complete.</p><span class="mm-path-state" data-path-state>Start with the free preview</span></li>
@@ -777,7 +842,7 @@ def build_portal(catalog, header, footer) -> str:
 <p class="mm-verify-link"><a href="/courses/verify">Verify an ICS Certificate of Completion</a></p>
 %(disc)s
 </div>
-""" % {"guest_modules": "".join(guest_modules), "tier": esc(t["title"]), "disc": disclosure_html(catalog), "r1": radios("objectivesMet"), "r2": radios("commercialBiasFree")}
+""" % {"deck": portal_deck_html(), "guest_modules": "".join(guest_modules), "tier": esc(t["title"]), "disc": disclosure_html(catalog), "r1": radios("objectivesMet"), "r2": radios("commercialBiasFree")}
     return page(catalog, header, footer, route="/courses/portal", title="Course Portal",
                 description="Learner portal for Microbial Metallomics courses.", body=body,
                 robots="noindex,nofollow", scripts=("/assets/courses.js",), identity=IDENTITY)
@@ -808,7 +873,9 @@ def build_verify(catalog, header, footer) -> str:
 
 
 def outputs(root: Path) -> dict:
-    global LESSONS, ASSET_VERSIONS
+    global LESSONS, ASSET_VERSIONS, STUDY_ASSETS, FREE_STUDY
+    STUDY_ASSETS = study_assets(root)
+    FREE_STUDY = free_study(root)
     catalog, lessons, header, footer, identity = load_sources(root)
     LESSONS = lessons
     ASSET_VERSIONS = {
@@ -827,6 +894,10 @@ def outputs(root: Path) -> dict:
         root / "assets" / "courses.css": (tpl / "courses.css").read_text(encoding="utf-8"),
         root / "assets" / "courses.js": (tpl / "courses.js").read_text(encoding="utf-8"),
     }
+    study_json = (root / "course-src" / "study" / "1.1.json").read_text(encoding="utf-8")
+    out[root / "assets" / "courses-study-1-1.json"] = study_json
+    out[root / "api" / "_course-lib" / "study-free.json"] = study_json
+    out[root / "assets" / "courses-study.js"] = (tpl / "courses-study.js").read_text(encoding="utf-8")
     for tid in TIER_IDS:
         out[root / "courses" / (tid + ".html")] = build_tier(catalog, header, footer, tiers[tid])
         out[root / "courses" / tid / "lesson-1.html"] = build_lesson(catalog, header, footer, tiers[tid], lessons[tid])

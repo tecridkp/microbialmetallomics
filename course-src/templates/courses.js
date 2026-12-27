@@ -349,6 +349,7 @@
       var layout = document.querySelector('[data-portal-layout]');
       if (layout) layout.classList.add('is-enrolled');
       loadModules();
+      document.dispatchEvent(new CustomEvent('mm:course-access'));
       var p = j.progress || {};
       [['lessons', p.lessonsComplete], ['posttest', p.postTestPassed], ['evaluation', p.evaluationSubmitted], ['certificate', p.certificateIssued]].forEach(function (pair) {
         var li = document.querySelector('[data-step="' + pair[0] + '"]'); if (li) li.setAttribute('data-done', pair[1] ? 'true' : 'false');
@@ -520,6 +521,7 @@
       var refs = m.references || [];
       (m.sections || []).forEach(function (sec) {
         var section = readingSection(reading, sec.h);
+        section.setAttribute('data-study-section', '');
         section.setAttribute('data-audio-section', '');
         (sec.p || []).forEach(function (para, pi) {
           var pp = el('p', '', para);
@@ -617,6 +619,7 @@
       reading.appendChild(bar);
       classroom.appendChild(reading);
       view.appendChild(classroom);
+      if (window.MMStudy) window.MMStudy.mountPaid(reading, m);
       var mountedAudio = reading.querySelector('[data-lesson-audio]');
       if (mountedAudio) mountLessonAudio(mountedAudio, m);
       view.classList.add('is-open');
