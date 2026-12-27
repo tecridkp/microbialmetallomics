@@ -110,7 +110,7 @@ def course_files(root: Path):
         d = root / base
         if d.is_dir():
             files.extend(p for p in d.rglob("*") if p.is_file())
-    for f in ["courses.html", "assets/courses.css", "assets/courses.js", "api/courses.js"]:
+    for f in ["courses.html", "assets/courses.css", "assets/courses.js", "api/courses.js", "assets/courses-study.js", "assets/courses-study-1-1.json"]:
         if (root / f).is_file():
             files.append(root / f)
     return sorted(set(files))
@@ -121,7 +121,7 @@ def public_files(root: Path):
     d = root / "courses"
     if d.is_dir():
         files.extend(p for p in d.rglob("*") if p.is_file())
-    for f in ["courses.html", "assets/courses.css", "assets/courses.js"]:
+    for f in ["courses.html", "assets/courses.css", "assets/courses.js", "assets/courses-study.js", "assets/courses-study-1-1.json"]:
         if (root / f).is_file():
             files.append(root / f)
     return sorted(files)
