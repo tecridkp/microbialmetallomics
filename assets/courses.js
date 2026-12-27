@@ -453,6 +453,7 @@
   function openModule(id) {
     var request = ++moduleRequest;
     var view = document.querySelector('[data-module-view]');
+    stopLessonAudio();
     if (!view) return;
     fetch(API + 'module?tier=foundations&module=' + encodeURIComponent(id), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
       if (request !== moduleRequest) return;
@@ -507,6 +508,11 @@
       intro.appendChild(h);
       if (m.summary) intro.appendChild(el('p', 'volume-subtitle', m.summary));
       reading.appendChild(intro);
+      if (['1.2', '1.3', '1.4', '1.5'].indexOf(m.moduleId) >= 0) {
+        var audioRoot = el('section', 'mm-audio');
+        audioRoot.setAttribute('data-lesson-audio', m.moduleId);
+        reading.appendChild(audioRoot);
+      }
 
       var objectives = (m.objectives || []).map(function (o) { return typeof o === 'string' ? o : o.text; }).filter(Boolean);
       if (objectives.length) addList(readingSection(reading, 'Learning objectives', 'mm-objectives'), 'ol', objectives);
@@ -514,6 +520,7 @@
       var refs = m.references || [];
       (m.sections || []).forEach(function (sec) {
         var section = readingSection(reading, sec.h);
+        section.setAttribute('data-audio-section', '');
         (sec.p || []).forEach(function (para, pi) {
           var pp = el('p', '', para);
           if (pi === sec.p.length - 1) {
@@ -610,6 +617,8 @@
       reading.appendChild(bar);
       classroom.appendChild(reading);
       view.appendChild(classroom);
+      var mountedAudio = reading.querySelector('[data-lesson-audio]');
+      if (mountedAudio) mountLessonAudio(mountedAudio, m);
       view.classList.add('is-open');
       syncProgress();
       view.scrollIntoView({block:'start', behavior:'instant'});
@@ -781,6 +790,422 @@
     }
   }
 
-  function init() { initPresentation(); refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
+
+  var lessonAudioTiming = {"1.1":{"duration":255.98,"cues":[[0.15,-2],[6.89,-1],[38.62,0],[40.74,0],[62.36,0],[87.27,1],[90.56,1],[117.75,1],[143.35,1],[164.09,2],[166.92,2],[191.35,2],[215.11,3],[218.19,3],[242.58,3],[253.64,-3]]},"1.2":{"duration":292.73,"cues":[[0.15,-2],[8.32,-1],[27.02,-1],[61.42,0],[64.59,0],[79.98,0],[93.73,0],[125.12,1],[127.12,1],[156.9,1],[170.83,2],[175.03,2],[188.81,2],[210.97,2],[232.68,3],[235.72,3],[252.55,3],[275.6,3],[290.24,-3]]},"1.3":{"duration":289.22,"cues":[[0.15,-2],[8.22,-1],[43.6,0],[45.56,0],[60.49,0],[89.12,1],[92.57,1],[124.2,1],[179.55,2],[182.21,2],[200.45,2],[214.99,3],[217.46,3],[241.2,3],[266.34,3],[286.68,-3]]},"1.4":{"duration":248.68,"cues":[[0.15,-2],[8.13,-1],[46.5,0],[49.55,0],[65.8,0],[88.08,0],[104.18,1],[107.05,1],[123.32,1],[139.88,2],[143.05,2],[166.57,2],[186.47,3],[190.88,3],[218.91,3],[246.16,-3]]},"1.5":{"duration":238.57,"cues":[[0.15,-2],[8.3,-1],[43.77,0],[45.58,0],[75.72,0],[89.03,1],[92.71,1],[114.24,1],[133.96,1],[151.76,2],[155.05,2],[166.04,2],[178.7,2],[197.19,3],[201.13,3],[215.86,3],[235.92,-3]]}};
+  var lessonAudioPlayers = [];
+
+  function stopLessonAudio() {
+    lessonAudioPlayers.forEach(function (p) { p.destroy(); });
+    lessonAudioPlayers = [];
+  }
+
+  function mountLessonAudio(root, moduleData) {
+    var id = root.getAttribute('data-lesson-audio');
+    var free = id === '1.1';
+    var timing = lessonAudioTiming[id] || { duration: 0, cues: [] };
+    var reading = root.closest('.mm-reading');
+    var audio = new Audio();
+    audio.preload = 'metadata';
+    var objectUrl = null;
+    var loading = null;
+    var destroyed = false;
+    var rate = 1;
+    var uid = 'lesson-audio-' + id.replace('.', '-');
+
+    root.setAttribute('aria-labelledby', uid + '-title');
+    var head = el('div', 'mm-audio-head');
+    var titles = el('div', 'mm-audio-titles');
+    titles.appendChild(el('p', 'mm-audio-kicker', 'Audio companion'));
+    var title = el(free ? 'h2' : 'h4', 'mm-audio-title', 'Listen to this lesson');
+    title.id = uid + '-title';
+    titles.appendChild(title);
+    head.appendChild(titles);
+
+    var download = el('button', 'mm-audio-download', 'Download MP3');
+    download.type = 'button';
+    download.hidden = true;
+    head.appendChild(download);
+    var access = el('a', 'mm-audio-access', 'Sign in to download');
+    access.href = '/courses/portal';
+    access.hidden = true;
+    head.appendChild(access);
+    root.appendChild(head);
+
+    var main = el('div', 'mm-audio-main');
+    var play = el('button', 'mm-audio-play');
+    play.type = 'button';
+    play.setAttribute('aria-label', 'Play lesson audio');
+    var ns = 'http://www.w3.org/2000/svg';
+    function icon(kind) {
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('width', '22');
+      svg.setAttribute('height', '22');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      if (kind === 'play') {
+        var p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', 'M8 5.2v13.6L19 12z');
+        p.setAttribute('fill', 'currentColor');
+        svg.appendChild(p);
+      } else {
+        [6.5, 14].forEach(function (x) {
+          var r = document.createElementNS(ns, 'rect');
+          r.setAttribute('x', String(x)); r.setAttribute('y', '5');
+          r.setAttribute('width', '3.6'); r.setAttribute('height', '14');
+          r.setAttribute('rx', '1'); r.setAttribute('fill', 'currentColor');
+          svg.appendChild(r);
+        });
+      }
+      return svg;
+    }
+    play.appendChild(icon('play'));
+    main.appendChild(play);
+
+    var timeline = el('div', 'mm-audio-timeline');
+    var label = el('label', 'mm-audio-sr', 'Lesson audio position');
+    label.htmlFor = uid + '-seek';
+    var seek = document.createElement('input');
+    seek.type = 'range';
+    seek.id = uid + '-seek';
+    seek.className = 'mm-audio-seek';
+    seek.min = '0';
+    seek.max = String(timing.duration || 0);
+    seek.step = '0.1';
+    seek.value = '0';
+    var times = el('div', 'mm-audio-times');
+    var elapsed = el('span', '', '0:00');
+    var total = el('span', '', '');
+    var currentLabel = el('span', 'mm-audio-current', 'Follow along with the lesson as you listen.');
+    var clock = el('span', 'mm-audio-clock');
+    clock.appendChild(elapsed);
+    clock.appendChild(document.createTextNode(' / '));
+    clock.appendChild(total);
+    times.appendChild(currentLabel);
+    times.appendChild(clock);
+    timeline.appendChild(label);
+    timeline.appendChild(seek);
+    timeline.appendChild(times);
+    main.appendChild(timeline);
+    root.appendChild(main);
+
+    var bottom = el('div', 'mm-audio-bottom');
+    var speeds = el('div', 'mm-audio-speeds');
+    speeds.setAttribute('role', 'group');
+    speeds.setAttribute('aria-label', 'Playback speed');
+    speeds.appendChild(el('span', 'mm-audio-speed-label', 'Speed'));
+    var speedButtons = [1, 1.25, 1.5].map(function (value) {
+      var b = el('button', 'mm-audio-speed', value + 'x');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Playback speed ' + value + 'x');
+      b.setAttribute('aria-pressed', value === 1 ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        rate = value;
+        audio.defaultPlaybackRate = value;
+        audio.playbackRate = value;
+        speedButtons.forEach(function (other) { other.setAttribute('aria-pressed', other === b ? 'true' : 'false'); });
+      });
+      speeds.appendChild(b);
+      return b;
+    });
+    bottom.appendChild(speeds);
+
+    var toggle = el('button', 'mm-audio-toggle', 'Read along');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', uid + '-transcript');
+    bottom.appendChild(toggle);
+    root.appendChild(bottom);
+
+    var statusLine = el('p', 'mm-audio-status', '');
+    statusLine.setAttribute('role', 'status');
+    statusLine.setAttribute('aria-live', 'polite');
+    statusLine.hidden = true;
+    root.appendChild(statusLine);
+
+    var transcript = el('div', 'mm-audio-transcript');
+    transcript.id = uid + '-transcript';
+    transcript.hidden = true;
+    transcript.tabIndex = 0;
+    transcript.setAttribute('role', 'region');
+    transcript.setAttribute('aria-label', 'Read-along transcript');
+    root.appendChild(transcript);
+
+    var entries = [];
+    function addEntry(text, cueIndex, heading) {
+      var b = el('button', 'mm-audio-line' + (heading ? ' is-heading' : ''), text);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        var cue = timing.cues[cueIndex];
+        if (!cue) return;
+        ensure().then(function () {
+          audio.currentTime = cue[0];
+          update();
+        }).catch(reportError);
+      });
+      transcript.appendChild(b);
+      entries.push({ node: b, cue: cueIndex });
+    }
+
+    var source = root.querySelector('template');
+    if (source) {
+      var fragment = source.content;
+      Array.prototype.forEach.call(fragment.querySelectorAll('[data-cue]'), function (n) {
+        addEntry(n.textContent, Number(n.getAttribute('data-cue')), n.hasAttribute('data-heading'));
+      });
+      source.remove();
+    } else if (moduleData) {
+      (moduleData.sections || []).forEach(function (sec, si) {
+        var ci = -1;
+        timing.cues.forEach(function (c, i) { if (ci < 0 && c[1] === si) ci = i; });
+        if (ci < 0) return;
+        addEntry(sec.h, ci, true);
+        (sec.p || []).forEach(function (p) { addEntry(p, ci, false); });
+      });
+    }
+
+    function message(text) {
+      statusLine.textContent = text || '';
+      statusLine.hidden = !text;
+    }
+    function fmt(t) {
+      if (!isFinite(t) || t < 0) t = 0;
+      var s = Math.floor(t);
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    }
+    function duration() {
+      return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (timing.duration || 0);
+    }
+    function checkResponse(r) {
+      if (r.status === 401) throw new Error('Sign in through the course portal to access this audio.');
+      if (r.status === 403) throw new Error('This audio is not part of your enrollment.');
+      if (!r.ok) throw new Error('This audio is not available right now. Please try again shortly.');
+      return r;
+    }
+    function fetchPrivate() {
+      if (free) {
+        return fetch('/api/courses/audio?module=1.1&download=1', { credentials: 'same-origin', cache: 'no-store' })
+          .then(checkResponse).then(function (r) { return r.json(); })
+          .then(function (j) { return fetch(j.url, { credentials: 'same-origin' }); })
+          .then(checkResponse).then(function (r) { return r.blob(); });
+      }
+      if (objectUrl && root._blob) return Promise.resolve(root._blob);
+      var parts = [];
+      function next(start) {
+        return fetch('/api/courses/audio?module=' + encodeURIComponent(id), {
+          credentials: 'same-origin', cache: 'no-store',
+          headers: { Range: 'bytes=' + start + '-' + (start + 2097151) }
+        }).then(checkResponse).then(function (r) {
+          var range = r.headers.get('Content-Range');
+          return r.arrayBuffer().then(function (buf) {
+            if (destroyed) throw new Error('Playback stopped.');
+            if (r.status === 200) return new Blob([buf], { type: 'audio/mpeg' });
+            var match = /^bytes (\d+)-(\d+)\/(\d+)$/.exec(range || '');
+            if (!match || Number(match[1]) !== start || !buf.byteLength) throw new Error('This audio could not be loaded. Please try again.');
+            parts.push(buf);
+            var end = Number(match[2]);
+            var size = Number(match[3]);
+            if (end + 1 < size) return next(end + 1);
+            return new Blob(parts, { type: 'audio/mpeg' });
+          });
+        });
+      }
+      return next(0);
+    }
+    function ensure() {
+      if (audio.getAttribute('src')) return Promise.resolve();
+      if (loading) return loading;
+      if (free) {
+        audio.src = '/assets/courses-audio/module-1-1.mp3';
+        return Promise.resolve();
+      }
+      message('Loading lesson audio...');
+      loading = fetchPrivate().then(function (blob) {
+        loading = null;
+        if (destroyed) return;
+        root._blob = blob;
+        objectUrl = URL.createObjectURL(blob);
+        audio.src = objectUrl;
+        message('');
+      }).catch(function (err) { loading = null; throw err; });
+      return loading;
+    }
+    function reportError(err) {
+      if (destroyed) return;
+      message(err && err.message && err.name !== 'NotAllowedError' ? err.message : 'This audio could not be played. Please try again.');
+      setPlaying(false);
+    }
+    function setPlaying(on) {
+      play.textContent = '';
+      play.appendChild(icon(on ? 'pause' : 'play'));
+      play.setAttribute('aria-label', on ? 'Pause lesson audio' : 'Play lesson audio');
+    }
+
+    var activeCue = -1;
+    function update() {
+      var d = duration();
+      var t = audio.currentTime || 0;
+      seek.max = String(d || 0);
+      seek.value = String(t);
+      seek.style.setProperty('--audio-progress', (d ? Math.min(100, t / d * 100) : 0) + '%');
+      elapsed.textContent = fmt(t);
+      total.textContent = fmt(d);
+      seek.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+      var ci = -1;
+      if (t > 0 || !audio.paused) {
+        timing.cues.forEach(function (c, i) { if (t >= c[0]) ci = i; });
+      }
+      if (ci === activeCue) return;
+      activeCue = ci;
+      var sectionIndex = ci >= 0 ? timing.cues[ci][1] : -2;
+      var active = null;
+      entries.forEach(function (e) {
+        var on = e.cue === ci;
+        e.node.classList.toggle('is-active', on);
+        if (on) {
+          e.node.setAttribute('aria-current', 'true');
+          if (!active) active = e.node;
+        } else e.node.removeAttribute('aria-current');
+      });
+      if (reading) {
+        each('.mm-audio-reading', function (n) { n.classList.remove('mm-audio-reading'); }, reading);
+        var sections = lessonSections();
+        if (sectionIndex >= 0 && sections[sectionIndex]) sections[sectionIndex].classList.add('mm-audio-reading');
+        if (sectionIndex === -1) {
+          var obj = reading.querySelector('.mm-objectives');
+          if (obj) obj.classList.add('mm-audio-reading');
+        }
+        if (ci >= 0 && sectionIndex >= 0 && sections[sectionIndex]) {
+          var h = sections[sectionIndex].querySelector('h2, h3, h4');
+          currentLabel.textContent = h ? h.textContent : 'Now playing';
+        } else if (ci >= 0 && sectionIndex === -1) currentLabel.textContent = 'Learning objectives';
+        else if (ci >= 0) currentLabel.textContent = ci === timing.cues.length - 1 ? 'End of lesson' : 'Introduction';
+        else currentLabel.textContent = 'Follow along with the lesson as you listen.';
+      }
+      if (active && !transcript.hidden) {
+        var top = active.offsetTop;
+        if (top < transcript.scrollTop || top + active.offsetHeight > transcript.scrollTop + transcript.clientHeight) {
+          transcript.scrollTop = Math.max(0, top - 16);
+        }
+      }
+    }
+    function lessonSections() {
+      if (!reading) return [];
+      return Array.prototype.filter.call(reading.children, function (n) {
+        return n.tagName === 'SECTION' && n.hasAttribute('data-audio-section');
+      });
+    }
+
+    play.addEventListener('click', function () {
+      if (!audio.paused) { audio.pause(); return; }
+      message('');
+      ensure().then(function () {
+        if (destroyed) return;
+        audio.playbackRate = rate;
+        return audio.play();
+      }).catch(reportError);
+    });
+    seek.addEventListener('input', function () {
+      var target = Number(seek.value);
+      ensure().then(function () {
+        if (destroyed) return;
+        if (audio.readyState >= 1) { audio.currentTime = target; update(); }
+        else audio.addEventListener('loadedmetadata', function () { audio.currentTime = target; update(); }, { once: true });
+      }).catch(reportError);
+    });
+    seek.addEventListener('keydown', function (ev) {
+      var step = { ArrowRight: 5, ArrowUp: 5, ArrowLeft: -5, ArrowDown: -5, PageUp: 15, PageDown: -15 }[ev.key];
+      var target = null;
+      if (step !== undefined) target = Number(seek.value) + step;
+      else if (ev.key === 'Home') target = 0;
+      else if (ev.key === 'End') target = duration();
+      if (target === null) return;
+      ev.preventDefault();
+      seek.value = String(Math.max(0, Math.min(duration(), target)));
+      seek.dispatchEvent(new Event('input'));
+    });
+    toggle.addEventListener('click', function () {
+      var open = transcript.hidden;
+      transcript.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? 'Hide transcript' : 'Read along';
+    });
+    audio.addEventListener('play', function () {
+      lessonAudioPlayers.forEach(function (p) { if (p.audio !== audio) p.audio.pause(); });
+      audio.playbackRate = rate;
+      setPlaying(true);
+      update();
+    });
+    audio.addEventListener('pause', function () { setPlaying(false); });
+    audio.addEventListener('ended', function () { setPlaying(false); update(); });
+    audio.addEventListener('timeupdate', update);
+    audio.addEventListener('loadedmetadata', function () { audio.playbackRate = rate; update(); });
+    audio.addEventListener('durationchange', update);
+    audio.addEventListener('error', function () { reportError(new Error('This audio could not be played. Please try again.')); });
+
+    download.addEventListener('click', function () {
+      download.disabled = true;
+      message('Preparing your download...');
+      var permission = free ? Promise.resolve() :
+        fetch('/api/courses/audio?module=' + encodeURIComponent(id) + '&check=1', { credentials: 'same-origin', cache: 'no-store' }).then(checkResponse);
+      permission.then(fetchPrivate).then(function (blob) {
+        if (destroyed) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'microbial-metallomics-module-' + id.replace('.', '-') + '.mp3';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+        message('');
+      }).catch(reportError).then(function () { download.disabled = false; });
+    });
+
+    function setAccess(ok) {
+      if (destroyed) return;
+      download.hidden = !ok;
+      access.hidden = ok || !free;
+    }
+    if (!free) setAccess(true);
+    else fetch('/api/courses/audio?module=1.1&check=1', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (r) { setAccess(r.ok); }).catch(function () { setAccess(false); });
+
+    // Keep keyboard order consistent with the visual order on small screens.
+    var mobileQuery = window.matchMedia('(max-width: 600px)');
+    function placeDownload() {
+      if (mobileQuery.matches) {
+        root.insertBefore(download, statusLine);
+        root.insertBefore(access, statusLine);
+      } else {
+        head.appendChild(download);
+        head.appendChild(access);
+      }
+    }
+    placeDownload();
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', placeDownload);
+
+    if (free) audio.src = '/assets/courses-audio/module-1-1.mp3';
+    update();
+
+    lessonAudioPlayers.push({
+      audio: audio,
+      destroy: function () {
+        destroyed = true;
+        if (mobileQuery.removeEventListener) mobileQuery.removeEventListener('change', placeDownload);
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+        if (objectUrl) URL.revokeObjectURL(objectUrl);
+        root._blob = null;
+      }
+    });
+  }
+
+  function initLessonAudio() {
+    each('[data-lesson-audio]', function (root) { mountLessonAudio(root, null); });
+  }
+
+  function init() { initPresentation(); initLessonAudio(); refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
