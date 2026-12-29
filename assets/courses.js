@@ -55,6 +55,21 @@
       });
       data = { answers: answers };
     }
+    if (kind === 'checkout') {
+      data.companionTextbook = !!data.companionTextbook;
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      status(form, 'Starting checkout...');
+      post('checkout', data).then(function (j) {
+        status(form, j.message || (j.ok ? 'Checkout session created.' : 'The request could not be completed.'));
+        if (j.ok && j.checkoutUrl) window.location.assign(j.checkoutUrl);
+        else if (submitBtn) submitBtn.disabled = false;
+      }).catch(function () {
+        status(form, 'Checkout is temporarily unavailable.');
+        if (submitBtn) submitBtn.disabled = false;
+      });
+      return;
+    }
     var action = kind === 'assessment' ? 'assessment-submit' : kind;
     status(form, 'Sending...');
     post(action, data).then(function (j) {
@@ -63,15 +78,6 @@
     }).catch(function () { status(form, 'The request could not be completed. Please try again.'); });
   });
   document.addEventListener('click', function (ev) {
-    var btn = ev.target.closest && ev.target.closest('[data-checkout-start]');
-    if (btn) {
-      var box = btn.closest('[data-course-checkout]');
-      var addon = box.querySelector('[data-checkout-addon]');
-      var note = box.querySelector('.course-form-status');
-      post('checkout', { tier: box.getAttribute('data-tier'), companionTextbook: !!(addon && addon.checked) })
-        .then(function (j) { if (note) note.textContent = j.message || ''; if (j.ok && j.checkoutUrl) window.location.assign(j.checkoutUrl); })
-        .catch(function () { if (note) note.textContent = 'Checkout is temporarily unavailable.'; });
-    }
     var issue = ev.target.closest && ev.target.closest('[data-certificate-issue]');
     if (issue) {
       post('certificate', {}).then(function (j) {
@@ -346,6 +352,7 @@
       show('[data-portal-guest]', false);
       show('[data-portal-progress]', true);
       show('[data-portal-modules]', true);
+      show('[data-companion-download]', !!j.companionTextbook);
       var layout = document.querySelector('[data-portal-layout]');
       if (layout) layout.classList.add('is-enrolled');
       loadModules();
@@ -1209,6 +1216,13 @@
     each('[data-lesson-audio]', function (root) { mountLessonAudio(root, null); });
   }
 
-  function init() { initPresentation(); initLessonAudio(); refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
+  function initCheckoutReturn() {
+    if (!window.URLSearchParams) return;
+    var sid = (new URLSearchParams(window.location.search).get('session_id') || '').trim();
+    if (!sid) return;
+    window.location.replace('/api/courses/checkout-return?session_id=' + encodeURIComponent(sid));
+  }
+
+  function init() { initCheckoutReturn(); initPresentation(); initLessonAudio(); refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
