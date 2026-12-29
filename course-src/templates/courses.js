@@ -455,6 +455,7 @@
     var request = ++moduleRequest;
     var view = document.querySelector('[data-module-view]');
     stopLessonAudio();
+    stopLessonVideo();
     if (!view) return;
     fetch(API + 'module?tier=foundations&module=' + encodeURIComponent(id), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
       if (request !== moduleRequest) return;
@@ -513,6 +514,7 @@
         var audioRoot = el('section', 'mm-audio');
         audioRoot.setAttribute('data-lesson-audio', m.moduleId);
         reading.appendChild(audioRoot);
+        reading.appendChild(paidLessonVideo(m));
       }
 
       var objectives = (m.objectives || []).map(function (o) { return typeof o === 'string' ? o : o.text; }).filter(Boolean);
@@ -622,6 +624,8 @@
       if (window.MMStudy) window.MMStudy.mountPaid(reading, m);
       var mountedAudio = reading.querySelector('[data-lesson-audio]');
       if (mountedAudio) mountLessonAudio(mountedAudio, m);
+      var mountedVideo = reading.querySelector('[data-lesson-video]');
+      if (mountedVideo) mountLessonVideo(mountedVideo);
       view.classList.add('is-open');
       syncProgress();
       view.scrollIntoView({block:'start', behavior:'instant'});
@@ -1207,6 +1211,87 @@
 
   function initLessonAudio() {
     each('[data-lesson-audio]', function (root) { mountLessonAudio(root, null); });
+  }
+
+  var lessonVideoTiming = {
+    '1.2': '4:21',
+    '1.3': '4:11',
+    '1.4': '3:13',
+    '1.5': '3:04'
+  };
+
+  function paidLessonVideo(moduleData) {
+    var id = moduleData.moduleId;
+    var section = el('section', 'mm-video');
+    section.id = 'module-' + id.replace('.', '-') + '-video-explainer';
+    section.setAttribute('data-lesson-video', id);
+    section.setAttribute('aria-labelledby', 'mm-video-' + id.replace('.', '-') + '-h');
+    var head = el('div', 'mm-video-head');
+    head.appendChild(el('p', 'mm-video-kicker', 'Video explainer'));
+    var heading = el('h4', 'mm-video-heading', 'Watch Module ' + id);
+    heading.id = 'mm-video-' + id.replace('.', '-') + '-h';
+    head.appendChild(heading);
+    section.appendChild(head);
+    var item = el('figure', 'mm-video-item');
+    var caption = el('figcaption', 'mm-video-caption');
+    caption.appendChild(el('p', 'mm-video-part', 'Module ' + id));
+    var title = el('h3', 'mm-video-title', moduleData.title || ('Module ' + id));
+    title.id = 'mm-video-' + id.replace('.', '-') + '-title';
+    caption.appendChild(title);
+    caption.appendChild(el('p', 'mm-video-meta', (lessonVideoTiming[id] || '') + ' · Narrated explainer with captions'));
+    item.appendChild(caption);
+    var video = document.createElement('video');
+    video.className = 'mm-video-player';
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.preload = 'metadata';
+    video.width = 1920;
+    video.height = 1080;
+    video.setAttribute('aria-labelledby', title.id);
+    video.poster = '/api/courses/video?module=' + encodeURIComponent(id) + '&file=poster';
+    var source = document.createElement('source');
+    source.src = '/api/courses/video?module=' + encodeURIComponent(id);
+    source.type = 'video/mp4';
+    video.appendChild(source);
+    var track = document.createElement('track');
+    track.kind = 'captions';
+    track.srclang = 'en';
+    track.label = 'English';
+    track.src = '/api/courses/video?module=' + encodeURIComponent(id) + '&file=captions';
+    track.default = true;
+    video.appendChild(track);
+    var fallback = el('p', '', 'Your browser cannot play this video.');
+    video.appendChild(fallback);
+    item.appendChild(video);
+    section.appendChild(item);
+    var status = el('p', 'mm-video-status', '');
+    status.hidden = true;
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    section.appendChild(status);
+    return section;
+  }
+
+  function mountLessonVideo(root) {
+    var video = root.querySelector('video');
+    var status = root.querySelector('.mm-video-status');
+    if (!video) return;
+    video.addEventListener('error', function () {
+      if (!status) return;
+      status.hidden = false;
+      status.textContent = 'This video is not available right now. Please try again shortly.';
+    });
+  }
+
+  function stopLessonVideo() {
+    each('[data-lesson-video] video', function (video) {
+      video.pause();
+      video.removeAttribute('src');
+      Array.prototype.forEach.call(video.querySelectorAll('source, track'), function (node) { node.remove(); });
+      video.load();
+    });
   }
 
   function init() { initPresentation(); initLessonAudio(); refreshPortal(); initPreview(); initReview(); initVerifyFromUrl(); }
