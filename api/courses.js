@@ -11,10 +11,11 @@ const evaluation = require('./_course-lib/evaluation.cjs');
 const certificate = require('./_course-lib/certificate.cjs');
 const pdf = require('./_course-lib/pdf.cjs');
 const audioLib = require('./_course-lib/audio.cjs');
+const videoLib = require('./_course-lib/video.cjs');
 
 const ORIGIN = 'https://microbialmetallomics.com';
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
-const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'study', 'audio']);
+const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'study', 'audio', 'video']);
 const POST_ACTIONS = new Set(['checkout', 'review-enroll', 'webhook', 'waitlist', 'application', 'recover', 'lesson-complete', 'assessment-submit', 'evaluation', 'certificate', 'mock-complete']);
 
 function allowedOrigin(origin, env) {
@@ -77,7 +78,7 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
     const origin = req.headers.origin;
     if (!allowedOrigin(origin, env)) return fail(403, 'Origin not allowed.');
     if (origin) { res.setHeader('Access-Control-Allow-Origin', origin); res.setHeader('Vary', 'Origin'); res.setHeader('Access-Control-Allow-Credentials', 'true'); }
-    if (req.method === 'OPTIONS') { res.statusCode = 204; res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type'); return res.end(); }
+    if (req.method === 'OPTIONS') { res.statusCode = 204; res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, OPTIONS'); res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Range'); return res.end(); }
 
     let catalog;
     try { catalog = catalogLib.loadCatalog(catalogPath); }
@@ -86,7 +87,7 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
     if (!GET_ACTIONS.has(action) && !POST_ACTIONS.has(action)) return fail(404, 'Unknown course action.');
     const wantsPost = POST_ACTIONS.has(action);
     if (wantsPost && req.method !== 'POST') { res.setHeader('Allow', 'POST'); return fail(405, 'Use POST for this action.'); }
-    if (!wantsPost && req.method !== 'GET') { res.setHeader('Allow', 'GET'); return fail(405, 'Use GET for this action.'); }
+    if (!wantsPost && req.method !== 'GET' && !(action === 'video' && req.method === 'HEAD')) { res.setHeader('Allow', action === 'video' ? 'GET, HEAD' : 'GET'); return fail(405, action === 'video' ? 'Use GET or HEAD for this action.' : 'Use GET for this action.'); }
 
     let data = {};
     if (wantsPost) {
@@ -95,13 +96,13 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
       if (typeof data.action === 'string' && data.action !== action) return fail(400, 'Action mismatch.');
     }
 
-    // Audio always rejects unauthenticated requests with 401, including when course services are unconfigured.
-    if (action === 'audio') {
-      let audioLearner = null;
+    // Audio and paid video always reject unauthenticated requests with 401, including when course services are unconfigured.
+    if (action === 'audio' || action === 'video') {
+      let mediaLearner = null;
       try {
-        if (secret().length >= 32) audioLearner = auth.readSession(secret(), auth.validLearnerId, req.headers.cookie, now());
-      } catch (e) { audioLearner = null; }
-      if (!audioLearner) return fail(401, 'Sign in to listen to course audio.');
+        if (secret().length >= 32) mediaLearner = auth.readSession(secret(), auth.validLearnerId, req.headers.cookie, now());
+      } catch (e) { mediaLearner = null; }
+      if (!mediaLearner) return fail(401, action === 'video' ? 'Sign in to watch course video.' : 'Sign in to listen to course audio.');
     }
 
     const needsSecret = !['catalog', 'config', 'verify'].includes(action);
@@ -371,6 +372,11 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
         case 'audio': {
           const [, learner] = await loadLearner();
           return await audioLib.serveAudio({ req, res, url, env, learner, db, send, fail });
+        }
+
+        case 'video': {
+          const [, learner] = await loadLearner();
+          return await videoLib.serveVideo({ req, res, url, env, learner, db, send, fail });
         }
 
         case 'workbook': {
