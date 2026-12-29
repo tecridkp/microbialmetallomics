@@ -1,6 +1,6 @@
 'use strict';
 // Consolidated course API router. Reached as /api/courses/<action> through the vercel.json rewrite
-// /api/courses/:action -> /api/courses?action=:action. DRAFT ONLY scaffold: checkout is mock/test-safe.
+// /api/courses/:action -> /api/courses?action=:action. Live Stripe charges stay behind COURSES_LIVE_PAYMENTS.
 const { randomBytes } = require('node:crypto');
 const catalogLib = require('./_course-lib/catalog.cjs');
 const storeLib = require('./_course-lib/store.cjs');
@@ -11,10 +11,11 @@ const evaluation = require('./_course-lib/evaluation.cjs');
 const certificate = require('./_course-lib/certificate.cjs');
 const pdf = require('./_course-lib/pdf.cjs');
 const audioLib = require('./_course-lib/audio.cjs');
+const textbookLib = require('./_course-lib/textbook.cjs');
 
 const ORIGIN = 'https://microbialmetallomics.com';
 const EMAIL_RE = /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
-const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'study', 'audio']);
+const GET_ACTIONS = new Set(['catalog', 'config', 'assessment', 'progress', 'verify', 'recover-confirm', 'certificate-file', 'certificate-pdf', 'checkout-return', 'module', 'workbook', 'study', 'audio', 'companion-textbook']);
 const POST_ACTIONS = new Set(['checkout', 'review-enroll', 'webhook', 'waitlist', 'application', 'recover', 'lesson-complete', 'assessment-submit', 'evaluation', 'certificate', 'mock-complete']);
 
 function allowedOrigin(origin, env) {
@@ -28,31 +29,50 @@ function clean(value, max) {
   return typeof value === 'string' ? value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max) : '';
 }
 
+async function readRawBody(req) {
+  if (typeof req.rawBody === 'string') return req.rawBody;
+  if (typeof req.body === 'string') { req.rawBody = req.body; return req.body; }
+  if (Buffer.isBuffer(req.body)) { req.rawBody = req.body.toString('utf8'); return req.rawBody; }
+  if (typeof req[Symbol.asyncIterator] === 'function' && (req.body === undefined || req.body === null)) {
+    const chunks = [];
+    let size = 0;
+    for await (const c of req) { size += c.length; if (size > 65536) throw Object.assign(new Error('too large'), { status: 413 }); chunks.push(Buffer.from(c)); }
+    req.rawBody = Buffer.concat(chunks).toString('utf8');
+    return req.rawBody;
+  }
+  if (req.body !== undefined && req.body !== null && typeof req.body === 'object') {
+    req.rawBody = JSON.stringify(req.body);
+    return req.rawBody;
+  }
+  req.rawBody = '';
+  return '';
+}
+
 async function readBody(req) {
   if (req.body !== undefined && req.body !== null) {
     if (typeof req.body === 'string') {
+      req.rawBody = req.body;
       const ct = String(req.headers['content-type'] || '');
       if (ct.includes('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(req.body));
       return req.body.trim() ? JSON.parse(req.body) : {};
     }
-    if (Buffer.isBuffer(req.body)) return req.body.toString('utf8');
+    if (Buffer.isBuffer(req.body)) {
+      req.rawBody = req.body.toString('utf8');
+      const ct = String(req.headers['content-type'] || '');
+      if (!req.rawBody.trim()) return {};
+      if (ct.includes('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(req.rawBody));
+      return JSON.parse(req.rawBody);
+    }
     return req.body;
   }
-  if (typeof req[Symbol.asyncIterator] === 'function') {
-    const chunks = [];
-    let size = 0;
-    for await (const c of req) { size += c.length; if (size > 65536) throw Object.assign(new Error('too large'), { status: 413 }); chunks.push(Buffer.from(c)); }
-    const raw = Buffer.concat(chunks).toString('utf8');
-    req.rawBody = raw;
-    const ct = String(req.headers['content-type'] || '');
-    if (!raw.trim()) return {};
-    if (ct.includes('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(raw));
-    return JSON.parse(raw);
-  }
-  return {};
+  const raw = await readRawBody(req);
+  const ct = String(req.headers['content-type'] || '');
+  if (!raw.trim()) return {};
+  if (ct.includes('application/x-www-form-urlencoded')) return Object.fromEntries(new URLSearchParams(raw));
+  return JSON.parse(raw);
 }
 
-function createHandler({ env = process.env, store, now = () => Date.now(), random = randomBytes, fetchImpl = globalThis.fetch, catalogPath } = {}) {
+function createHandler({ env = process.env, store, now = () => Date.now(), random = randomBytes, fetchImpl = globalThis.fetch, catalogPath, blobGet } = {}) {
   const db = storeLib.withSeedFallback(store || storeLib.createBlobStore());
   const secret = () => String(env.COURSES_SESSION_SECRET || '');
 
@@ -90,7 +110,14 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
 
     let data = {};
     if (wantsPost) {
-      try { data = await readBody(req); } catch (e) { return fail(e.status || 400, 'The request body could not be read.'); }
+      try {
+        if (action === 'webhook') {
+          const raw = await readRawBody(req);
+          data = raw.trim() ? JSON.parse(raw) : {};
+        } else {
+          data = await readBody(req);
+        }
+      } catch (e) { return fail(e.status || 400, 'The request body could not be read.'); }
       if (!data || typeof data !== 'object' || Array.isArray(data)) return fail(400, 'The request body could not be read.');
       if (typeof data.action === 'string' && data.action !== action) return fail(400, 'Action mismatch.');
     }
@@ -117,7 +144,7 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
           return send(200, { ok: true, ...catalogLib.publicCatalog(catalog, now()) });
 
         case 'config':
-          return send(200, { ok: true, previewEnrollment: env.VERCEL_ENV === 'preview' && env.COURSES_PREVIEW_REVIEW === '1' && stripeLib.checkoutMode(env) === 'mock', reviewAccess: String(env.COURSES_REVIEW_ACCESS_CODE || '').length >= 16, credentialMode: catalog.credentialMode, checkoutMode: stripeLib.checkoutMode(env), passThresholdPercent: assessment.PASS_THRESHOLD_PERCENT, evaluationRequiredBeforeCertificate: true, disclosure: catalogLib.disclosureText() });
+          return send(200, { ok: true, previewEnrollment: env.VERCEL_ENV === 'preview' && env.COURSES_PREVIEW_REVIEW === '1' && stripeLib.checkoutMode(env) === 'mock', reviewAccess: String(env.COURSES_REVIEW_ACCESS_CODE || '').length >= 16, credentialMode: catalog.credentialMode, checkoutMode: stripeLib.checkoutMode(env), livePaymentsEnabled: stripeLib.livePaymentsEnabled(env), passThresholdPercent: assessment.PASS_THRESHOLD_PERCENT, evaluationRequiredBeforeCertificate: true, disclosure: catalogLib.disclosureText() });
 
         case 'checkout': {
           const tier = catalogLib.tierById(catalog, clean(data.tier, 60));
@@ -127,14 +154,16 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
           const name = clean(data.name, 120);
           if (!EMAIL_RE.test(email)) return fail(400, 'Enter a valid email address.');
           if (name.length < 2) return fail(400, 'Enter the name to appear on the certificate.');
+          const companionTextbook = stripeLib.truthyFlag(data.companionTextbook);
           let session;
           try {
-            session = await stripeLib.createCheckoutSession({ catalog, tier, options: { companionTextbook: data.companionTextbook === true }, env, nowMs: now(), fetchImpl, random });
+            session = await stripeLib.createCheckoutSession({ catalog, tier, options: { companionTextbook, email, name }, env, nowMs: now(), fetchImpl, random });
           } catch (e) {
+            if (e.code === 'live_payments_disabled') return fail(503, 'Live payments are not enabled.');
             if (e.code === 'stripe_key_refused') return fail(503, 'Checkout is not available.');
             throw e;
           }
-          await db.putJson(storeLib.paths.checkout(session.id), { sessionId: session.id, tier: tier.id, email, name, mode: session.mode, totalUsd: session.totalUsd, pricePhase: session.pricePhase, companionTextbook: data.companionTextbook === true, status: 'pending', createdAt: new Date(now()).toISOString() });
+          await db.putJson(storeLib.paths.checkout(session.id), { sessionId: session.id, tier: tier.id, email, name, mode: session.mode, totalUsd: session.totalUsd, pricePhase: session.pricePhase, companionTextbook, status: 'pending', createdAt: new Date(now()).toISOString() });
           return send(200, { ok: true, mode: session.mode, sessionId: session.id, checkoutUrl: session.url, totalUsd: session.totalUsd, pricePhase: session.pricePhase, disclosure: catalogLib.disclosureText(), message: session.mode === 'mock' ? 'Test enrollment started. No payment was taken.' : 'Checkout session created.' });
         }
 
@@ -174,8 +203,24 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
 
         case 'checkout-return': {
           // Lost-redirect safe return: a completed session opens the portal.
+          // If the webhook has not arrived yet, a paid Stripe session is fulfilled here.
           const sid = clean(url.searchParams.get('session_id'), 120);
-          const rec = sid ? await db.getJson(storeLib.paths.checkout(sid)) : null;
+          let rec = sid ? await db.getJson(storeLib.paths.checkout(sid)) : null;
+          if (rec && rec.status !== 'complete' && (rec.mode === 'stripe_test' || rec.mode === 'stripe_live')) {
+            try {
+              const session = await stripeLib.retrieveCheckoutSession(sid, env, fetchImpl);
+              if (session && session.livemode && !stripeLib.livePaymentsEnabled(env)) {
+                return fail(503, 'Live payments are not enabled.');
+              }
+              if (stripeLib.sessionIsPaid(session) && paidAmountMatches(rec, session)) {
+                await fulfillCheckout(sid, { requireMock: false });
+                rec = await db.getJson(storeLib.paths.checkout(sid));
+              }
+            } catch (e) {
+              if (e.code === 'live_payments_disabled' || e.code === 'stripe_key_refused') return fail(503, 'Checkout is not available.');
+              throw e;
+            }
+          }
           if (!rec || rec.status !== 'complete' || !rec.learnerId) return fail(404, 'No completed enrollment was found for this checkout. Request an access link by email from the portal.');
           res.statusCode = 303;
           res.setHeader('Location', '/courses/portal');
@@ -185,17 +230,21 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
         }
 
         case 'webhook': {
-          const raw = typeof req.rawBody === 'string' ? req.rawBody : (typeof req.body === 'string' ? req.body : JSON.stringify(data));
+          const raw = typeof req.rawBody === 'string' ? req.rawBody : '';
           const whSecret = String(env.COURSES_STRIPE_WEBHOOK_SECRET || env.STRIPE_WEBHOOK_SECRET || '');
           if (!stripeLib.verifyWebhookSignature(raw, req.headers['stripe-signature'], whSecret, now())) return fail(400, 'Invalid webhook signature.');
           const eventId = clean(data.id, 120);
           if (!/^evt_[A-Za-z0-9_]+$/.test(eventId)) return fail(400, 'Invalid event.');
+          if (data.livemode === true && !stripeLib.livePaymentsEnabled(env)) return fail(503, 'Live payments are not enabled.');
           const fresh = await db.claim(storeLib.paths.webhookEvent(eventId), { receivedAt: new Date(now()).toISOString(), type: clean(data.type, 80) });
           if (!fresh) return send(200, { ok: true, duplicate: true });
           if (data.type === 'checkout.session.completed') {
             const obj = (data.data && data.data.object) || {};
             const paid = obj.payment_status === 'paid' || obj.payment_status === 'no_payment_required';
-            if (paid && typeof obj.id === 'string') await fulfillCheckout(obj.id, { requireMock: false });
+            if (paid && typeof obj.id === 'string') {
+              const rec = await db.getJson(storeLib.paths.checkout(obj.id));
+              if (rec && paidAmountMatches(rec, obj)) await fulfillCheckout(obj.id, { requireMock: false });
+            }
           }
           return send(200, { ok: true, duplicate: false });
         }
@@ -248,7 +297,7 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
         case 'progress': {
           const [, learner] = await loadLearner();
           if (!learner) return fail(401, 'Sign in to view your course progress.');
-          return send(200, { ok: true, tier: learner.tier, progress: progressOf(learner), gate: evaluation.certificateGate(learner) });
+          return send(200, { ok: true, tier: learner.tier, companionTextbook: Boolean(learner.companionTextbook), progress: progressOf(learner), gate: evaluation.certificateGate(learner) });
         }
 
         case 'lesson-complete': {
@@ -373,6 +422,11 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
           return await audioLib.serveAudio({ req, res, url, env, learner, db, send, fail });
         }
 
+        case 'companion-textbook': {
+          const [, learner] = await loadLearner();
+          return await textbookLib.serveCompanionTextbook({ res, env, learner, blobGet, fail });
+        }
+
         case 'workbook': {
           const [, learner] = await loadLearner();
           if (!learner) return fail(401, 'Sign in to download the workbook.');
@@ -436,6 +490,8 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
       let learner = await db.getJson(storeLib.paths.learner(lid));
       if (!learner) learner = { learnerId: lid, email: rec.email, name: rec.name, tier: rec.tier, enrolled: true, enrolledAt: new Date(now()).toISOString(), completedModules: [], lessonsComplete: false, attempts: 0, credentialMode: 'ics_completion' };
       learner.enrolled = true;
+      if (!learner.name) learner.name = rec.name;
+      if (rec.companionTextbook) learner.companionTextbook = true;
       await db.putJson(storeLib.paths.learner(lid), learner);
       await db.putJson(storeLib.paths.emailIndex(hash), { learnerId: lid });
       rec.status = 'complete';
@@ -444,6 +500,12 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
       await db.putJson(storeLib.paths.checkout(sessionId), rec);
       return { ok: true, learnerId: lid };
     }
+
+    function paidAmountMatches(rec, session) {
+      if (!rec || rec.totalUsd == null) return false;
+      if (session.amount_total == null) return rec.mode === 'mock' || rec.mode === 'stripe_test' || rec.mode === 'stripe_live';
+      return Number(session.amount_total) === Math.round(Number(rec.totalUsd) * 100);
+    }
   };
 }
 
@@ -451,3 +513,4 @@ function createHandler({ env = process.env, store, now = () => Date.now(), rando
 const handler = createHandler();
 module.exports = handler;
 module.exports.createHandler = createHandler;
+module.exports.config = { api: { bodyParser: false } };

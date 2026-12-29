@@ -25,6 +25,8 @@ Researcher profiles are generated from `assets/data/people.json`; the directory 
 
 Site authors use `ProfilePage` with a stable `Person` identifier shared by their article metadata. External researcher biographies remain `WebPage` records. Optional profile search copy, affiliations, verified identity links, portrait descriptions/dimensions, and the authored-work archive live in the same people registry; do not add keyword lists to image alt text or claim affiliations without a linked source. `refresh_site.py` includes actual researcher portraits in the image sitemap. Keep the existing portrait URL stable; changing alt text and metadata does not require replacing the photograph.
 
+Tier 1 paid checkout is documented in [Course checkout](COURSES_CHECKOUT.md). Live Stripe charges stay behind `COURSES_LIVE_PAYMENTS`, which is off by default.
+
 Email signup uses Resend through the same-origin `/api/newsletter` endpoint. Readers must confirm their email before joining the digest. Newsletter editions are prepared and sent manually; see [Newsletter operations](NEWSLETTER.md) for audience selection, unsubscribe links, quotas, and configuration. RSS feeds remain available without signup. Contribution briefs remain local until readers send them through the linked professional contact form.
 
 ## Metals atlas

@@ -377,14 +377,22 @@ def tier_actions(catalog, t) -> str:
     if t["purchasable"]:
         addon = catalog["pricing"]["companionTextbookAddOnUsd"]
         return """<div class="course-enroll" data-course-checkout data-tier="%(id)s">
+<form class="course-form" data-course-form="checkout" data-tier="%(id)s" action="/api/courses" method="post">
+<input type="hidden" name="action" value="checkout">
+<input type="hidden" name="tier" value="%(id)s">
+<label for="enroll-name">Name for the certificate</label>
+<input id="enroll-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+<label for="enroll-email">Email address</label>
+<input id="enroll-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label class="course-check"><input type="checkbox" name="companionTextbook" data-checkout-addon> Add the companion digital Volume 1 textbook for %(addon)s (optional)</label>
+<button class="volume-btn volume-btn-primary" type="submit">Enroll in Tier 1</button>
+<p class="course-form-status" role="status" aria-live="polite"></p>
+</form>
 <p class="volume-actions">
-<button class="volume-btn volume-btn-primary" type="button" data-checkout-start>Enroll in Tier 1</button>
 <a class="volume-btn volume-btn-secondary" href="%(l1)s">Read free Lesson 1</a>
 <a class="volume-btn volume-btn-secondary" href="/courses/portal" data-preview-link hidden>Try the course without payment</a>
 </p>
-<label class="course-check"><input type="checkbox" data-checkout-addon> Add the companion digital Volume 1 textbook for %(addon)s (optional)</label>
-<p class="course-form-status" role="status" aria-live="polite"></p>
-<p class="volume-note">Checkout opens only after launch approval. The course is self-contained; the companion textbook is never required to complete it.</p>
+<p class="volume-note">Payment is processed by Stripe. The course is self-contained; the companion textbook is never required to complete it.</p>
 </div>
 """ % {"id": t["id"], "l1": t["lesson1"], "addon": money(addon)}
     label = "Apply for the cohort" if t["enrollment"] == "application" else "Join the waitlist"
@@ -722,6 +730,11 @@ def build_portal(catalog, header, footer) -> str:
 <nav class="mm-jump" aria-label="Portal navigation"><a href="#access">Course access</a><a href="#portal-modules">Modules</a><a href="#review-deck">Review Deck</a><a href="#completion-path">Completion path</a></nav>
 </div>
 <div id="portal-modules" class="mm-portal-anchor"></div>
+<div id="open-module-1-2" class="mm-portal-anchor"></div>
+<div id="open-module-1-3" class="mm-portal-anchor"></div>
+<div id="open-module-1-4" class="mm-portal-anchor"></div>
+<div id="open-module-1-5" class="mm-portal-anchor"></div>
+<div id="review-deck-1-1" class="mm-portal-anchor"></div>
 <section id="progress" class="volume-section mm-panel mm-progress-panel" aria-labelledby="progress-h" data-portal-progress hidden>
 <div class="mm-dashboard-progress">
 <div class="mm-ring" data-ring role="progressbar" aria-label="Completed modules" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span data-ring-text>0%%</span></div>
@@ -745,6 +758,10 @@ def build_portal(catalog, header, footer) -> str:
 <input type="hidden" name="action" value="workbook">
 <input type="hidden" name="tier" value="foundations">
 <button class="volume-btn volume-btn-secondary" type="submit">Download the Tier 1 workbook (PDF)</button>
+</form>
+<form class="course-form" action="/api/courses" method="get" data-companion-download hidden>
+<input type="hidden" name="action" value="companion-textbook">
+<button class="volume-btn volume-btn-secondary" type="submit">Download the companion Volume 1 textbook (PDF)</button>
 </form>
 </section>
 <div data-portal-guest>
